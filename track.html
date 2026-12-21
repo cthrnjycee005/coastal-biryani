@@ -261,7 +261,7 @@ const fbApp=initializeApp(firebaseConfig),fs=getFirestore(fbApp);
 
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const peso=n=>"₱"+Number(n||0).toLocaleString("en-PH");
+const peso=n=>{n=Math.round(Number(n||0)*100)/100;return"₱"+n.toLocaleString("en-PH",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tm=t=>new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
