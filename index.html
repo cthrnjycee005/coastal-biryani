@@ -112,6 +112,7 @@ h2{font-size:clamp(30px,3.6vw,42px)}
 .cal-grid button.today{box-shadow:inset 0 0 0 2px var(--mustard)}
 .cal-grid button[aria-pressed="true"]{background:var(--green);color:#fff}
 .cal-grid span{aspect-ratio:1}
+.cal-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.cal-grid button.closed{background:repeating-linear-gradient(135deg,#F3E8D6 0 4px,#fff 4px 8px);color:#B4A994}.cal-grid button small{font-size:9.5px;font-weight:700;color:var(--bad)}
 .res h2{color:#fff}
 @media(max-width:960px){.res-head,.res-card{grid-template-columns:1fr}}
 @media(max-width:560px){.res-info li{font-size:12px;padding:8px}.res-info li b{font-size:13px}.res-info li i{display:none}.res-card{padding:16px}.res{padding:20px 14px}}
@@ -506,15 +507,16 @@ $("#coNext").onclick=async()=>{
 /* ---------- reservation ---------- */
 let pax=2,rTime=null,rsProof=null;
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const MAXDAYS=30;let calM=new Date();calM.setDate(1);
+const MAXDAYS=30;let BLOCKS={};
+const dayFull=v=>{const b=BLOCKS[v];return !!b&&(b.closed||(b.hours||[]).length>=10)};let calM=new Date();calM.setDate(1);
 function lastBookable(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+MAXDAYS);return d}
 function todayFull(){const n=new Date();return n.getHours()*60+n.getMinutes()>19*60}
 function drawCal(){const y=calM.getFullYear(),mo=calM.getMonth();const t0=new Date();t0.setHours(0,0,0,0);const last=lastBookable();
   $("#calTitle").textContent=calM.toLocaleDateString("en-US",{month:"long",year:"numeric"});
   const first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate();let h="";
   for(let i=0;i<first;i++)h+="<span></span>";
-  for(let d=1;d<=days;d++){const dt=new Date(y,mo,d);const v=iso(dt);const off=dt<t0||dt>last||(+dt===+t0&&todayFull());
-    h+=`<button type="button" data-d="${v}" ${off?"disabled":""} class="${+dt===+t0?"today":""}" aria-pressed="${$("#rDate").value===v}" aria-label="${dt.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}">${d}</button>`}
+  for(let d=1;d<=days;d++){const dt=new Date(y,mo,d);const v=iso(dt);const blk=BLOCKS[v];const full=dayFull(v);const off=dt<t0||dt>last||(+dt===+t0&&todayFull())||full;
+    h+=`<button type="button" data-d="${v}" ${off?"disabled":""} class="${+dt===+t0?"today":""}${full&&!(dt<t0||dt>last)?" closed":""}" aria-pressed="${$("#rDate").value===v}" aria-label="${dt.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}${full?(blk.closed?" closed":" fully booked"):""}" title="${full?(blk.closed?"Closed"+(blk.reason?": "+esc(blk.reason):""):"Fully booked"):""}">${d}${full&&!(dt<t0||dt>last)?`<small>${blk.closed?"Closed":"Full"}</small>`:""}</button>`}
   $("#calGrid").innerHTML=h;
   $("#calPrev").disabled=y===t0.getFullYear()&&mo===t0.getMonth();
   $("#calNext").disabled=new Date(y,mo+1,1)>last;
@@ -524,16 +526,19 @@ $("#calPrev").onclick=()=>{calM.setMonth(calM.getMonth()-1);drawCal()};
 $("#calNext").onclick=()=>{calM.setMonth(calM.getMonth()+1);drawCal()};
 $("#paxMinus").onclick=()=>{pax=Math.max(1,pax-1);$("#paxOut").textContent=pax};
 $("#paxPlus").onclick=()=>{pax=Math.min(12,pax+1);$("#paxOut").textContent=pax;if(pax===12)toast("For 13 or more, please message us on Facebook.")};
+onSnapshot(collection(fs,"blocks"),q=>{BLOCKS={};q.docs.forEach(d=>BLOCKS[d.id]=d.data());if(BLOCKS[$("#rDate").value]&&dayFull($("#rDate").value)){$("#rDate").value="";toast("Sorry, the date you picked is no longer available.")}drawCal();drawHours()},err=>console.error(err));
 function initDate(){$("#rDate").value="";calM=new Date();calM.setDate(1);drawCal();drawHours()}
 initDate();
 function hourLab(h){return (h%12||12)+(h<12?" AM":" PM")}
 function drawHours(){const sel=$("#rHour").value;const isT=$("#rDate").value===iso(new Date());const n=new Date();const minM=isT?n.getHours()*60+n.getMinutes()+60:0;
-  let h=`<option value="">Hour</option>`;for(let x=11;x<=20;x++){if(x*60+45<minM)continue;h+=`<option value="${x}">${hourLab(x)}</option>`}
+  const bh=(BLOCKS[$("#rDate").value]||{}).hours||[];
+  let h=`<option value="">Hour</option>`;for(let x=11;x<=20;x++){if(x*60+45<minM)continue;h+=bh.includes(x)?`<option value="${x}" disabled>${hourLab(x)} · Full</option>`:`<option value="${x}">${hourLab(x)}</option>`}
   $("#rHour").innerHTML=h;if([...$("#rHour").options].some(o=>o.value===sel))$("#rHour").value=sel;drawMins()}
 function drawMins(){const h=+$("#rHour").value;const isT=$("#rDate").value===iso(new Date());const n=new Date();const minM=isT?n.getHours()*60+n.getMinutes()+60:0;
   [...$("#rMin").options].forEach(o=>{const m=h*60+ +o.value;o.disabled=!!h&&((h===20&&o.value!=="00")||m<minM)});if($("#rMin").selectedOptions[0]&&$("#rMin").selectedOptions[0].disabled){const ok=[...$("#rMin").options].find(o=>!o.disabled);if(ok)$("#rMin").value=ok.value}}
 $("#rHour").onchange=drawMins;
 function readTime(){if(!$("#rHour").value)return{err:"Please choose your arrival time."};const h=+$("#rHour").value,mi=+$("#rMin").value;const mins=h*60+mi;
+  const bk=BLOCKS[$("#rDate").value];if(bk&&(bk.closed||(bk.hours||[]).includes(h)))return{err:bk.closed?"Sorry, we're closed on this date. Please pick another day.":"Sorry, this time is fully booked. Please pick another time."};
   if(mins<11*60||mins>20*60)return{err:"Please choose a time between 11:00 AM and 8:00 PM."};
   if($("#rDate").value===iso(new Date())){const n=new Date();if(mins<n.getHours()*60+n.getMinutes()+60)return{err:"For today, please choose a time at least 1 hour from now."}}
   const d=new Date();d.setHours(h,mi,0,0);return{lab:fmtT(d)}}
