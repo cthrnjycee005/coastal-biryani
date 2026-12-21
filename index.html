@@ -365,7 +365,7 @@ footer{background:var(--night);color:#AEB3BB;margin-top:40px;padding:38px 0}
 .hero-shot{position:absolute;inset:0;overflow:hidden;z-index:1}
 .hero-shot::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
  background:linear-gradient(90deg,rgba(16,17,19,.95) 0%,rgba(16,17,19,.82) 34%,rgba(16,17,19,.15) 52%,rgba(16,17,19,0) 62%),radial-gradient(120% 90% at 65% 50%,transparent 55%,rgba(16,17,19,.55))}
-.frame{position:absolute;width:100%;aspect-ratio:2386/1432;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 14%);mask-composite:intersect}
+.frame{position:absolute;width:100%;aspect-ratio:2600/1559;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 14%);mask-composite:intersect}
 .shot-move{position:absolute;inset:0;transform-origin:62% 50%;animation:shotIn 2.4s ease-out both}
 .shot-move>img{width:100%;height:100%;display:block}
 .shot-move .plate-spin{position:absolute;width:42.6%;height:auto;aspect-ratio:1;left:calc(62.1% - 21.3%);top:calc(50.4% - 42.6%);animation:spin 80s linear infinite;will-change:transform}
@@ -374,8 +374,8 @@ footer{background:var(--night);color:#AEB3BB;margin-top:40px;padding:38px 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 .glow{position:absolute;left:44%;top:12%;width:36%;height:76%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,70,.22),transparent);mix-blend-mode:screen;animation:flick 3.4s ease-in-out infinite}
 @keyframes flick{0%,100%{opacity:.5}40%{opacity:.95}70%{opacity:.7}}
-.steam{position:absolute;left:57%;top:10%;width:11%;height:26%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent);filter:blur(20px);opacity:0;animation:steam 8s ease-out infinite;pointer-events:none}
-.steam.s2{left:63%;top:12%;animation-delay:4s}
+.steam{position:absolute;left:44%;top:22%;width:11%;height:26%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent);filter:blur(20px);opacity:0;animation:steam 8s ease-out infinite;pointer-events:none}
+.steam.s2{left:54%;top:26%;animation-delay:4s}
 @keyframes steam{0%{opacity:0;transform:translate(0,15%) scale(.6)}30%{opacity:.9}100%{opacity:0;transform:translate(8%,-60%) scale(1.5)}}
 @media(max-width:960px){
  .hero{min-height:800px}
@@ -571,7 +571,7 @@ footer b{color:var(--gold-hi)}
 
 <header class="hero">
   <div class="hero-shot" aria-hidden="true"><div class="frame" id="frame">
-      <div class="shot-move"><img src="hero-biryani.jpg" alt="" width="2386" height="1432" fetchpriority="high">
+      <div class="shot-move"><img src="hero-biryani.jpg" alt="" width="2600" height="1559" fetchpriority="high">
         <i class="steam s1"></i><i class="steam s2"></i><i class="steam s3"></i></div>
     </div></div>
   <div class="wrap">
@@ -668,7 +668,7 @@ footer b{color:var(--gold-hi)}
   <div class="wrap">
     <div><img src="logo-64.png" alt="Coastal Biryani logo" width="48" height="48" style="vertical-align:middle;margin-right:8px;border-radius:50%"><b>Coastal Biryani</b><br>Macabebe, Pampanga<br>Since 2022</div>
     <div>Questions? Message us on our Facebook page.<br>Have an order in progress? Chat with us on your <a href="track.html">order page</a> until it's picked up or delivered.</div>
-    <div>© Coastal Biryani<br><small>Photo: Haizam Muhammed on <a href="https://unsplash.com/photos/a-bowl-of-food-on-a-black-table-xL0uEoH7L9E" rel="noopener">Unsplash</a></small></div>
+    <div>© Coastal Biryani<br><small>Photo: Prabal Pratap Singh on <a href="https://www.pexels.com/photo/a-chicken-meal-in-a-steel-plan-9609840/" rel="noopener">Pexels</a></small></div>
   </div>
 </footer>
 
@@ -922,9 +922,9 @@ drawMenu();drawCart();
 </script>
 <script>
 (()=>{const f=document.getElementById("frame"),h=document.querySelector(".hero");if(!f)return;
- function fit(){const W=h.clientWidth,H=h.clientHeight,R=1432/2386;let fw,l,t;
-  if(W<=960){fw=Math.max(W*1.75,560);l=W*.5-.626*fw;t=H*.73-.41*fw*R}
-  else{fw=Math.max(W*1.05,H/R*1.02);l=Math.min(0,Math.max(W-fw,W*.7-.626*fw));t=Math.min(0,Math.max(H-fw*R,H*.48-.41*fw*R))}
+ function fit(){const W=h.clientWidth,H=h.clientHeight,R=1559/2600;let fw,l,t;
+  if(W<=960){fw=Math.max(W*1.75,560);l=W*.5-.51*fw;t=H*.72-.5*fw*R}
+  else{fw=Math.max(H*1.5,W*.74);l=W*.74-.51*fw;t=H*.52-.55*fw*R}
   f.style.width=fw+"px";f.style.left=l+"px";f.style.top=t+"px"}
  fit();addEventListener("resize",fit)})();
 </script>
