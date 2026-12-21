@@ -587,6 +587,53 @@ body{position:relative;z-index:0}
  .rv{opacity:1;transform:none;transition:none}
  .goldrule::after{animation:none;display:none}.item,.item .pic{transition:none}.item:hover{transform:none}
 }
+
+/* reservation: a real reserved table, and a tidy grid */
+.res{padding:0!important;gap:0!important;overflow:hidden}
+.res::before{z-index:3}
+.res-banner{position:relative;height:clamp(300px,34vw,420px);overflow:hidden}
+.res-banner img{position:absolute;top:0;right:0;bottom:0;left:auto;width:70%;height:100%;object-fit:cover;object-position:50% 58%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.res-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--slate) 0%,rgba(21,20,19,0) 35%),radial-gradient(60% 80% at 65% 50%,transparent 40%,rgba(21,20,19,.5))}
+.res-title{position:absolute;z-index:2;left:clamp(22px,4vw,48px);top:50%;transform:translateY(-50%);max-width:420px;text-align:left}
+.js .res-title.rv{transform:translateY(calc(-50% + 16px))}.js .res-title.rv.in{transform:translateY(-50%)}
+.res-title .orn{justify-content:flex-start}.res-title .orn::before{display:none}
+.res-title h2{font-style:italic;font-size:clamp(38px,4.6vw,58px);line-height:1;margin:8px 0 10px}
+.res-title .sub{color:var(--ink2)!important;font-size:16px;max-width:30ch}
+.res-info{max-width:none!important;width:auto!important;margin:22px clamp(16px,3vw,32px) 0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;position:relative;z-index:2}
+.res-info li{align-items:center!important;min-height:76px;padding:12px 14px!important}
+.res-info li b{white-space:nowrap}
+.res-card{margin:16px clamp(16px,3vw,32px) clamp(16px,3vw,32px)!important;align-items:stretch!important;gap:28px!important;padding:24px!important}
+.cal-col{display:flex!important;flex-direction:column;gap:12px}
+.cal{flex:1;display:flex;flex-direction:column;padding:14px!important}
+.cal-grid{flex:1;grid-auto-rows:1fr;align-items:stretch}
+.cal-grid button,.cal-grid span{aspect-ratio:auto!important;min-height:44px}
+.cal-dow{margin-bottom:4px}
+#calPicked{margin:0;min-height:20px}
+.det-col{gap:14px!important;align-content:stretch!important}
+.det-col .grid2{gap:14px!important;align-items:start}
+.tpick{gap:8px}.tpick select{height:48px;padding:0 12px!important}
+.pax{height:48px}.pax button{width:48px!important;height:48px!important}
+.det-col input{height:48px}
+.feebox{margin-top:2px}
+.res-card .btn-green{height:52px;margin-top:auto}
+@media(max-width:960px){
+ .res-info{grid-template-columns:1fr 1fr!important}
+ .res-banner{height:300px}
+ .res-banner img{width:100%;-webkit-mask-image:none;mask-image:none;object-position:50% 55%}
+ .res-banner::after{background:linear-gradient(180deg,rgba(21,20,19,.2) 0%,rgba(21,20,19,.35) 40%,var(--slate) 100%)}
+ .res-banner{height:auto;overflow:visible;display:flex;flex-direction:column}
+ .res-banner img{position:relative;height:230px;width:100%}
+ .res-banner::after{bottom:auto;height:230px;background:linear-gradient(0deg,var(--slate) 0%,rgba(21,20,19,0) 45%)}
+ .res-title{position:relative;top:auto;left:auto;transform:none!important;padding:4px 20px 0;max-width:none}
+ .js .res-title.rv,.js .res-title.rv.in{transform:none}
+}
+@media(max-width:560px){
+ .res-banner img{height:200px}.res-banner::after{height:200px}
+ .res-banner img{object-position:52% 60%}
+ .res-title h2{font-size:38px}
+ .res-info li b{white-space:normal}
+ .res-card{padding:16px!important;gap:20px!important}
+}
 </style>
 <meta name="theme-color" content="#151413">
 </head>
@@ -647,16 +694,17 @@ body{position:relative;z-index:0}
 <section id="reserve">
   <div class="wrap">
     <div class="res">
-      <div class="res-head">
-        <div class="rv"><p class="orn">Dine-in</p><h2>Reserve a table</h2>
-        <p class="sub" style="margin-top:8px">Reserve your seats here, then order your food when you arrive.</p></div>
-        <ul class="res-info">
-          <li><i>💵</i><span><b>₱200 off your bill</b>The fee is deducted when you pay</span></li>
+      <div class="res-banner">
+        <img src="reserved-table.jpg" alt="" width="2080" height="1288" loading="lazy">
+        <div class="res-title rv"><p class="orn">Dine-in</p><h2>Reserve a table</h2>
+        <p class="sub">Reserve your seats here, then order your food when you arrive.</p></div>
+      </div>
+      <ul class="res-info">
+          <li><i>💵</i><span><b>₱200 off your bill</b>Deducted when you pay</span></li>
           <li><i>🚫</i><span><b>Non-refundable</b>Only if you don't show up</span></li>
           <li><i>🔑</i><span><b>Booking code</b>Show it when you arrive</span></li>
-          <li><i>⏰</i><span><b>15-min grace</b>Then the table may go to walk-ins</span></li>
+          <li><i>⏰</i><span><b>15-min grace</b>Then it may go to walk-ins</span></li>
         </ul>
-      </div>
       <form id="resForm" class="res-card" novalidate>
         <div class="cal-col">
           <span class="lab" id="calLab">1. Pick a date</span>
@@ -706,7 +754,7 @@ body{position:relative;z-index:0}
   <div class="wrap">
     <div><img src="logo-64.png" alt="Coastal Biryani logo" width="48" height="48" style="vertical-align:middle;margin-right:8px;border-radius:50%"><b>Coastal Biryani</b><br>Macabebe, Pampanga<br>Since 2022</div>
     <div>Questions? Message us on our Facebook page.<br>Have an order in progress? Chat with us on your <a href="track.html">order page</a> until it's picked up or delivered.</div>
-    <div>© Coastal Biryani<br><small>Photo: Prabal Pratap Singh on <a href="https://www.pexels.com/photo/a-chicken-meal-in-a-steel-plan-9609840/" rel="noopener">Pexels</a></small></div>
+    <div>© Coastal Biryani<br><small>Photos on <a href="https://www.pexels.com/photo/a-chicken-meal-in-a-steel-plan-9609840/" rel="noopener">Pexels</a> by Prabal Pratap Singh and <a href="https://www.pexels.com/photo/reserved-restaurant-table-19766948/" rel="noopener">Pete Wales</a></small></div>
   </div>
 </footer>
 
