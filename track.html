@@ -220,6 +220,12 @@ header .btn-ghost{border-color:var(--gold-dim)!important}
 .demo{background:var(--gold-faint)!important;color:var(--ink2)!important}
 .toast{background:var(--slate4);border:1px solid var(--gold-dim)}
 .btn-ghost{color:var(--ink)!important}
+.pass{margin:14px 0 4px;border:1px solid var(--gold);border-radius:6px;padding:18px 16px;text-align:center;display:grid;gap:6px;justify-items:center;background:radial-gradient(120% 90% at 50% 0%,rgba(233,170,80,.14),transparent 70%)}
+.pass-l{font-size:13px;color:var(--ink2);font-weight:600}
+.pass-code{font-family:var(--serif);font-size:clamp(30px,9vw,40px);letter-spacing:.06em;color:var(--gold-hi);line-height:1.1;word-break:break-all}
+.pass-n{font-size:13.5px;color:var(--ink2);max-width:34ch}
+.pass .btn{margin-top:6px}
+.refplain{font-variant-numeric:tabular-nums;font-weight:600;word-break:break-all;text-align:right}
 </style>
 <meta name="theme-color" content="#151413">
 </head>
@@ -327,6 +333,7 @@ function drawOrder(o){
      <button type="button" class="btn btn-ghost sm" id="copyRef">Copy reference number</button>
      <p class="note">Keep this for your records. If you have a concern about your payment, send this reference number to us.</p></div>`;
 }
+function wireCode(c){const b=$("#copyCode");if(!b)return;b.onclick=async()=>{try{await navigator.clipboard.writeText(c);toast("Booking code copied")}catch(e){toast("Copy not allowed here. Please write it down.")}}}
 function wireCopy(){const b=$("#copyRef");if(!b)return;b.onclick=async()=>{try{await navigator.clipboard.writeText(rec.pay.ref);toast("Reference number copied")}catch(e){toast("Copy not allowed here. Please write it down.")}}}
 function wireResend(){let proof=null;
   $("#newFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;proof=await shrink(f);$("#newDrop").classList.add("done");$("#newDrop").querySelector("b").textContent="✓ Screenshot added"};
@@ -349,14 +356,16 @@ function drawRes(r){
    <div class="steps" style="grid-template-columns:repeat(3,1fr)" aria-label="Booking progress">${st}</div>
    ${r.status==="payfail"?`<div class="alert"><b>Note from our staff:</b><span>${esc(r.failReason||"We didn't receive the payment yet.")}</span></div>`:""}`;
   $("#details").innerHTML=`<h2>Your booking</h2><div class="lines"><div><span>Date</span><b>${dt}</b></div><div><span>Time</span><b>${esc(r.time)}</b></div><div><span>Guests</span><b>${r.pax}</b></div>${r.note?`<div><span>Request</span><b>${esc(r.note)}</b></div>`:""}<div class="tot"><span>Reservation fee paid</span><span>${peso(r.fee)}</span></div></div><p class="note" style="margin-top:8px">${closed?"Show your code at the counter when you pay so we can deduct your ₱200.":"Deducted from your bill when you dine in. Non-refundable if you don't show up."}</p>
+   <div class="pass"><span class="pass-l">Your booking code</span><b class="pass-code">${esc(r.code)}</b>
+     <span class="pass-n">Show this when you arrive and when you pay. Your table is held until 15 minutes after ${esc(r.time)}.</span>
+     <button type="button" class="btn btn-gold sm" id="copyCode">Copy booking code</button></div>
    <div class="paybox"><h3>💳 Your payment</h3>
      <div class="prow"><span>Paid by</span><b>${esc(r.pay&&r.pay.method||"GCash/Maya")}</b></div>
      <div class="prow"><span>Reservation fee</span><b>${peso(r.fee)}</b></div>
-     <div class="prow"><span>Reference no.</span><b class="refno">${esc(r.pay&&r.pay.ref||"—")}</b></div>
+     <div class="prow"><span>Reference no.</span><b class="refplain">${esc(r.pay&&r.pay.ref||"—")}</b></div>
      <div class="prow"><span>Sent on</span><b>${new Date(r.created).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</b></div>
-     <button type="button" class="btn btn-ghost sm" id="copyRef">Copy reference number</button>
-     <p class="note">Keep this for your records. If you have a concern about your payment, send this reference number to us.</p></div>
-   <div class="meta"><div>Booking code: <b style="font-family:ui-monospace,monospace;font-size:18px;color:var(--green)">${esc(r.code)}</b></div><div>Show this code when you arrive and when you pay. Your table is held for 15 minutes after ${esc(r.time)}.</div></div>`;
+     <p class="note">Keep this in case you have a concern about your payment.</p></div>`;
+  wireCode(r.code);
 }
 function drawThread(){
   const isR=cur.code.startsWith("RSV");
