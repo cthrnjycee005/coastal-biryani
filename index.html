@@ -750,6 +750,20 @@ body{position:relative;z-index:0}
 .shop>div{min-width:0}
 @media(max-width:960px){.menu-bar{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:0}.menu-bar .cats{width:auto;flex:none;align-self:stretch!important}.viewtog{order:-1;align-self:flex-end;margin:0 0 12px}}
 .dish.ph{grid-template-columns:64px 1fr auto;grid-template-areas:"i n p" "i d a"}.dimg{grid-area:i;width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-dim);align-self:start}.item .pic{position:relative}
+
+.book{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.leaf{transition:none}
+.leaf .shade{position:absolute;inset:0;pointer-events:none;opacity:var(--sh,0);transition:none;z-index:3}
+.leaf .sheen{position:absolute;inset:0;pointer-events:none;opacity:var(--sh,0);z-index:4;mix-blend-mode:screen}
+.leaf.fwd .sheen{background:linear-gradient(90deg,transparent 40%,rgba(255,230,180,.10) 70%,rgba(255,240,210,.18) 92%,transparent)}
+.leaf.back .sheen{background:linear-gradient(270deg,transparent 40%,rgba(255,230,180,.10) 70%,rgba(255,240,210,.18) 92%,transparent)}
+.leaf[data-face="bk"] .shade,.leaf[data-face="bk"] .sheen{transform:scaleX(-1)}
+.leaf{filter:drop-shadow(0 calc(var(--sh,0)*18px) calc(var(--sh,0)*26px) rgba(0,0,0,.55))}
+.pg.paper{background:linear-gradient(90deg,#1A1714,#221D18 60%,#1A1714)}
+.under{position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none;z-index:7;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.2))}
+.under.ur{left:50%;background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.15) 70%,transparent)}
+.under.ul{right:50%;background:linear-gradient(270deg,rgba(0,0,0,.7),rgba(0,0,0,.15) 70%,transparent)}
+.book-wrap{cursor:grab}.book-wrap:active{cursor:grabbing}
 </style>
 <meta name="theme-color" content="#151413">
 </head>
@@ -1088,35 +1102,54 @@ function drawBook(){
  $("#bPos").textContent=P[bookPos].k==="cover"&&one?"Cover":p&&p.k==="menu"?p.cat:bookPos===0?"Cover":"";
  $$("#cats button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cat===(p&&p.cat)||(x.dataset.cat==="All"&&!(p&&p.cat))));
 }
-function flip(dir){
- if(flipping||!BOOK)return;const P=BOOK.P,one=single(),step=one?1:2,max=one?P.length-1:P.length-2,to=bookPos+dir*step;
- if(to<0||to>max)return;
- if(matchMedia("(prefers-reduced-motion: reduce)").matches){bookPos=to;drawBook();return}
- flipping=true;const b=$("#book"),leaf=document.createElement("div");
+function prepFlip(dir){
+ if(flipping||!BOOK)return null;const P=BOOK.P,one=single(),step=one?1:2,max=one?P.length-1:P.length-2,to=bookPos+dir*step;
+ if(to<0||to>max)return null;
+ flipping=true;const b=$("#book"),leaf=document.createElement("div");let a0,a1;
+ const back=`<div class="pg bk paper"></div>`;
  if(one){
-  if(dir>0){b.innerHTML=pageHTML(P[to],to);leaf.className="leaf fwd";leaf.innerHTML=pageHTML(P[bookPos],bookPos,"fr")+`<div class="pg bk"></div><i class="shade"></i>`}
-  else{leaf.className="leaf fwd";leaf.style.transform="rotateY(-180deg)";leaf.innerHTML=pageHTML(P[to],to,"fr")+`<div class="pg bk"></div><i class="shade"></i>`}
+  if(dir>0){b.innerHTML=pageHTML(P[to],to);leaf.className="leaf fwd";leaf.innerHTML=pageHTML(P[bookPos],bookPos,"fr")+back;a0=0;a1=-180}
+  else{b.innerHTML=pageHTML(P[bookPos],bookPos);leaf.className="leaf fwd";leaf.innerHTML=pageHTML(P[to],to,"fr")+back;a0=-180;a1=0}
  }else if(dir>0){
   b.innerHTML=pageHTML(P[bookPos],bookPos,"l")+pageHTML(P[to+1],to+1,"r");
-  leaf.className="leaf fwd";leaf.innerHTML=pageHTML(P[bookPos+1],bookPos+1,"r fr")+pageHTML(P[to],to,"l bk")+`<i class="shade"></i>`;
+  leaf.className="leaf fwd";leaf.innerHTML=pageHTML(P[bookPos+1],bookPos+1,"r fr")+pageHTML(P[to],to,"l bk");a0=0;a1=-180;
  }else{
   b.innerHTML=pageHTML(P[to],to,"l")+pageHTML(P[bookPos+1],bookPos+1,"r");
-  leaf.className="leaf back";leaf.innerHTML=pageHTML(P[bookPos],bookPos,"l fr")+pageHTML(P[to+1],to+1,"r bk")+`<i class="shade"></i>`;
+  leaf.className="leaf back";leaf.innerHTML=pageHTML(P[bookPos],bookPos,"l fr")+pageHTML(P[to+1],to+1,"r bk");a0=0;a1=180;
  }
- b.appendChild(leaf);leaf.getBoundingClientRect();
- requestAnimationFrame(()=>{leaf.classList.add("go");leaf.style.transform=one?(dir>0?"rotateY(-180deg)":"rotateY(0deg)"):(dir>0?"rotateY(-180deg)":"rotateY(180deg)")});
- let done=false;const end=()=>{if(done)return;done=true;bookPos=to;flipping=false;drawBook()};
- leaf.addEventListener("transitionend",end,{once:true});setTimeout(end,1100);
-}
+ leaf.insertAdjacentHTML("beforeend",`<i class="shade"></i><i class="sheen"></i>`);
+ const under=document.createElement("i");under.className="under "+(one?"":dir>0?"ur":"ul");b.appendChild(under);
+ b.appendChild(leaf);
+ const F={leaf,under,to,a0,a1,dir,one,t:0};setFlip(F,0);return F}
+function setFlip(F,t){F.t=t;const ang=F.a0+(F.a1-F.a0)*t,lift=Math.sin(t*Math.PI);
+ F.leaf.style.transform=`rotateY(${ang}deg) translateZ(${lift*6}px)`;
+ F.leaf.style.setProperty("--sh",lift.toFixed(3));F.under.style.opacity=(F.dir>0?1-t:t)*.55;
+ const face=Math.abs(ang)>90?"bk":"fr";F.leaf.dataset.face=face}
+function endFlip(F,complete,ms){const L=F.leaf;L.style.transition=`transform ${ms}ms cubic-bezier(.3,.1,.25,1)`;F.under.style.transition=`opacity ${ms}ms`;
+ requestAnimationFrame(()=>setFlip(F,complete?1:0));
+ let done=false;const fin=()=>{if(done)return;done=true;if(complete)bookPos=F.to;flipping=false;drawBook()};
+ L.addEventListener("transitionend",fin,{once:true});setTimeout(fin,ms+120)}
+function flip(dir){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){const F=prepFlip(dir);if(F){flipping=false;bookPos=F.to;drawBook()}return}
+ const F=prepFlip(dir);if(!F)return;F.leaf.getBoundingClientRect();endFlip(F,true,850)}
 function gotoCat(c){if(!BOOK)return;const one=single();if(c==="All"){bookPos=0}else{const i=BOOK.first[c];if(i==null)return;bookPos=one?i:i-(i%2)}drawBook()}
 function setView(v){view=v;$$("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));
  $("#bookWrap").hidden=v!=="book";$("#menuGrid").hidden=v==="book";if(v==="book")drawBook();else drawMenuGrid()}
 $$("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
 $("#bPrev").onclick=()=>flip(-1);$("#bNext").onclick=()=>flip(1);
 $("#book").addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g)gotoCat(g.dataset.goto)});
-(()=>{let x0=null,y0=0;const el=$("#book");
- el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
- el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)flip(dx<0?1:-1)},{passive:true})})();
+(()=>{const el=$("#book");let st=null;
+ el.addEventListener("pointerdown",e=>{if(e.button>0||e.target.closest("button,a,[data-goto]")||flipping)return;st={x:e.clientX,y:e.clientY,id:e.pointerId,F:null,hist:[]}});
+ el.addEventListener("pointermove",e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+  if(!st.F){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){st=null;return}
+   if(matchMedia("(prefers-reduced-motion: reduce)").matches){st=null;return}
+   const F=prepFlip(dx<0?1:-1);if(!F){st=null;return}st.F=F;F.leaf.style.transition="none";try{el.setPointerCapture(e.pointerId)}catch(_){}}
+  const w=el.clientWidth*(st.F.one?.95:.9);let t=st.F.dir>0?-dx/w:dx/w;t=Math.max(0,Math.min(1,t));setFlip(st.F,t);
+  st.hist.push([performance.now(),t]);if(st.hist.length>6)st.hist.shift()});
+ const up=e=>{if(!st||e.pointerId!==st.id)return;const S=st;st=null;if(!S.F)return;
+  const h=S.hist,v=h.length>1?(h[h.length-1][1]-h[0][1])/Math.max(1,h[h.length-1][0]-h[0][0]):0;
+  const complete=S.F.t>.45||(v>.0012&&S.F.t>.08);const rem=complete?1-S.F.t:S.F.t;endFlip(S.F,complete,Math.round(220+rem*520))};
+ el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)})();
 document.addEventListener("keydown",e=>{if(view!=="book"||!$("#bookWrap").matches(":hover, :focus-within"))return;if(e.key==="ArrowRight")flip(1);if(e.key==="ArrowLeft")flip(-1)});
 let rzT;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(drawBook,150)});
 
