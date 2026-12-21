@@ -305,7 +305,7 @@ $("#logout").onclick=()=>{unsubs.forEach(u=>u());unsubs=[];cur=null;rec=null;msg
 
 const OSTEPS=[["verify","Payment check"],["preparing","Preparing"],["cooking","Cooking"],["ready","Ready"],["done","Completed"]];
 function orderStatus(o){const dl=o.type==="delivery";
-  return({verify:["🔎","Checking your payment","We'll start preparing your order once your payment is confirmed.",true],
+  return({cancelled:["✖️","Order cancelled","We didn't receive your payment, so this order was cancelled. You're welcome to order again anytime.",false],verify:["🔎","Checking your payment","We'll start preparing your order once your payment is confirmed.",true],
     payfail:["⚠️","Payment not received yet","We couldn't confirm your payment. Please check the note below and upload a new screenshot.",false],
     preparing:["🧾","Payment confirmed · Preparing","Thank you! Your payment is confirmed and the kitchen is preparing your order.",true],
     cooking:["🔥","Cooking now","Your food is on the stove. Almost there!",true],
@@ -328,9 +328,10 @@ function drawOrder(o){
   $("#statusCard").innerHTML=`<div class="top"><span class="code">${esc(o.code)}</span><span class="note">${o.type==="delivery"?"🛵 Delivery":"🛍️ Pickup"}</span></div>
    <div class="big"><span class="ic ${live?"pulse":""}" aria-hidden="true">${ic}</span><div><h1>${title}</h1><p>${sub}</p></div></div>
    <div class="steps" aria-label="Order progress">${steps}</div>
-   ${o.status==="payfail"?`<div class="alert"><b>Note from the cashier:</b><span>${esc(o.failReason||"We didn't receive the payment yet.")}</span>
-     <div class="field"><label for="newRef">New reference number</label><input id="newRef" inputmode="numeric" placeholder="Reference number"></div>
+   ${(st=>{if(st.status!=="payfail")return"";const t=st.failAt||((st.log||[]).filter(x=>x.s==="payfail").pop()||{}).t;if(!t)return"";return`<div class="alert"><b>Please send a new screenshot by ${new Date(t+30*60e3).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</b><span>If we don't receive it by then, this will be cancelled automatically.</span></div>`})(o)}${o.status==="payfail"?`<div class="alert"><b>Note from the cashier:</b><span>${esc(o.failReason||"We didn't receive the payment yet.")}</span>
+     
      <label class="drop" id="newDrop"><input type="file" id="newFile" accept="image/*"><b>Upload a new screenshot</b></label>
+     <div class="field"><label for="newRef">Reference number <span class="note">(optional)</span></label><input id="newRef" inputmode="numeric" placeholder="Skip if it's on your screenshot"></div>
      <button class="btn btn-red" type="button" id="resend">Send for checking again</button></div>`:""}`;
   if(o.status==="payfail")wireResend();
   setTimeout(wireCopy,0);
@@ -349,7 +350,7 @@ function wireCode(c){const b=$("#copyCode");if(!b)return;b.onclick=async()=>{try
 function wireCopy(){const b=$("#copyRef");if(!b)return;b.onclick=async()=>{try{await navigator.clipboard.writeText(rec.pay.ref);toast("Reference number copied")}catch(e){toast("Copy not allowed here. Please write it down.")}}}
 function wireResend(){let proof=null;
   $("#newFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;proof=await shrink(f);$("#newDrop").classList.add("done");$("#newDrop").querySelector("b").textContent="✓ Screenshot added"};
-  $("#resend").onclick=async()=>{const ref=$("#newRef").value.replace(/\D/g,"");if(ref.length<6)return toast("Please enter the reference number.");if(!$("#newDrop").classList.contains("done"))return toast("Please upload the new screenshot.");
+  $("#resend").onclick=async()=>{const ref=$("#newRef").value.replace(/\D/g,"");if(ref&&ref.length<6)return toast("That reference number looks too short. Check it, or leave it blank.");if(!$("#newDrop").classList.contains("done"))return toast("Please upload the new screenshot.");
     $("#resend").disabled=true;
     try{await updateDoc(cur.ref,{status:"verify",pay:{method:"GCash/Maya",ref,proof:proof||""},unreadStaff:increment(1)});
       await addDoc(collection(cur.ref,"msgs"),{from:"customer",t:Date.now(),text:"I sent a new payment screenshot (ref "+ref+")."});toast("Sent for checking")}
@@ -357,7 +358,7 @@ function wireResend(){let proof=null;
 function drawRes(r){
   setTimeout(wireCopy,0);
   const dt=new Date(r.date+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
-  const M={verify:["🔎","Checking your payment","We're confirming your ₱200 reservation fee.",true],payfail:["⚠️","Payment not received yet","We couldn't confirm your ₱200 payment. Please message us below.",false],
+  const M={cancelled:["✖️","Booking cancelled","We didn't receive your payment, so this booking was cancelled. You're welcome to book again anytime.",false],verify:["🔎","Checking your payment","We're confirming your ₱200 reservation fee.",true],payfail:["⚠️","Payment not received yet","We couldn't confirm your ₱200 payment. Please message us below.",false],
     confirmed:["✅","Table confirmed","See you on "+dt+" at "+r.time+".",false],arrived:["✅","You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff.",false],billed:["✅","You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff.",false],noshow:["⌛","Reservation expired","The 15-minute grace period has passed. The ₱200 fee is non-refundable.",false]};
   const st0=["dining","billed"].includes(r.status)?"arrived":r.status;const closed=st0==="arrived";
   const [ic,title,sub,live]=M[st0]||M.verify;
@@ -366,7 +367,7 @@ function drawRes(r){
   $("#statusCard").innerHTML=`<div class="top"><span class="code">${esc(r.code)}</span><span class="note">🍽️ Dine-in reservation</span></div>
    <div class="big"><span class="ic ${live?"pulse":""}" aria-hidden="true">${ic}</span><div><h1>${title}</h1><p>${sub}</p></div></div>
    <div class="steps" style="grid-template-columns:repeat(3,1fr)" aria-label="Booking progress">${st}</div>
-   ${r.status==="payfail"?`<div class="alert"><b>Note from our staff:</b><span>${esc(r.failReason||"We didn't receive the payment yet.")}</span></div>`:""}`;
+   ${(st=>{if(st.status!=="payfail")return"";const t=st.failAt||((st.log||[]).filter(x=>x.s==="payfail").pop()||{}).t;if(!t)return"";return`<div class="alert"><b>Please send a new screenshot by ${new Date(t+30*60e3).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</b><span>If we don't receive it by then, this will be cancelled automatically.</span></div>`})(r)}${r.status==="payfail"?`<div class="alert"><b>Note from our staff:</b><span>${esc(r.failReason||"We didn't receive the payment yet.")}</span></div>`:""}`;
   $("#details").innerHTML=`<h2>Your booking</h2><div class="lines"><div><span>Date</span><b>${dt}</b></div><div><span>Time</span><b>${esc(r.time)}</b></div><div><span>Guests</span><b>${r.pax}</b></div>${r.note?`<div><span>Request</span><b>${esc(r.note)}</b></div>`:""}<div class="tot"><span>Reservation fee paid</span><span>${peso(r.fee)}</span></div></div><p class="note" style="margin-top:8px">${closed?"Show your code at the counter when you pay so we can deduct your ₱200.":"Deducted from your bill when you dine in. Non-refundable if you don't show up."}</p>
    <div class="pass"><span class="pass-l">Your booking code</span><b class="pass-code">${esc(r.code)}</b>
      <span class="pass-n">Show this code to our staff when you arrive. We hold your table until 15 minutes after ${esc(r.time)}.</span>
@@ -382,8 +383,8 @@ function drawRes(r){
 }
 function drawThread(){
   const isR=cur.code.startsWith("RSV");
-  const locked=isR?["arrived","dining","billed","noshow"].includes(rec.status):(rec.status==="done"||!!rec.void);
-  $("#closedNote").innerHTML=isR?"This booking is closed. For anything else, please ask our staff. 😊":rec.void?"This order was cancelled. For questions, please message our Facebook page.":"This order is complete and closed. Thank you! 💚 <a href=\"index.html#menu\" style=\"color:var(--tomato2);font-weight:700\">Order again</a>";
+  const locked=isR?["arrived","dining","billed","noshow","cancelled"].includes(rec.status):(rec.status==="done"||rec.status==="cancelled"||!!rec.void);
+  $("#closedNote").innerHTML=rec.status==="cancelled"?(isR?"This booking was cancelled because no payment came in. You can book again on our website. 😊":"This order was cancelled because no payment came in. You can order again on our website. 😊"):isR?"This booking is closed. For anything else, please ask our staff. 😊":rec.void?"This order was cancelled. For questions, please message our Facebook page.":"This order is complete and closed. Thank you! 💚 <a href=\"index.html#menu\" style=\"color:var(--tomato2);font-weight:700\">Order again</a>";
   $("#compose").hidden=locked;$("#chips").hidden=locked;$("#closedNote").hidden=!locked;
   const welcome={from:"system",t:rec.created,text:isR?`Booking ${rec.code} received ✓ Our staff is checking your ₱200 payment. Show this code when you arrive. The ₱200 is deducted from your bill, and is non-refundable only if you don't show up.`:`Order ${rec.code} received ✓ Our cashier is checking your payment. Once it's confirmed, we'll start preparing your order. This page saves your order, so you can come back anytime.`};
   const th=$("#thread");
