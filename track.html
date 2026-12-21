@@ -189,7 +189,7 @@ function wireResend(){let proof=null;
   $("#resend").onclick=async()=>{const ref=$("#newRef").value.replace(/\D/g,"");if(ref.length<6)return toast("Please enter the reference number.");if(!$("#newDrop").classList.contains("done"))return toast("Please upload the new screenshot.");
     $("#resend").disabled=true;
     try{await updateDoc(cur.ref,{status:"verify",pay:{method:"GCash/Maya",ref,proof:proof||""},unreadStaff:increment(1)});
-      await addDoc(collection(cur.ref,"msgs"),{from:"customer",t:Date.now(),text:"I sent a new payment screenshot (ref …"+ref.slice(-4)+")."});toast("Sent for checking")}
+      await addDoc(collection(cur.ref,"msgs"),{from:"customer",t:Date.now(),text:"I sent a new payment screenshot."});toast("Sent for checking")}
     catch(e){console.error(e);$("#resend").disabled=false;toast("Couldn't send. Please try again.")}}}
 function drawRes(r){
   const dt=new Date(r.date+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
