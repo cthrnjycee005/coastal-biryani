@@ -8,7 +8,7 @@
 <title>Coastal Biryani | Order online or reserve a table</title>
 <meta name="description" content="Coastal Biryani, Macabebe, Pampanga: order biryani for pickup or delivery, pay first by GCash or Maya, track your order, or reserve a table.">
 <meta name="claude:search" content="Sample Filipino restaurant website with an online menu, cart and checkout for pickup or delivery, pay-first by GCash or Maya with proof upload, a dine-in table reservation with a non-refundable fee and booking code, plus links to an order tracker and a counter dashboard. Cream, deep green and tomato red design.">
-<link rel="preload" href="fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/cardo-italic.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 :root{--cream:#FBF5EA;--cream2:#F3E8D6;--ink:#22201C;--ink2:#56514A;--muted:#8A8378;--green:#1F4D3A;--green2:#2E6B52;--tomato:#EE6A15;--tomato2:#CF560B;--mustard:#E9A93A;--line:#E8DCC8;--ok:#2F8F5B;--bad:#C2413A;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}[hidden]{display:none!important}
@@ -387,8 +387,173 @@ footer{background:var(--night);color:#AEB3BB;margin-top:40px;padding:38px 0}
 #cartClose{background:var(--night3)!important;border:0!important;color:#fff;border-radius:10px!important}
 @media(max-width:560px){.demo-bar{display:block}.demo-bar b{margin-right:6px}}
 @media (prefers-reduced-motion:reduce){.item{transition:none}}
+
+/* ===== Candlelit slate layer ===== */
+@font-face{font-family:"Cardo";src:url(fonts/cardo-regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+ --slate:#151413;--slate2:#1C1A18;--slate3:#28241F;--slate4:#353029;
+ --gold:#D9A24E;--gold-hi:#F2C879;--gold-dim:rgba(217,162,78,.34);--gold-faint:rgba(217,162,78,.14);
+ --cream:#151413;--cream2:#28241F;--salt:#151413;--paper:#1C1A18;
+ --ink:#F2EADB;--ink2:#CBBFAC;--muted:#9A8E7D;--line:rgba(217,162,78,.2);
+ --night:#100F0E;--night2:#1C1A18;--night3:#2E2A25;
+ --wave-soft:rgba(217,162,78,.1);--wave-deep:var(--gold-hi);--saffron-soft:rgba(238,106,21,.14);
+ --serif:"Cardo",Georgia,serif;--display:"Cardo",Georgia,serif}
+body{background:var(--slate);color:var(--ink);
+ background-image:radial-gradient(1200px 600px at 15% 10%,rgba(255,190,110,.05),transparent 60%),radial-gradient(900px 600px at 90% 60%,rgba(255,150,60,.04),transparent 60%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0}
+:focus-visible{outline-color:var(--gold-hi)}
+/* buttons */
+.btn{border-radius:4px;font-family:var(--sans);letter-spacing:.01em}
+.btn-red,.add{background:linear-gradient(180deg,#F07A2A,#D4580C);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,210,150,.35)}
+.btn-red:hover,.add:hover{background:linear-gradient(180deg,#F58A3E,#DD6214)}
+.btn-gold{background:linear-gradient(180deg,#F2C879,#D29A45);color:#1B1408;box-shadow:inset 0 0 0 1px rgba(255,240,200,.5)}
+.btn-gold:hover{background:linear-gradient(180deg,#F7D48F,#DCA752)}
+.btn-ghost{background:transparent;border:1px solid var(--gold-dim);color:var(--ink)}
+.btn-green{background:var(--slate4);color:var(--ink)}
+input,select,textarea{background:var(--slate)!important;color:var(--ink);border:1px solid var(--line)!important;border-radius:4px}
+input::placeholder,textarea::placeholder{color:#7B7062}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px var(--gold-faint)}
+select option{background:var(--slate2)}
+/* ornament heading */
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font-family:var(--serif);font-style:italic;font-size:17px}
+.orn::before,.orn::after{content:"";width:64px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 12'%3E%3Cpath d='M0 6H44' stroke='%23D9A24E' stroke-width='1'/%3E%3Cpath d='M48 6l4-4 4 4-4 4z' fill='none' stroke='%23D9A24E'/%3E%3Ccircle cx='61' cy='6' r='1.6' fill='%23D9A24E'/%3E%3C/svg%3E") no-repeat center/contain}
+.orn::after{transform:scaleX(-1)}
+.sec-title{text-align:center;margin-bottom:30px}
+.sec-title h2{font-size:clamp(34px,4.4vw,52px);font-style:italic;color:var(--ink);line-height:1.05;margin-top:6px}
+.sec-title p{color:var(--ink2);margin-top:6px}
+/* nav */
+.demo-bar{background:#0D0C0B;color:#B8AD9C;border-bottom:1px solid var(--line)}.demo-bar b{color:var(--gold-hi)}
+nav.top{background:rgba(16,15,14,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-hi)}
+nav.top .links a{color:var(--ink2);font-size:15px;border-radius:4px;position:relative}
+nav.top .links a:hover{background:transparent;color:var(--gold-hi)}
+nav.top .links a.nav-track{background:transparent;border:1px solid var(--gold-dim);color:var(--gold-hi)}
+nav.top .links a.nav-track:hover{border-color:var(--gold)}
+/* hero */
+.hero{background:transparent!important;min-height:min(720px,88vh)}
+.hero>.wrap{padding-top:40px;padding-bottom:40px}
+.hero-shot::after{background:linear-gradient(90deg,var(--slate) 0%,rgba(21,20,19,.85) 34%,rgba(21,20,19,.15) 54%,rgba(21,20,19,0) 66%),linear-gradient(0deg,var(--slate),transparent 22%),linear-gradient(180deg,var(--slate),transparent 18%)!important}
+.hero-copy{max-width:540px;text-align:center}
+.hero-copy .orn{font-size:18px}
+.brandname{margin:10px 0 4px;line-height:.95}
+.brandname span{display:block;font-style:italic;font-size:clamp(64px,8.6vw,112px);background:linear-gradient(180deg,#FBE3A8 0%,#E9B45E 45%,#B97C2E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(233,160,70,.25));padding:0 .08em}
+.brandname small{display:block;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.42em;color:var(--ink2);margin-top:10px;padding-left:.42em}
+.tagline{font-family:var(--serif);font-size:clamp(20px,2.2vw,25px);color:var(--ink);margin:22px auto 0;max-width:34ch;text-wrap:balance}
+.tagline-rule{width:180px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero .cta{justify-content:center;margin-top:26px}
+.hero .cta .btn{min-width:168px}
+.hero-meta{margin-top:18px;color:var(--muted);font-size:14px}
+.reveal span{animation:write 1.8s cubic-bezier(.6,.1,.3,1) .2s both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
+.gold-wave{display:block;width:100%;height:28px;margin-top:auto;position:relative;z-index:3}
+/* menu */
+#menu{padding-top:40px}
+.cats{justify-content:flex-start}
+.cats button{background:transparent;border:1px solid var(--line);color:var(--ink2);border-radius:4px}
+.cats button:hover{border-color:var(--gold-dim);color:var(--ink)}
+.cats button[aria-pressed="true"]{background:var(--gold-faint);border-color:var(--gold);color:var(--gold-hi)}
+.item{background:linear-gradient(180deg,#1E1B18,#171513);border:1px solid var(--gold-dim);border-radius:3px;position:relative;text-align:center}
+.item::before{content:"";position:absolute;inset:5px;border:1px solid var(--gold-faint);border-radius:2px;pointer-events:none}
+.item:hover{border-color:var(--gold)}
+.item .pic{background:radial-gradient(60% 70% at 50% 55%,rgba(240,170,80,.18),transparent 70%)!important;height:128px}
+.item .pic .badge{background:var(--gold);color:#1B1408;border-radius:2px;font-family:var(--sans)}
+.item .badge.so{background:var(--slate4)!important;color:var(--ink)!important}.item .badge.nw{background:var(--orange,#EE6A15)!important;color:#fff!important}
+.item .body{padding:4px 18px 20px;align-items:center}
+.item h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;color:var(--ink)}
+.item p{color:var(--muted);font-size:13.5px}
+.item .row{flex-direction:column;gap:10px;margin-top:12px;width:100%}
+.price{font-family:var(--serif);font-size:24px;color:var(--gold-hi);font-weight:400}
+.add{border-radius:3px;padding:9px 22px}
+.qty{background:var(--slate3);border-radius:4px}.qty button{background:var(--slate4);color:var(--gold-hi);border-radius:3px}
+.item.soldout .pic{opacity:.4}
+/* cart */
+.cart{background:var(--slate2)!important;border:1px solid var(--gold-dim)!important;border-radius:3px!important;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)!important}
+.cart h3{background:transparent!important;border-bottom:1px solid var(--line);font-style:italic;font-size:24px!important;color:var(--gold-hi)!important}
+.cart h3 small{color:var(--muted)!important;font-style:normal}
+.mode{background:var(--slate)!important;border:1px solid var(--line);border-radius:4px!important}
+.mode button{color:var(--ink2)!important;border-radius:3px!important}
+.mode button[aria-pressed="true"]{background:var(--gold-faint)!important;color:var(--gold-hi)!important;box-shadow:inset 0 0 0 1px var(--gold)!important}
+.line .e{background:var(--slate3)!important}
+.sum{border-top-color:var(--line)}
+.sum .tot{color:var(--gold-hi);font-family:var(--serif);font-size:22px}
+.paynote{background:var(--gold-faint)!important;color:var(--ink2)!important;border-radius:3px}
+.empty{color:var(--muted)}
+#cartClose{background:var(--slate4)!important}
+.mbar{background:linear-gradient(180deg,#F07A2A,#D4580C)!important;border-radius:4px!important}
+.cart.drawer{border-radius:6px 6px 0 0!important}
+/* reservation */
+.res{background:linear-gradient(180deg,#1C1A18,#141312)!important;border:1px solid var(--gold-dim);border-radius:3px!important;position:relative}
+.res::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold-faint);pointer-events:none}
+.res-head{grid-template-columns:1fr!important;text-align:center;justify-items:center}
+.res-head h2{font-style:italic;font-size:clamp(34px,4.4vw,50px)}
+.res-head .eyebrow{display:none}
+.res-info{width:100%;max-width:820px;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.res-info li{background:transparent!important;border:1px solid var(--line)!important;border-radius:3px!important;color:var(--muted)!important;text-align:left}
+.res-info li b{color:var(--ink)!important}
+.res-info li i{background:var(--gold-faint)!important;border-radius:2px!important}
+.res-card{background:var(--slate)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:3px!important}
+.lab,.field label{color:var(--ink2)!important}
+.cal{border-color:var(--line)!important;border-radius:3px!important}
+.cal-top b{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-hi)}
+.cal-nav{background:transparent!important;border:1px solid var(--line)!important;color:var(--ink);border-radius:3px!important}
+.cal-grid button{background:var(--slate3)!important;color:var(--ink);border-radius:3px!important}
+.cal-grid button:hover:not(:disabled){background:var(--slate4)!important}
+.cal-grid button:disabled{background:transparent!important;color:#5E554A!important}
+.cal-grid button.today{box-shadow:inset 0 0 0 1px var(--gold)!important}
+.cal-grid button[aria-pressed="true"]{background:linear-gradient(180deg,#F2C879,#D29A45)!important;color:#1B1408!important}
+.cal-grid button.closed{background:repeating-linear-gradient(135deg,#28241F 0 4px,#1C1A18 4px 8px)!important;color:#6E6457!important}
+.pax button{background:transparent!important;border:1px solid var(--line)!important;color:var(--gold-hi);border-radius:3px!important}
+.feebox{background:var(--gold-faint)!important;border-radius:3px!important}.feebox b{color:var(--gold-hi)!important;font-family:var(--serif);font-size:24px!important}
+.res-card .btn-green{background:linear-gradient(180deg,#F07A2A,#D4580C)!important;color:#fff}
+.note{color:var(--muted)}
+/* steps */
+.steps{border-top:1px solid var(--gold-dim)!important}
+.step b{background:var(--slate)!important;color:var(--gold-hi)!important;border:1px solid var(--gold)!important;border-radius:2px!important;transform:rotate(45deg);width:30px!important;height:30px!important;margin-top:-37px!important;box-sizing:border-box!important;font-family:var(--serif)}
+.step b span{display:block;transform:rotate(-45deg)}
+.step h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:23px;color:var(--ink)}
+.step p{color:var(--muted)}
+footer{background:#0D0C0B!important;border-top:1px solid var(--line);color:var(--muted)}
+footer b{color:var(--gold-hi)}
+/* sheets */
+.modal{background:rgba(5,4,3,.7)}
+.sheet{background:var(--slate2)!important;border:1px solid var(--gold-dim);border-radius:4px!important;color:var(--ink)}
+.sheet-head{background:transparent!important;border-bottom:1px solid var(--line)!important}
+.sheet-head h3{font-style:italic;font-size:26px!important;color:var(--gold-hi)}
+.sheet-head .x{background:transparent!important;border:1px solid var(--line)!important;color:var(--ink);border-radius:3px!important}
+.sheet-head .eyebrow{color:var(--muted)}
+.sheet-foot{background:var(--slate)!important;border-top-color:var(--line)!important}
+.progress i{background:var(--slate4)}.progress i.on{background:var(--gold)!important}
+.review{background:var(--slate)!important;border:1px solid var(--line)}
+.qr{background:var(--slate)!important;border-color:var(--line)!important}
+.qr .amt{color:var(--gold-hi)}
+.drop{background:var(--slate)!important;border-color:var(--gold-dim)!important;color:var(--ink2)!important}.drop b{color:var(--gold-hi)!important}
+.ref{color:var(--gold-hi)!important;border-color:var(--gold)!important;font-family:var(--serif)!important}
+.done-box .ic{background:var(--gold-faint);color:var(--gold-hi)}
+.sheet .paynote{background:var(--gold-faint)!important;color:var(--ink2)!important}
+.toast{background:var(--slate4);color:var(--ink);border:1px solid var(--gold-dim)}
+.msg{color:#FF8A73}
+@media(max-width:960px){
+ .hero{min-height:820px}
+ .hero-copy{margin:0 auto}
+ .hero-shot::after{background:linear-gradient(180deg,var(--slate) 0%,rgba(21,20,19,.9) 44%,rgba(21,20,19,.1) 64%,var(--slate) 100%)!important}
+ .res-info{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:560px){
+ .brandname span{font-size:68px}
+ .brandname small{font-size:13px}
+ .tagline{font-size:20px}
+ .hero .cta .btn{min-width:0;flex:1;white-space:nowrap;padding:13px 10px;font-size:15px}
+ .steps{border-top:0!important;border-left:1px solid var(--gold-dim)!important}
+ .step b{margin:0 0 8px -42px!important}
+ .item h3{font-size:18px}.price{font-size:20px}
+ .item .body{padding:2px 10px 14px}
+}
+@media(prefers-reduced-motion:reduce){.reveal span{animation:none}}
 </style>
-<meta name="theme-color" content="#1C1D21">
+<meta name="theme-color" content="#151413">
 </head>
 <body>
 <div class="demo-bar"><b>Preview</b><span>Menu, prices and payment details are placeholders while the website is being set up.</span></div>
@@ -410,20 +575,21 @@ footer{background:var(--night);color:#AEB3BB;margin-top:40px;padding:38px 0}
         <i class="steam s1"></i><i class="steam s2"></i><i class="steam s3"></i></div>
     </div></div>
   <div class="wrap">
-    <div>
-      <h1>Flavorful biryani, ready when you are.</h1>
-      <p class="lead">Order online for pickup or delivery, pay by GCash or Maya, and follow your order from our kitchen to you. Dining in? Reserve your table here.</p>
-      <div class="cta"><a class="btn btn-red" href="#menu">Order now</a><a class="btn btn-ghost" href="#reserve">Reserve a table</a></div>
-      <div class="facts"><span class="open">Macabebe, Pampanga</span><span>🛵 Pickup & delivery</span><span>🍽️ Dine-in</span></div>
+    <div class="hero-copy">
+      <p class="orn">Macabebe, Pampanga</p>
+      <h1 class="brandname reveal"><span>Coastal</span><small>BIRYANI</small></h1>
+      <p class="tagline">Flavorful biryani, ready when you are.</p>
+      <div class="tagline-rule"></div>
+      <div class="cta"><a class="btn btn-gold" href="#menu">See the menu</a><a class="btn btn-red" href="#reserve">Reserve a table</a></div>
+      <p class="hero-meta">Pickup, delivery within 5 km, and dine-in</p>
     </div>
-    
   </div>
-  <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" style="height:clamp(48px,8vw,110px)"><path d="M0 70 C240 20 420 110 720 62 C1000 18 1180 96 1440 40 L1440 120 L0 120Z" fill="#3CC4F0"/><path d="M0 92 C260 52 470 128 760 86 C1040 46 1220 112 1440 72 L1440 120 L0 120Z" fill="#F1F5F6"/></svg>
+  <svg class="gold-wave" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C240 4 420 26 720 14C1000 3 1180 24 1440 10" fill="none" stroke="#D9A24E" stroke-opacity=".55" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M0 21C260 10 470 30 760 19C1040 9 1220 28 1440 16" fill="none" stroke="#D9A24E" stroke-opacity=".22" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 </header>
 
 <section id="menu">
   <div class="wrap">
-    <div class="sec-head"><div><h2>What are you craving?</h2></div><p class="sub">Prices include VAT.</p></div>
+    <div class="sec-title"><p class="orn">Our menu</p><h2>What are you craving?</h2><p>Prices include VAT.</p></div>
     <div class="shop">
       <div>
         <div class="cats" id="cats" role="group" aria-label="Menu categories"></div>
@@ -445,7 +611,7 @@ footer{background:var(--night);color:#AEB3BB;margin-top:40px;padding:38px 0}
   <div class="wrap">
     <div class="res">
       <div class="res-head">
-        <div><p class="eyebrow">Dine-in</p><h2>Reserve a table</h2>
+        <div><p class="orn">Dine-in</p><h2>Reserve a table</h2>
         <p class="sub" style="margin-top:8px">Reserve your seats here, then order your food when you arrive.</p></div>
         <ul class="res-info">
           <li><i>💵</i><span><b>₱200 off your bill</b>The fee is deducted when you pay</span></li>
@@ -488,12 +654,12 @@ footer{background:var(--night);color:#AEB3BB;margin-top:40px;padding:38px 0}
 
 <section id="how">
   <div class="wrap">
-    <div class="sec-head"><div><h2>From order to table</h2></div></div>
+    <div class="sec-title"><p class="orn">How it works</p><h2>From order to table</h2></div>
     <div class="steps">
-      <div class="step"><b>1</b><h3>Order or reserve</h3><p>Pick your food or your table. See the total right away.</p></div>
-      <div class="step"><b>2</b><h3>Pay first</h3><p>Send by GCash or Maya and upload your receipt.</p></div>
-      <div class="step"><b>3</b><h3>We confirm</h3><p>Our cashier checks the payment. If there's a problem, you'll see it in your inbox.</p></div>
-      <div class="step"><b>4</b><h3>Track it live</h3><p>Preparing, cooking, then ready for pickup or on the way to you.</p></div>
+      <div class="step"><b><span>1</span></b><h3>Order or reserve</h3><p>Pick your food or your table. See the total right away.</p></div>
+      <div class="step"><b><span>2</span></b><h3>Pay first</h3><p>Send by GCash or Maya and upload your receipt.</p></div>
+      <div class="step"><b><span>3</span></b><h3>We confirm</h3><p>Our cashier checks the payment. If there's a problem, you'll see it in your inbox.</p></div>
+      <div class="step"><b><span>4</span></b><h3>Track it live</h3><p>Preparing, cooking, then ready for pickup or on the way to you.</p></div>
     </div>
   </div>
 </section>
