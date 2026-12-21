@@ -153,9 +153,9 @@ $("#logout").onclick=()=>{unsubs.forEach(u=>u());unsubs=[];cur=null;rec=null;msg
 
 const OSTEPS=[["verify","Payment check"],["preparing","Preparing"],["cooking","Cooking"],["ready","Ready"],["done","Completed"]];
 function orderStatus(o){const dl=o.type==="delivery";
-  return({verify:["🔎","Checking your payment","Our cashier is confirming your GCash or Maya payment. We'll start once it's confirmed.",true],
+  return({verify:["🔎","Checking your payment","We'll start preparing your order once your payment is confirmed.",true],
     payfail:["⚠️","Payment not received yet","We couldn't confirm your payment. Please check the note below and upload a new screenshot.",false],
-    preparing:["🧾","Payment confirmed · Preparing","Your order is in the queue. The kitchen is getting your ingredients ready.",true],
+    preparing:["🧾","Payment confirmed · Preparing","Thank you! Your payment is confirmed and the kitchen is preparing your order.",true],
     cooking:["🔥","Cooking now","Your food is on the stove. Almost there!",true],
     ready:dl?["🛵","Out for delivery","Your order is on the way to you.",true]:["🛍️","Ready for pickup!","Show your code "+o.code+" at the counter.",false],
     done:["💚",dl?"Delivered":"Picked up","Thank you for ordering from Hapag Kitchen!",false]})[o.status]}
@@ -173,7 +173,7 @@ function drawOrder(o){
   const idx=o.status==="payfail"?0:OSTEPS.findIndex(s=>s[0]===o.status);
   const at=s=>{const l=(o.log||[]).filter(x=>x.s===s).pop();return l?tm(l.t):""};
   const steps=OSTEPS.map((s,i)=>{const lab=i===3?(o.type==="delivery"?"On the way":"Ready"):s[1];const cls=o.status==="done"||i<idx?"done":i===idx?"now":"";return`<div class="st ${cls}"><i></i>${lab}<small>${at(s[0])||"&nbsp;"}</small></div>`}).join("");
-  $("#statusCard").innerHTML=`<div class="top"><span class="code">${esc(o.code)}</span><span class="note">${o.type==="delivery"?"🛵 Delivery":"🛍️ Pickup"} · ${esc(o.when)}</span></div>
+  $("#statusCard").innerHTML=`<div class="top"><span class="code">${esc(o.code)}</span><span class="note">${o.type==="delivery"?"🛵 Delivery":"🛍️ Pickup"}</span></div>
    <div class="big"><span class="ic ${live?"pulse":""}" aria-hidden="true">${ic}</span><div><h1>${title}</h1><p>${sub}</p></div></div>
    <div class="steps" aria-label="Order progress">${steps}</div>
    ${o.status==="payfail"?`<div class="alert"><b>Note from the cashier:</b><span>${esc(o.failReason||"We didn't receive the payment yet.")}</span>
@@ -210,7 +210,7 @@ function drawThread(){
   const isR=cur.code.startsWith("RSV");
   const locked=isR&&["arrived","dining","billed","noshow"].includes(rec.status);
   $("#compose").hidden=locked;$("#chips").hidden=locked;$("#closedNote").hidden=!locked;
-  const welcome={from:"system",t:rec.created,text:isR?"We got your reservation request. Our staff is checking your ₱200 payment. It will be deducted from your bill when you dine in. Non-refundable only if you don't show up.":"We got your order and payment screenshot. Our cashier is checking your payment now."};
+  const welcome={from:"system",t:rec.created,text:isR?`Booking ${rec.code} received ✓ Our staff is checking your ₱200 payment. Show this code when you arrive. The ₱200 is deducted from your bill, and is non-refundable only if you don't show up.`:`Order ${rec.code} received ✓ Our cashier is checking your payment. Once it's confirmed, we'll start preparing your order. This page saves your order, so you can come back anytime.`};
   const th=$("#thread");
   th.innerHTML=[welcome,...msgs].map(m=>`<div class="bub ${m.from}${m.from==="system"&&/not received|couldn't/i.test(m.text)?" bad":""}">${esc(m.text)}<small>${m.from==="staff"?"Hapag Kitchen · ":""}${tm(m.t)}</small></div>`).join("");
   th.scrollTop=th.scrollHeight;

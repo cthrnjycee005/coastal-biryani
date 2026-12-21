@@ -90,11 +90,33 @@ h2{font-size:clamp(30px,3.6vw,42px)}
 .mbar{display:none}
 .item.soldout .pic{filter:grayscale(1);opacity:.6}.item.soldout h3,.item.soldout .price{color:var(--muted)}.badge.so{color:#fff!important;background:var(--ink)!important}.badge.nw{color:#fff!important;background:var(--green)!important}
 /* reservation */
-.res{background:var(--green);color:#F3EFE6;border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1.1fr;gap:34px}
+.res{background:var(--green);color:#F3EFE6;border-radius:28px;padding:30px;display:grid;gap:22px}
+.res-head{display:grid;grid-template-columns:1fr 1.6fr;gap:24px;align-items:center}
+.res-info{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.res-info li{display:flex;gap:10px;font-size:13.5px;color:#CFE0D6;background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px}
+.res-info li b{display:block;color:#fff;font-size:14.5px}
+.res-info li i{font-style:normal;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.res-card{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px}
+.cal-col,.det-col{display:grid;gap:12px;align-content:start}
+.cal{border:1.5px solid var(--line);border-radius:18px;padding:12px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-top b{font-family:var(--serif);font-size:19px}
+.cal-nav{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;line-height:1}
+.cal-nav:disabled{opacity:.3;cursor:not-allowed}
+.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-dow span{font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
+.cal-grid button{aspect-ratio:1;border:0;border-radius:12px;background:var(--cream);font-weight:700;font-size:15px}
+.cal-grid button:hover:not(:disabled){background:var(--cream2)}
+.cal-grid button:disabled{background:transparent;color:#C9C0B2;cursor:not-allowed}
+.cal-grid button.today{box-shadow:inset 0 0 0 2px var(--mustard)}
+.cal-grid button[aria-pressed="true"]{background:var(--green);color:#fff}
+.cal-grid span{aspect-ratio:1}
 .res h2{color:#fff}
+@media(max-width:960px){.res-head,.res-card{grid-template-columns:1fr}}
+@media(max-width:560px){.res-info li{font-size:12px;padding:8px}.res-info li b{font-size:13px}.res-info li i{display:none}.res-card{padding:16px}.res{padding:20px 14px}}
 .res .sub{color:#CFE0D6}
 .res ul{list-style:none;display:grid;gap:12px;margin-top:20px}
-.res li{display:flex;gap:12px;font-size:15px}
+
 .res li b{display:block;color:#fff}
 .res li i{font-style:normal;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
 .res form{background:#fff;color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:14px}
@@ -239,30 +261,43 @@ footer a{color:#fff}
 <section id="reserve">
   <div class="wrap">
     <div class="res">
-      <div>
-        <p class="eyebrow" style="color:var(--mustard)">Dine-in</p>
-        <h2>Reserve a table</h2>
-        <p class="sub" style="margin-top:10px">Reserve your seats here, then order your food at the restaurant. Pick a date, time and how many of you are coming, and we'll give you a booking code.</p>
-        <ul>
-          <li><i>💵</i><span><b>₱200 reservation fee, deducted from your bill</b>Reserve your seats now, order your food when you get here. We'll take the ₱200 off your bill.</span></li><li><i>🚫</i><span><b>Non-refundable if you don't show up</b>So the table isn't wasted if plans change.</span></li>
-          <li><i>🔑</i><span><b>Booking code</b>Show it when you arrive and again when you pay, so we can deduct your ₱200.</span></li>
-          <li><i>⏰</i><span><b>15-minute grace period</b>After that, the table may be given to walk-in guests.</span></li>
+      <div class="res-head">
+        <div><p class="eyebrow" style="color:var(--mustard)">Dine-in</p><h2>Reserve a table</h2>
+        <p class="sub" style="margin-top:8px">Reserve your seats here, then order your food when you arrive.</p></div>
+        <ul class="res-info">
+          <li><i>💵</i><span><b>₱200 off your bill</b>The fee is deducted when you pay</span></li>
+          <li><i>🚫</i><span><b>Non-refundable</b>Only if you don't show up</span></li>
+          <li><i>🔑</i><span><b>Booking code</b>Show it when you arrive</span></li>
+          <li><i>⏰</i><span><b>15-min grace</b>Then the table may go to walk-ins</span></li>
         </ul>
       </div>
-      <form id="resForm" novalidate>
-        <div class="grid2">
-          <div class="field"><label for="rDate">Date</label><input type="date" id="rDate" required></div>
-          <div class="field"><span class="lab" id="paxLab">How many guests?</span><div class="pax" role="group" aria-labelledby="paxLab"><button type="button" id="paxMinus" aria-label="Fewer guests">−</button><output id="paxOut" aria-live="polite">2</output><button type="button" id="paxPlus" aria-label="More guests">+</button></div></div>
+      <form id="resForm" class="res-card" novalidate>
+        <div class="cal-col">
+          <span class="lab" id="calLab">1. Pick a date</span>
+          <div class="cal" aria-labelledby="calLab">
+            <div class="cal-top"><button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">‹</button><b id="calTitle"></b><button type="button" class="cal-nav" id="calNext" aria-label="Next month">›</button></div>
+            <div class="cal-dow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <input type="hidden" id="rDate">
+          <p class="note" id="calPicked"></p>
         </div>
-        <div class="field"><span class="lab">Time</span><div class="times" id="times" role="group" aria-label="Time"></div></div>
-        <div class="grid2">
-          <div class="field"><label for="rName">Name</label><input id="rName" autocomplete="name" required></div>
-          <div class="field"><label for="rMobile">Mobile number</label><input id="rMobile" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required></div>
+        <div class="det-col">
+          <span class="lab">2. Time and guests</span>
+          <div class="grid2">
+            <div class="field"><label for="rTimeIn">Arrival time</label><input type="time" id="rTimeIn" min="11:00" max="20:00" step="900" required><small class="note">Open 11:00 AM to 8:00 PM</small></div>
+            <div class="field"><span class="lab" id="paxLab">Guests</span><div class="pax" role="group" aria-labelledby="paxLab"><button type="button" id="paxMinus" aria-label="Fewer guests">−</button><output id="paxOut" aria-live="polite">2</output><button type="button" id="paxPlus" aria-label="More guests">+</button></div></div>
+          </div>
+          <span class="lab" style="margin-top:4px">3. Your details</span>
+          <div class="grid2">
+            <div class="field"><label for="rName">Name</label><input id="rName" autocomplete="name" required></div>
+            <div class="field"><label for="rMobile">Mobile number</label><input id="rMobile" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required></div>
+          </div>
+          <div class="field"><label for="rNote">Occasion or request (optional)</label><input id="rNote" placeholder="Birthday, high chair, near the window…"></div>
+          <div class="feebox"><span>Reservation fee<br><small class="note">Deducted from your bill · Non-refundable if you don't show up</small></span><b>₱200</b></div>
+          <p class="msg" id="rMsg" role="alert"></p>
+          <button class="btn btn-green" type="submit">Continue to payment</button>
         </div>
-        <div class="field"><label for="rNote">Occasion or request (optional)</label><input id="rNote" placeholder="Birthday, high chair, near the window…"></div>
-        <div class="feebox"><span>Reservation fee<br><small class="note">Deducted from your bill · Non-refundable if you don't show up</small></span><b>₱200</b></div>
-        <p class="msg" id="rMsg" role="alert"></p>
-        <button class="btn btn-green" type="submit">Continue to payment</button>
       </form>
     </div>
   </div>
@@ -302,13 +337,13 @@ footer a{color:#fff}
           <div class="field"><label for="cMobile">Mobile number</label><input id="cMobile" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX"></div>
         </div>
         <div class="field" id="addrField" hidden><label for="cAddr">Delivery address</label><textarea id="cAddr" autocomplete="street-address" placeholder="House no., street, barangay, landmark"></textarea><span class="note">Within 5 km of the restaurant. Delivery fee ₱60.</span></div>
-        <div class="field"><label for="cWhen" id="whenLab">Pickup time</label><select id="cWhen"></select></div>
+        <div class="paynote" style="background:#EAF2EE;color:var(--green)">⏱️ <span id="whenNote">We start preparing as soon as your payment is confirmed. You can follow every step on your order page.</span></div>
         <div class="field"><label for="cNote">Note for the kitchen (optional)</label><input id="cNote" placeholder="Less spicy, extra rice, no onions…"></div>
       </div>
       <div data-co="2" hidden style="display:grid;gap:14px">
         <div class="qr"><div class="code" role="img" aria-label="Sample GCash QR code"></div><div><p class="eyebrow">Amount to pay</p><p class="amt" id="payAmt">₱0</p><p class="note">Send by GCash or Maya to <b>Hapag Kitchen · 0917 000 0000</b> (sample).</p></div></div>
         <div class="field"><label for="cRef">Reference number</label><input id="cRef" inputmode="numeric" placeholder="13-digit reference from your receipt"></div>
-        <label class="drop" id="coDrop"><input type="file" id="coFile" accept="image/*"><b>Upload your payment screenshot</b><br><span>We check it before we start cooking</span></label>
+        <label class="drop" id="coDrop"><input type="file" id="coFile" accept="image/*"><b>Upload your payment screenshot</b><br><span>Your order is prepared only after we confirm your payment</span></label>
         <div class="review" id="coReview"></div>
       </div>
       <div data-co="3" hidden>
@@ -317,8 +352,9 @@ footer a{color:#fff}
           <h3 style="font-size:26px">Order sent!</h3>
           <p class="sub">Your order code:</p>
           <div class="ref" id="coCode">ORD-0000</div>
-          <p class="note" style="max-width:340px">We're checking your payment now. Track your order and chat with us on your order page. To open it later, use this code and the last 4 digits of your mobile.</p>
-          <a class="btn btn-green" id="coTrack" href="track.html">Track my order</a>
+          <p class="note" style="max-width:340px">We're checking your payment. Once it's confirmed, we'll start preparing your order.</p>
+          <p class="note" style="font-weight:700;color:var(--green)" id="coGo">Opening your order page…</p>
+          <a class="btn btn-green" id="coTrack" href="track.html">Open my order page now</a>
         </div>
       </div>
       <p class="msg" id="coMsg" role="alert"></p>
@@ -346,7 +382,8 @@ footer a{color:#fff}
           <p class="sub">Your booking code:</p>
           <div class="ref" id="rsCode">RSV-0000</div>
           <p class="note" style="max-width:340px">Show this code when you arrive and when you pay your bill, so we can deduct your ₱200. We'll confirm once we've checked your payment.</p>
-          <a class="btn btn-green" id="rsTrack" href="track.html">Open my booking</a>
+          <p class="note" style="font-weight:700;color:var(--green)">Opening your booking page…</p>
+          <a class="btn btn-green" id="rsTrack" href="track.html">Open my booking page now</a>
         </div>
       </div>
       <p class="msg" id="rsMsg" role="alert"></p>
@@ -430,15 +467,14 @@ function slots(){const out=[];const now=new Date();for(let h=10;h<21;h++)for(con
 const fmtT=d=>d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
 function coFields(){
   $("#addrField").hidden=mode!=="delivery";
-  $("#whenLab").textContent=mode==="delivery"?"Delivery time":"Pickup time";
-  const s=slots();$("#cWhen").innerHTML=`<option value="ASAP">As soon as possible (about 30 min)</option>`+s.map(d=>`<option>${fmtT(d)}</option>`).join("");
+  $("#whenNote").textContent=mode==="delivery"?"We start preparing as soon as your payment is confirmed, then send it out for delivery. You can follow every step on your order page.":"We start preparing as soon as your payment is confirmed. We'll tell you on your order page when it's ready for pickup.";
 }
 function coGo(n){coStep=n;$$("[data-co]").forEach(x=>x.hidden=+x.dataset.co!==n);$("#coMsg").textContent="";
   $("#coStep").textContent=n<3?`Step ${n} of 2`:"Done";$("#coTitle").textContent=["","Your details","Pay first","Thank you!"][n];
   $$("#coProg i").forEach((x,i)=>x.classList.toggle("on",i<n));$("#coFoot").hidden=n===3;$("#coBack").textContent=n===1?"Cancel":"Back";
   $("#coNext").textContent=n===1?"Continue to payment":"Place order";
   if(n===2){const t=totals();$("#payAmt").textContent=peso(t.total);
-    $("#coReview").innerHTML=Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id===id);return`<div><span>${q} × ${m.n}</span><b>${peso(m.p*q)}</b></div>`}).join("")+(t.fee?`<div><span>Delivery fee</span><b>${peso(t.fee)}</b></div>`:"")+`<div style="border-top:1px dashed var(--line);padding-top:6px"><span>Total · ${mode==="delivery"?"Delivery":"Pickup"} · ${$("#cWhen").value}</span><b>${peso(t.total)}</b></div>`}
+    $("#coReview").innerHTML=Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id===id);return`<div><span>${q} × ${m.n}</span><b>${peso(m.p*q)}</b></div>`}).join("")+(t.fee?`<div><span>Delivery fee</span><b>${peso(t.fee)}</b></div>`:"")+`<div style="border-top:1px dashed var(--line);padding-top:6px"><span>Total · ${mode==="delivery"?"Delivery":"Pickup"} · ASAP</span><b>${peso(t.total)}</b></div>`}
 }
 $("#checkoutBtn").onclick=()=>{cartEl.classList.remove("drawer");$("#cartClose").hidden=true;coFields();coGo(1);openModal("#coModal")};
 $("#coBack").onclick=()=>coStep===1?closeModals():coGo(1);
@@ -455,36 +491,47 @@ $("#coNext").onclick=async()=>{
   if(cleanMobile($("#cRef").value).length<6)return m.textContent="Please enter the reference number from your receipt.";
   if(!$("#coDrop").classList.contains("done"))return m.textContent="Please upload your payment screenshot.";
   const t=totals(),mob=cleanMobile($("#cMobile").value),now=Date.now();
-  const o={name:$("#cName").value.trim(),mobile:mob,type:mode,address:mode==="delivery"?$("#cAddr").value.trim():"",when:$("#cWhen").value,note:$("#cNote").value.trim(),
+  const o={name:$("#cName").value.trim(),mobile:mob,type:mode,address:mode==="delivery"?$("#cAddr").value.trim():"",when:"ASAP",note:$("#cNote").value.trim(),
     items:Object.entries(cart).map(([id,q])=>({id,q,n:MENU.find(x=>x.id===id).n,p:MENU.find(x=>x.id===id).p})),sub:t.sub,fee:t.fee,total:t.total,
     pay:{method:"GCash/Maya",ref:cleanMobile($("#cRef").value),proof:coProof||""},status:"verify",created:now,log:[{s:"verify",t:now}],unreadStaff:1,unreadCust:0};
   const btn=$("#coNext");btn.disabled=true;btn.textContent="Sending…";let c;
   try{c=await createUnique("orders","ORD",mob,o)}catch(err){console.error(err);btn.disabled=false;btn.textContent="Place order";return m.textContent="We couldn't send your order. Please check your internet and try again."}
   btn.disabled=false;
   rememberMe(c,mob);
-  $("#coCode").textContent=c;$("#coTrack").href="track.html?code="+c;
+  $("#coCode").textContent=c;$("#coTrack").href="track.html?code="+c;setTimeout(()=>{location.href="track.html?code="+c},3500);
   Object.keys(cart).forEach(k=>delete cart[k]);drawMenu();drawCart();coGo(3);
 };
 
 /* ---------- reservation ---------- */
 let pax=2,rTime=null,rsProof=null;
-const today=new Date(),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-$("#rDate").min=iso(today);$("#rDate").value=iso(today);
-const max=new Date();max.setDate(max.getDate()+30);$("#rDate").max=iso(max);
-function drawTimes(){
-  const sel=$("#rDate").value,isToday=sel===iso(new Date()),taken={};
-  const list=[];for(let h=11;h<=20;h++)for(const m of[0,30]){if(h===20&&m===30)continue;const t=new Date();t.setHours(h,m,0,0);list.push({lab:fmtT(t),past:isToday&&t-new Date()<60*60000})}
-  $("#times").innerHTML=list.map(x=>{const full=(taken[x.lab]||0)+pax>20;return`<button type="button" data-time="${x.lab}" aria-pressed="${rTime===x.lab}" ${x.past||full?"disabled":""}>${x.lab}</button>`}).join("");
-}
-$("#rDate").onchange=()=>{rTime=null;drawTimes()};
-$("#times").onclick=e=>{const b=e.target.closest("[data-time]");if(!b||b.disabled)return;rTime=b.dataset.time;$$("#times button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MAXDAYS=30;let calM=new Date();calM.setDate(1);
+function lastBookable(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+MAXDAYS);return d}
+function todayFull(){const n=new Date();return n.getHours()*60+n.getMinutes()>19*60}
+function drawCal(){const y=calM.getFullYear(),mo=calM.getMonth();const t0=new Date();t0.setHours(0,0,0,0);const last=lastBookable();
+  $("#calTitle").textContent=calM.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+  const first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate();let h="";
+  for(let i=0;i<first;i++)h+="<span></span>";
+  for(let d=1;d<=days;d++){const dt=new Date(y,mo,d);const v=iso(dt);const off=dt<t0||dt>last||(+dt===+t0&&todayFull());
+    h+=`<button type="button" data-d="${v}" ${off?"disabled":""} class="${+dt===+t0?"today":""}" aria-pressed="${$("#rDate").value===v}" aria-label="${dt.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}">${d}</button>`}
+  $("#calGrid").innerHTML=h;
+  $("#calPrev").disabled=y===t0.getFullYear()&&mo===t0.getMonth();
+  $("#calNext").disabled=new Date(y,mo+1,1)>last;
+  const v=$("#rDate").value;$("#calPicked").innerHTML=v?`Selected: <b>${new Date(v+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</b>`:"Tap a date to choose.";}
+$("#calGrid").onclick=e=>{const b=e.target.closest("[data-d]");if(!b||b.disabled)return;$("#rDate").value=b.dataset.d;drawCal()};
+$("#calPrev").onclick=()=>{calM.setMonth(calM.getMonth()-1);drawCal()};
+$("#calNext").onclick=()=>{calM.setMonth(calM.getMonth()+1);drawCal()};
 $("#paxMinus").onclick=()=>{pax=Math.max(1,pax-1);$("#paxOut").textContent=pax};
 $("#paxPlus").onclick=()=>{pax=Math.min(12,pax+1);$("#paxOut").textContent=pax;if(pax===12)toast("For 13 or more, please message us on Facebook.")};
-function initDate(){$("#rDate").value=iso(new Date());drawTimes();if(!$$("#times button:not([disabled])").length){const t=new Date();t.setDate(t.getDate()+1);$("#rDate").value=iso(t);drawTimes()}}
+function initDate(){$("#rDate").value="";calM=new Date();calM.setDate(1);drawCal()}
 initDate();
+function readTime(){const v=$("#rTimeIn").value;if(!v)return{err:"Please set your arrival time."};const[h,mi]=v.split(":").map(Number);const mins=h*60+mi;
+  if(mins<11*60||mins>20*60)return{err:"Please choose a time between 11:00 AM and 8:00 PM."};
+  if($("#rDate").value===iso(new Date())){const n=new Date();if(mins<n.getHours()*60+n.getMinutes()+60)return{err:"For today, please choose a time at least 1 hour from now."}}
+  const d=new Date();d.setHours(h,mi,0,0);return{lab:fmtT(d)}}
 $("#resForm").onsubmit=e=>{e.preventDefault();const m=$("#rMsg");
   if(!$("#rDate").value)return m.textContent="Please pick a date.";
-  if(!rTime)return m.textContent="Please pick a time.";
+  const tt=readTime();if(tt.err)return m.textContent=tt.err;rTime=tt.lab;
   if(!$("#rName").value.trim())return m.textContent="Please enter your name.";
   if(cleanMobile($("#rMobile").value).length<10)return m.textContent="Please enter a valid mobile number.";
   m.textContent="";
@@ -504,9 +551,9 @@ $("#rsPay").onclick=async()=>{const m=$("#rsMsg");
   try{c=await createUnique("reservations","RSV",mob,r)}catch(err){console.error(err);btn.disabled=false;btn.textContent="Book my table";return m.textContent="We couldn't send your booking. Please check your internet and try again."}
   btn.disabled=false;btn.textContent="Book my table";
   rememberMe(c,mob);
-  $("#rsCode").textContent=c;$("#rsTrack").href="track.html?code="+c;
+  $("#rsCode").textContent=c;$("#rsTrack").href="track.html?code="+c;setTimeout(()=>{location.href="track.html?code="+c},4500);
   $$("[data-rs]").forEach(x=>x.hidden=x.dataset.rs!=="2");$("#rsFoot").hidden=true;
-  $("#resForm").reset();rTime=null;pax=2;$("#paxOut").textContent=2;$("#rAgree").checked=false;initDate();
+  $("#resForm").reset();rTime=null;pax=2;$("#rTimeIn").value="";$("#paxOut").textContent=2;$("#rAgree").checked=false;initDate();
 };
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 onSnapshot(collection(fs,"menu"),q=>{const L=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.sort??999)-(b.sort??999));MENU=L.length?L:DEFAULT_MENU;syncCart();drawCats();drawMenu();drawCart()},err=>console.error(err));
