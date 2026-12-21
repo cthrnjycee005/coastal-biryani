@@ -1072,7 +1072,7 @@ $("#mbar").onclick=()=>{cartEl.classList.add("drawer");$("#cartClose").hidden=fa
 $("#cartClose").onclick=()=>{cartEl.classList.remove("drawer");$("#cartClose").hidden=true;drawCart()};
 
 /* ---------- menu book ---------- */
-let view="book",bookPos=0,flipping=false;
+let view="book",bookPos=0,flipping=false,stableH=innerHeight;
 const BLURB={"Biryani":"Layered, fragrant and generous","Basmati rice meals":"Pinoy favorites on fragrant basmati","Rice meals":"Classic ulam with steamed rice","À la carte":"Made for the middle of the table","Add-ons":"A little extra on the side"};
 function perPage(){return innerWidth<=560?4:4}
 function single(){return innerWidth<=900}
@@ -1101,7 +1101,7 @@ function drawBook(){
  if(view!=="book")return;
  const one=single();
  const b0=$("#book");b0.className="book"+(one?" one":"");
- if(one){const target=innerHeight-64-60-70;for(let pp=4;pp>=2;pp--){BOOK=buildPages(pp);if(pp===2||bookH()<=target)break}}else BOOK=buildPages();
+ if(one){const target=stableH-64-60-70;for(let pp=4;pp>=2;pp--){BOOK=buildPages(pp);if(pp===2||bookH()<=target)break}}else BOOK=buildPages();
  const P=BOOK.P;
  const step=one?1:2,max=one?P.length-1:P.length-2;
  bookPos=Math.max(0,Math.min(bookPos-(bookPos%step),max));
@@ -1161,7 +1161,7 @@ $("#book").addEventListener("click",e=>{const g=e.target.closest("[data-goto]");
   const complete=S.F.t>.45||(v>.0012&&S.F.t>.08);const rem=complete?1-S.F.t:S.F.t;endFlip(S.F,complete,Math.round(220+rem*520))};
  el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)})();
 document.addEventListener("keydown",e=>{if(view!=="book"||!$("#bookWrap").matches(":hover, :focus-within"))return;if(e.key==="ArrowRight")flip(1);if(e.key==="ArrowLeft")flip(-1)});
-let rzT;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(drawBook,150)});
+let rzT,lastW=innerWidth;addEventListener("resize",()=>{if(innerWidth===lastW)return;lastW=innerWidth;stableH=innerHeight;clearTimeout(rzT);rzT=setTimeout(drawBook,150)});
 
 /* ---------- checkout ---------- */
 let coStep=1,coProof=null,lastFocus=null;
