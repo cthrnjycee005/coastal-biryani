@@ -98,6 +98,7 @@ h2{font-size:clamp(30px,3.6vw,42px)}
 .res-info li i{font-style:normal;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
 .res-card{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px}
 .cal-col,.det-col{display:grid;gap:12px;align-content:start}
+.tpick{display:flex;align-items:center;gap:6px}.tpick select{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:12px 10px;font-size:16px;background:#fff}.tpick span{font-weight:700}
 .cal{border:1.5px solid var(--line);border-radius:18px;padding:12px}
 .cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .cal-top b{font-family:var(--serif);font-size:19px}
@@ -285,7 +286,7 @@ footer a{color:#fff}
         <div class="det-col">
           <span class="lab">2. Time and guests</span>
           <div class="grid2">
-            <div class="field"><label for="rTimeIn">Arrival time</label><input type="time" id="rTimeIn" min="11:00" max="20:00" step="900" required><small class="note">Open 11:00 AM to 8:00 PM</small></div>
+            <div class="field"><span class="lab" id="tLab">Arrival time</span><div class="tpick" role="group" aria-labelledby="tLab"><select id="rHour" aria-label="Hour"></select><span>:</span><select id="rMin" aria-label="Minutes"><option value="00">00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option></select></div><small class="note">Open 11:00 AM to 8:00 PM</small></div>
             <div class="field"><span class="lab" id="paxLab">Guests</span><div class="pax" role="group" aria-labelledby="paxLab"><button type="button" id="paxMinus" aria-label="Fewer guests">−</button><output id="paxOut" aria-live="polite">2</output><button type="button" id="paxPlus" aria-label="More guests">+</button></div></div>
           </div>
           <span class="lab" style="margin-top:4px">3. Your details</span>
@@ -518,14 +519,21 @@ function drawCal(){const y=calM.getFullYear(),mo=calM.getMonth();const t0=new Da
   $("#calPrev").disabled=y===t0.getFullYear()&&mo===t0.getMonth();
   $("#calNext").disabled=new Date(y,mo+1,1)>last;
   const v=$("#rDate").value;$("#calPicked").innerHTML=v?`Selected: <b>${new Date(v+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</b>`:"Tap a date to choose.";}
-$("#calGrid").onclick=e=>{const b=e.target.closest("[data-d]");if(!b||b.disabled)return;$("#rDate").value=b.dataset.d;drawCal()};
+$("#calGrid").onclick=e=>{const b=e.target.closest("[data-d]");if(!b||b.disabled)return;$("#rDate").value=b.dataset.d;drawCal();drawHours()};
 $("#calPrev").onclick=()=>{calM.setMonth(calM.getMonth()-1);drawCal()};
 $("#calNext").onclick=()=>{calM.setMonth(calM.getMonth()+1);drawCal()};
 $("#paxMinus").onclick=()=>{pax=Math.max(1,pax-1);$("#paxOut").textContent=pax};
 $("#paxPlus").onclick=()=>{pax=Math.min(12,pax+1);$("#paxOut").textContent=pax;if(pax===12)toast("For 13 or more, please message us on Facebook.")};
-function initDate(){$("#rDate").value="";calM=new Date();calM.setDate(1);drawCal()}
+function initDate(){$("#rDate").value="";calM=new Date();calM.setDate(1);drawCal();drawHours()}
 initDate();
-function readTime(){const v=$("#rTimeIn").value;if(!v)return{err:"Please set your arrival time."};const[h,mi]=v.split(":").map(Number);const mins=h*60+mi;
+function hourLab(h){return (h%12||12)+(h<12?" AM":" PM")}
+function drawHours(){const sel=$("#rHour").value;const isT=$("#rDate").value===iso(new Date());const n=new Date();const minM=isT?n.getHours()*60+n.getMinutes()+60:0;
+  let h=`<option value="">Hour</option>`;for(let x=11;x<=20;x++){if(x*60+45<minM)continue;h+=`<option value="${x}">${hourLab(x)}</option>`}
+  $("#rHour").innerHTML=h;if([...$("#rHour").options].some(o=>o.value===sel))$("#rHour").value=sel;drawMins()}
+function drawMins(){const h=+$("#rHour").value;const isT=$("#rDate").value===iso(new Date());const n=new Date();const minM=isT?n.getHours()*60+n.getMinutes()+60:0;
+  [...$("#rMin").options].forEach(o=>{const m=h*60+ +o.value;o.disabled=!!h&&((h===20&&o.value!=="00")||m<minM)});if($("#rMin").selectedOptions[0]&&$("#rMin").selectedOptions[0].disabled){const ok=[...$("#rMin").options].find(o=>!o.disabled);if(ok)$("#rMin").value=ok.value}}
+$("#rHour").onchange=drawMins;
+function readTime(){if(!$("#rHour").value)return{err:"Please choose your arrival time."};const h=+$("#rHour").value,mi=+$("#rMin").value;const mins=h*60+mi;
   if(mins<11*60||mins>20*60)return{err:"Please choose a time between 11:00 AM and 8:00 PM."};
   if($("#rDate").value===iso(new Date())){const n=new Date();if(mins<n.getHours()*60+n.getMinutes()+60)return{err:"For today, please choose a time at least 1 hour from now."}}
   const d=new Date();d.setHours(h,mi,0,0);return{lab:fmtT(d)}}
@@ -553,7 +561,7 @@ $("#rsPay").onclick=async()=>{const m=$("#rsMsg");
   rememberMe(c,mob);
   $("#rsCode").textContent=c;$("#rsTrack").href="track.html?code="+c;setTimeout(()=>{location.href="track.html?code="+c},4500);
   $$("[data-rs]").forEach(x=>x.hidden=x.dataset.rs!=="2");$("#rsFoot").hidden=true;
-  $("#resForm").reset();rTime=null;pax=2;$("#rTimeIn").value="";$("#paxOut").textContent=2;$("#rAgree").checked=false;initDate();
+  $("#resForm").reset();rTime=null;pax=2;$("#rHour").value="";$("#rMin").value="00";$("#paxOut").textContent=2;$("#rAgree").checked=false;initDate();
 };
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 onSnapshot(collection(fs,"menu"),q=>{const L=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.sort??999)-(b.sort??999));MENU=L.length?L:DEFAULT_MENU;syncCart();drawCats();drawMenu();drawCart()},err=>console.error(err));
