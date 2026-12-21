@@ -747,6 +747,9 @@ body{position:relative;z-index:0}
  .inside{padding:40px 30px}
 }
 @media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+.shop>div{min-width:0}
+@media(max-width:960px){.menu-bar{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:0}.menu-bar .cats{width:auto;flex:none;align-self:stretch!important}.viewtog{order:-1;align-self:flex-end;margin:0 0 12px}}
+.dish.ph{grid-template-columns:64px 1fr auto;grid-template-areas:"i n p" "i d a"}.dimg{grid-area:i;width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-dim);align-self:start}.item .pic{position:relative}
 </style>
 <meta name="theme-color" content="#151413">
 </head>
@@ -1000,6 +1003,9 @@ const DEFAULT_MENU=[
  {"id": "x-yogurt", "cat": "Add-ons", "n": "Yogurt Sauce (Extra)", "d": "Cool, tangy yogurt sauce, the perfect partner to biryani.", "p": 148.5, "e": "🥛", "c": "#2A2520"},
  {"id": "x-salsa", "cat": "Add-ons", "n": "Tomato Salsa (Extra)", "d": "Fresh tomato salsa for a bright, zesty finish.", "p": 148.5, "e": "🍅", "c": "#2A2520"},
  {"id": "x-rice", "cat": "Add-ons", "n": "Basmati Rice (Extra)", "d": "An extra serving of fragrant basmati rice.", "p": 175.5, "e": "🍚", "c": "#2A2520"}];
+/* dish photos: add files to the menu/ folder and list them here, e.g. "chk-solo":"menu/chk-solo.jpg" */
+const PHOTO={};
+DEFAULT_MENU.forEach(m=>{if(PHOTO[m.id])m.img=PHOTO[m.id]});
 let MENU=DEFAULT_MENU;
 const DELIVERY_FEE=60, RES_FEE=200;
 const ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -1021,7 +1027,7 @@ drawCats();
 $("#cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;if(view==="book"){gotoCat(b.dataset.cat);return}cat=b.dataset.cat;$$("#cats button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawMenu()};
 function drawMenu(){if(view==="book"){drawBook();return}drawMenuGrid()}
 function drawMenuGrid(){
-  $("#menuGrid").innerHTML=MENU.filter(m=>cat==="All"||m.cat===cat).map(m=>`<article class="item${m.avail===false?" soldout":""}"><div class="pic" style="background:${m.c}" aria-hidden="true">${m.e}${m.avail===false?`<span class="badge so">Sold out</span>`:m.isNew?`<span class="badge nw">New</span>`:m.b?`<span class="badge">${esc(m.b)}</span>`:""}</div><div class="body"><h3>${esc(m.n)}</h3><p>${esc(m.d||"")}</p><div class="row"><span class="price">${peso(m.p)}</span>${m.avail===false?`<span class="note" style="font-weight:700">Not available today</span>`:cart[m.id]?`<div class="qty"><button type="button" data-dec="${m.id}" aria-label="Remove one ${m.n}">−</button><span aria-live="polite">${cart[m.id]}</span><button type="button" data-inc="${m.id}" aria-label="Add one ${m.n}">+</button></div>`:`<button class="add" type="button" data-inc="${m.id}" aria-label="Add ${m.n}">Add</button>`}</div></div></article>`).join("");
+  $("#menuGrid").innerHTML=MENU.filter(m=>cat==="All"||m.cat===cat).map(m=>`<article class="item${m.avail===false?" soldout":""}"><div class="pic" style="background:${m.c}" aria-hidden="true">${m.img?`<img src="${esc(m.img)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:m.e}${m.avail===false?`<span class="badge so">Sold out</span>`:m.isNew?`<span class="badge nw">New</span>`:m.b?`<span class="badge">${esc(m.b)}</span>`:""}</div><div class="body"><h3>${esc(m.n)}</h3><p>${esc(m.d||"")}</p><div class="row"><span class="price">${peso(m.p)}</span>${m.avail===false?`<span class="note" style="font-weight:700">Not available today</span>`:cart[m.id]?`<div class="qty"><button type="button" data-dec="${m.id}" aria-label="Remove one ${m.n}">−</button><span aria-live="polite">${cart[m.id]}</span><button type="button" data-inc="${m.id}" aria-label="Add one ${m.n}">+</button></div>`:`<button class="add" type="button" data-inc="${m.id}" aria-label="Add ${m.n}">Add</button>`}</div></div></article>`).join("");
 }
 function syncCart(){let gone=[];Object.keys(cart).forEach(id=>{const m=MENU.find(x=>x.id===id);if(!m||m.avail===false){gone.push(m?m.n:"An item");delete cart[id]}});if(gone.length)toast(gone.join(", ")+" just sold out and was removed from your order.")}
 function totals(){const sub=Object.entries(cart).reduce((s,[id,q])=>s+MENU.find(m=>m.id===id).p*q,0);const fee=mode==="delivery"&&sub?DELIVERY_FEE:0;return{sub,fee,total:sub+fee,count:Object.values(cart).reduce((a,b)=>a+b,0)}}
@@ -1050,7 +1056,7 @@ const BLURB={"Biryani":"Layered, fragrant and generous","Basmati rice meals":"Pi
 function perPage(){return innerWidth<=560?4:4}
 function single(){return innerWidth<=900}
 function dishHTML(m){const so=m.avail===false;
- return `<div class="dish${so?" so":""}"><h4>${esc(m.n)}${m.isNew?`<em>New</em>`:m.b&&!so?`<em>${esc(m.b)}</em>`:""}</h4><span class="pr">${peso(m.p)}</span><p>${esc(m.d||"")}</p>
+ return `<div class="dish${so?" so":""}${m.img?" ph":""}">${m.img?`<img class="dimg" src="${esc(m.img)}" alt="" loading="lazy">`:""}<h4>${esc(m.n)}${m.isNew?`<em>New</em>`:m.b&&!so?`<em>${esc(m.b)}</em>`:""}</h4><span class="pr">${peso(m.p)}</span><p>${esc(m.d||"")}</p>
  <div class="act">${so?`<span>Sold out today</span>`:cart[m.id]?`<div class="qty"><button type="button" data-dec="${m.id}" aria-label="Remove one ${esc(m.n)}">−</button><span aria-live="polite">${cart[m.id]}</span><button type="button" data-inc="${m.id}" aria-label="Add one ${esc(m.n)}">+</button></div>`:`<button class="add" type="button" data-inc="${m.id}" aria-label="Add ${esc(m.n)}">Add</button>`}</div></div>`}
 function buildPages(){
  const cats=[...new Set(MENU.map(m=>m.cat))],pp=perPage(),P=[],first={};
@@ -1224,7 +1230,7 @@ $("#rsPay").onclick=async()=>{const m=$("#rsMsg");
   $("#resForm").reset();rTime=null;pax=2;$("#rHour").value="";$("#rMin").value="00";$("#paxOut").textContent=2;$("#rAgree").checked=false;initDate();
 };
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-onSnapshot(collection(fs,"menu"),q=>{const L=q.docs.map(d=>{const m={...d.data(),id:d.id},def=DEFAULT_MENU.find(x=>x.id===m.id);if(def)m.d=def.d;return m}).sort((a,b)=>(a.sort??999)-(b.sort??999));MENU=L.length?L:DEFAULT_MENU;syncCart();drawCats();drawMenu();drawCart()},err=>console.error(err));
+onSnapshot(collection(fs,"menu"),q=>{const L=q.docs.map(d=>{const m={...d.data(),id:d.id},def=DEFAULT_MENU.find(x=>x.id===m.id);if(def)m.d=def.d;if(PHOTO[m.id])m.img=PHOTO[m.id];return m}).sort((a,b)=>(a.sort??999)-(b.sort??999));MENU=L.length?L:DEFAULT_MENU;syncCart();drawCats();drawMenu();drawCart()},err=>console.error(err));
 drawMenu();drawCart();
 }
 </script>
