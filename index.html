@@ -919,8 +919,8 @@ body{position:relative;z-index:0}
       </div>
       <div data-co="2" hidden style="display:grid;gap:14px">
         <div class="qr"><div class="code" role="img" aria-label="Sample GCash QR code"></div><div><p class="eyebrow">Amount to pay</p><p class="amt" id="payAmt">₱0</p><p class="note">Send by GCash or Maya to <b>Coastal Biryani · 0917 000 0000</b> (sample).</p></div></div>
-        <div class="field"><label for="cRef">Reference number</label><input id="cRef" inputmode="numeric" placeholder="13-digit reference from your receipt"></div>
         <label class="drop" id="coDrop"><input type="file" id="coFile" accept="image/*"><b>Upload your payment screenshot</b><br><span>Your order is prepared only after we confirm your payment</span></label>
+        <div class="field"><label for="cRef">Reference number <span class="note">(optional)</span></label><input id="cRef" inputmode="numeric" placeholder="Skip if it's on your screenshot"></div>
         <div class="review" id="coReview"></div>
       </div>
       <div data-co="3" hidden>
@@ -948,8 +948,8 @@ body{position:relative;z-index:0}
       <div data-rs="1" style="display:grid;gap:14px">
         <div class="review" id="rsReview"></div>
         <div class="qr"><div class="code" role="img" aria-label="Sample GCash QR code"></div><div><p class="eyebrow">Reservation fee</p><p class="amt">₱200</p><p class="note">Send by GCash or Maya to <b>Coastal Biryani · 0917 000 0000</b> (sample).</p></div></div>
-        <div class="field"><label for="rRef">Reference number</label><input id="rRef" inputmode="numeric" placeholder="13-digit reference from your receipt"></div>
         <label class="drop" id="rsDrop"><input type="file" id="rsFile" accept="image/*"><b>Upload your payment screenshot</b></label>
+        <div class="field"><label for="rRef">Reference number <span class="note">(optional)</span></label><input id="rRef" inputmode="numeric" placeholder="Skip if it's on your screenshot"></div>
         <label class="check"><input type="checkbox" id="rAgree"><span>I understand the ₱200 will be <b>deducted from my bill</b> when I dine in, and is <b>non-refundable if I don't show up</b>. My table is held for 15 minutes after my time.</span></label>
       </div>
       <div data-rs="2" hidden>
@@ -1195,7 +1195,7 @@ $("#coNext").onclick=async()=>{
     if(mode==="delivery"&&$("#cAddr").value.trim().length<8)return m.textContent="Please enter your full delivery address.";
     return coGo(2);
   }
-  if(cleanMobile($("#cRef").value).length<6)return m.textContent="Please enter the reference number from your receipt.";
+  {const r=cleanMobile($("#cRef").value);if(r&&r.length<6)return m.textContent="That reference number looks too short. Check it, or leave it blank.";}
   if(!$("#coDrop").classList.contains("done"))return m.textContent="Please upload your payment screenshot.";
   const t=totals(),mob=cleanMobile($("#cMobile").value),now=Date.now();
   const o={name:$("#cName").value.trim(),mobile:mob,type:mode,address:mode==="delivery"?$("#cAddr").value.trim():"",when:"ASAP",note:$("#cNote").value.trim(),
@@ -1259,7 +1259,7 @@ $("#resForm").onsubmit=e=>{e.preventDefault();const m=$("#rMsg");
   openModal("#rsModal")};
 $("#rsFile").onchange=async function(e){const f=e.target.files[0];if(!f)return;rsProof=await shrink(f);$("#rsDrop").classList.add("done");$("#rsDrop").querySelector("b").textContent="✓ Screenshot added"};
 $("#rsPay").onclick=async()=>{const m=$("#rsMsg");
-  if(cleanMobile($("#rRef").value).length<6)return m.textContent="Please enter the reference number from your receipt.";
+  {const r=cleanMobile($("#rRef").value);if(r&&r.length<6)return m.textContent="That reference number looks too short. Check it, or leave it blank.";}
   if(!$("#rsDrop").classList.contains("done"))return m.textContent="Please upload your payment screenshot.";
   if(!$("#rAgree").checked)return m.textContent="Please confirm that the fee is non-refundable.";
   const mob=cleanMobile($("#rMobile").value),now=Date.now();

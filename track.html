@@ -327,10 +327,10 @@ function drawOrder(o){
    <div class="paybox"><h3>💳 Your payment</h3>
      <div class="prow"><span>Paid by</span><b>${esc(o.pay&&o.pay.method||"GCash/Maya")}</b></div>
      <div class="prow"><span>Amount</span><b>${peso(o.total)}</b></div>
-     <div class="prow"><span>Reference no.</span><b class="refno">${esc(o.pay&&o.pay.ref||"—")}</b></div>
+     <div class="prow"><span>Reference no.</span><b class="refno">${esc(o.pay&&o.pay.ref||"On your screenshot")}</b></div>
      <div class="prow"><span>Sent on</span><b>${new Date(o.created).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</b></div>
      ${o.pay&&o.pay.proof?`<details><summary>View your payment screenshot</summary><img src="${esc(o.pay.proof)}" alt="Your payment screenshot"></details>`:""}
-     <button type="button" class="btn btn-ghost sm" id="copyRef">Copy reference number</button>
+     ${o.pay&&o.pay.ref?`<button type="button" class="btn btn-ghost sm" id="copyRef">Copy reference number</button>`:""}
      <p class="note">Keep this for your records. If you have a concern about your payment, send this reference number to us.</p></div>`;
 }
 function wireCode(c){const b=$("#copyCode");if(!b)return;b.onclick=async()=>{try{await navigator.clipboard.writeText(c);toast("Booking code copied")}catch(e){toast("Copy not allowed here. Please write it down.")}}}
@@ -362,7 +362,7 @@ function drawRes(r){
    <div class="paybox"><h3>💳 Your payment</h3>
      <div class="prow"><span>Paid by</span><b>${esc(r.pay&&r.pay.method||"GCash/Maya")}</b></div>
      <div class="prow"><span>Reservation fee</span><b>${peso(r.fee)}</b></div>
-     <div class="prow"><span>Reference no.</span><b class="refplain">${esc(r.pay&&r.pay.ref||"—")}</b></div>
+     <div class="prow"><span>Reference no.</span><b class="refplain">${esc(r.pay&&r.pay.ref||"On your screenshot")}</b></div>
      <div class="prow"><span>Sent on</span><b>${new Date(r.created).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</b></div>
      <p class="note">Keep this in case you have a concern about your payment.</p></div>`;
   wireCode(r.code);
