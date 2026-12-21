@@ -145,7 +145,7 @@ async function open(code,last4,quiet){
   $("#login").hidden=true;$("#view").hidden=false;$("#logout").hidden=false;
   unsubs.forEach(u=>u());unsubs=[];
   unsubs.push(onSnapshot(ref,d=>{rec=d.data();draw()}));
-  unsubs.push(onSnapshot(query(collection(ref,"msgs"),orderBy("t")),q=>{const before=msgs.length;msgs=q.docs.map(x=>x.data());if(!first&&msgs.length>before&&msgs[msgs.length-1].from!=="customer")toast("New message from Hapag Kitchen");draw()}));
+  let msgsLoaded=false;msgs=[];unsubs.push(onSnapshot(query(collection(ref,"msgs"),orderBy("t")),q=>{const before=msgs.length;msgs=q.docs.map(x=>x.data());if(msgsLoaded&&msgs.length>before&&msgs[msgs.length-1].from!=="customer")toast("New message from Hapag Kitchen");msgsLoaded=true;draw()}));
   return true}
 $("#login").onsubmit=e=>{e.preventDefault();$("#lMsg").textContent="";open($("#lCode").value,$("#lLast").value)};
 $("#logout").onclick=()=>{unsubs.forEach(u=>u());unsubs=[];cur=null;rec=null;msgs=[];try{localStorage.removeItem("hapag_me")}catch(e){}$("#view").hidden=true;$("#login").hidden=false;$("#logout").hidden=true;$("#lCode").value="";$("#lLast").value=""};
