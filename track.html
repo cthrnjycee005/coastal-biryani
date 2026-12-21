@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track my order | Hapag Kitchen (sample)</title>
+<meta name="claude:search" content="Customer page for a sample restaurant: open an order or table reservation with its code and the last 4 digits of a mobile number, see live status steps from payment check to preparing, cooking and ready, get notices when payment was not received, re-upload a payment screenshot, and chat with the restaurant in a private inbox.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF5EA;--cream2:#F3E8D6;--ink:#22201C;--ink2:#56514A;--muted:#8A8378;--green:#1F4D3A;--green2:#2E6B52;--tomato:#D9482B;--tomato2:#B93A20;--mustard:#E9A93A;--line:#E8DCC8;--ok:#2F8F5B;--bad:#C2413A;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}[hidden]{display:none!important}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.demo-bar{background:var(--ink);color:#EEE8DD;font-size:13px;text-align:center;padding:7px 14px}.demo-bar b{color:var(--mustard)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;font-weight:700;text-decoration:none;color:var(--green)}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--tomato);display:grid;place-items:center;font-style:normal;color:#fff;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none}
+.btn-red{background:var(--tomato);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{padding:8px 14px;font-size:14px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1}
+main{padding:26px 0 60px}
+.login{max-width:440px;margin:30px auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:14px}
+.login h1{font-size:30px}
+.field{display:grid;gap:6px}.field label{font-size:13px;font-weight:700;color:var(--ink2)}
+input,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff;font-size:16px}
+input:focus,textarea:focus{border-color:var(--green);outline:none}
+.note{font-size:13px;color:var(--muted)}
+.msg{color:var(--bad);font-size:14px;font-weight:600}
+.demo{background:#FFF4DF;color:#7A5410;border-radius:12px;padding:10px 12px;font-size:13.5px}
+.demo button{border:0;background:none;color:var(--tomato2);font-weight:700;text-decoration:underline;padding:0}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.card h2{font-size:21px;margin-bottom:12px}
+.status{display:grid;gap:14px}
+.status .top{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:15px;color:var(--green);background:#EAF2EE;border-radius:8px;padding:4px 10px}
+.big{display:flex;gap:16px;align-items:center}
+.big .ic{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:34px;flex:none;background:var(--cream2)}
+.big h1{font-size:28px}
+.big p{color:var(--ink2)}
+.ic.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.st{display:grid;gap:6px;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted)}
+.st i{height:7px;border-radius:7px;background:var(--line)}
+.st.done i{background:var(--green)}.st.done{color:var(--ink2)}
+.st.now i{background:var(--tomato);position:relative;overflow:hidden}
+.st.now i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:sh 1.4s infinite}
+@keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.st.now{color:var(--tomato2)}
+.st small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.alert{display:grid;gap:10px;background:#FDECEA;border:1.5px solid #F3B9B3;border-radius:16px;padding:14px}
+.alert b{color:var(--bad)}
+.drop{display:block;border:2px dashed #E9B4AC;border-radius:14px;padding:12px;text-align:center;font-size:14px;cursor:pointer;background:#fff}
+.drop input{display:none}.drop.done{border-style:solid;border-color:var(--ok);background:#EFF8F2}
+.lines{display:grid;gap:8px;font-size:14.5px}
+.lines div{display:flex;justify-content:space-between;gap:10px}
+.lines span{color:var(--ink2)}
+.lines .tot{border-top:1px dashed var(--line);padding-top:8px;font-weight:700;font-size:16px}
+.lines .tot span{color:var(--ink)}
+.meta{display:grid;gap:4px;font-size:14px;color:var(--ink2);margin-top:12px;background:var(--cream);border-radius:14px;padding:12px}
+.meta b{color:var(--ink)}
+.inbox{display:flex;flex-direction:column;height:560px;padding:0;overflow:hidden}
+.inbox .h{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.inbox .h i{width:38px;height:38px;border-radius:50%;background:var(--tomato);display:grid;place-items:center;font-style:normal;color:#fff}
+.inbox .h b{display:block}.inbox .h small{color:var(--muted)}
+.thread{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--cream)}
+.bub{max-width:82%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.4}
+.bub small{display:block;font-size:11.5px;opacity:.7;margin-top:3px}
+.bub.staff{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bub.customer{background:var(--green);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bub.system{align-self:center;background:#FFF4DF;color:#6B4A0E;font-size:13.5px;text-align:center;max-width:92%;border-radius:12px}
+.bub.system.bad{background:#FDECEA;color:#8E2B24}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.compose input{flex:1}
+.compose button{flex:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px;background:#fff}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14.5px;opacity:0;transition:.25s;z-index:80;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.inbox{height:480px}}
+@media(max-width:520px){.wrap{padding:0 14px}.steps{gap:3px}.st{font-size:11px}.st small{display:none}.big h1{font-size:23px}.big .ic{width:54px;height:54px;font-size:28px}.card{padding:16px}.card.inbox{padding:0}.logo{font-size:18px}.logo span{display:none}.btn.sm{padding:7px 11px;font-size:13px}#logout{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.demo-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.sw{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}.sw a{color:#EEE8DD;text-decoration:none;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}.sw a[aria-current="page"]{background:var(--mustard);color:#22201C}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Portfolio project</b> · Sample order page. Only you and the restaurant can see your messages.</div>
+<header><div class="wrap"><a class="logo" href="index.html"><i>🍲</i><span>Hapag Kitchen</span></a><div style="display:flex;gap:8px"><button class="btn btn-ghost sm" id="logout" type="button" hidden>Open another</button><a class="btn btn-red sm" href="index.html#menu">Order again</a></div></div></header>
+<main><div class="wrap">
+  <form class="login" id="login" novalidate>
+    <h1>Track my order or booking</h1>
+    <p class="note">Use the code we gave you (ORD-… or RSV-…) and the last 4 digits of your mobile number.</p>
+    <div class="field"><label for="lCode">Order or booking code</label><input id="lCode" autocomplete="off" placeholder="ORD-7KQ2XM" style="text-transform:uppercase"></div>
+    <div class="field"><label for="lLast">Last 4 digits of your mobile</label><input id="lLast" inputmode="numeric" maxlength="4" placeholder="1234"></div>
+    <p class="msg" id="lMsg" role="alert"></p>
+    <button class="btn btn-green" type="submit">Open</button>
+    
+  </form>
+  <div id="view" hidden>
+    <div class="grid">
+      <div style="display:grid;gap:20px">
+        <section class="card status" id="statusCard" aria-live="polite"></section>
+        <section class="card" id="details"></section>
+      </div>
+      <section class="card inbox" aria-label="Inbox">
+        <div class="h"><i>🍲</i><div><b>Hapag Kitchen</b><small>Usually replies in a few minutes</small></div></div>
+        <div class="thread" id="thread"></div>
+        <div class="chips" id="chips"></div>
+        <form class="compose" id="compose"><label for="txt" class="note" style="position:absolute;left:-9999px">Message</label><input id="txt" placeholder="Type a message…" autocomplete="off"><button class="btn btn-green sm" type="submit">Send</button></form>
+      </section>
+    </div>
+  </div>
+</div></main>
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,doc,setDoc,getDoc,updateDoc,onSnapshot,collection,addDoc,query,orderBy,limit,increment,writeBatch,getDocs,deleteDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyB4q93oYfmfklMDREn4xG6uYej8UG3xGr4",authDomain:"hapag-kitchen-demo.firebaseapp.com",projectId:"hapag-kitchen-demo",storageBucket:"hapag-kitchen-demo.firebasestorage.app",messagingSenderId:"274521001181",appId:"1:274521001181:web:9bb5acc9afcec14e92df34"};
+const fbApp=initializeApp(firebaseConfig),fs=getFirestore(fbApp);
+
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const peso=n=>"₱"+Number(n||0).toLocaleString("en-PH");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tm=t=>new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
+function shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,360/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};img.onerror=()=>res(null);img.src=r.result};r.readAsDataURL(file)})}
+
+let cur=null,rec=null,msgs=[],unsubs=[],lastSig="",first=true;
+const coll=code=>code.startsWith("RSV")?"reservations":"orders";
+async function open(code,last4,quiet){
+  code=code.trim().toUpperCase();last4=String(last4).trim();
+  if(!/^(ORD|RSV)-[A-Z0-9]{4,8}$/.test(code)||!/^\d{4}$/.test(last4)){if(!quiet)$("#lMsg").textContent="Please check your code and the last 4 digits.";return false}
+  const ref=doc(fs,coll(code),code+"_"+last4);
+  let snap;try{snap=await getDoc(ref)}catch(e){if(!quiet)$("#lMsg").textContent="We couldn't connect. Please check your internet and try again.";return false}
+  if(!snap.exists()){if(!quiet)$("#lMsg").textContent="We couldn't find that code with those digits. Please check and try again.";return false}
+  cur={code,last4,ref};first=true;lastSig="";
+  try{localStorage.setItem("hapag_me",JSON.stringify({code,last4}))}catch(e){}
+  $("#login").hidden=true;$("#view").hidden=false;$("#logout").hidden=false;
+  unsubs.forEach(u=>u());unsubs=[];
+  unsubs.push(onSnapshot(ref,d=>{rec=d.data();draw()}));
+  unsubs.push(onSnapshot(query(collection(ref,"msgs"),orderBy("t")),q=>{const before=msgs.length;msgs=q.docs.map(x=>x.data());if(!first&&msgs.length>before&&msgs[msgs.length-1].from!=="customer")toast("New message from Hapag Kitchen");draw()}));
+  return true}
+$("#login").onsubmit=e=>{e.preventDefault();$("#lMsg").textContent="";open($("#lCode").value,$("#lLast").value)};
+$("#logout").onclick=()=>{unsubs.forEach(u=>u());unsubs=[];cur=null;rec=null;msgs=[];try{localStorage.removeItem("hapag_me")}catch(e){}$("#view").hidden=true;$("#login").hidden=false;$("#logout").hidden=true;$("#lCode").value="";$("#lLast").value=""};
+
+const OSTEPS=[["verify","Payment check"],["preparing","Preparing"],["cooking","Cooking"],["ready","Ready"],["done","Completed"]];
+function orderStatus(o){const dl=o.type==="delivery";
+  return({verify:["🔎","Checking your payment","Our cashier is confirming your GCash or Maya payment. We'll start once it's confirmed.",true],
+    payfail:["⚠️","Payment not received yet","We couldn't confirm your payment. Please check the note below and upload a new screenshot.",false],
+    preparing:["🧾","Payment confirmed · Preparing","Your order is in the queue. The kitchen is getting your ingredients ready.",true],
+    cooking:["🔥","Cooking now","Your food is on the stove. Almost there!",true],
+    ready:dl?["🛵","Out for delivery","Your order is on the way to you.",true]:["🛍️","Ready for pickup!","Show your code "+o.code+" at the counter.",false],
+    done:["💚",dl?"Delivered":"Picked up","Thank you for ordering from Hapag Kitchen!",false]})[o.status]}
+function draw(){
+  if(!cur||!rec)return;
+  if(rec.unreadCust){updateDoc(cur.ref,{unreadCust:0}).catch(()=>{})}
+  const sig=JSON.stringify([rec.status,msgs.length,rec.pay&&rec.pay.ref]);
+  if(sig===lastSig)return;
+  if(!first&&lastSig&&JSON.parse(lastSig)[0]!==rec.status)toast("Status update: "+(cur.code.startsWith("RSV")?"your booking changed":"your order changed"));
+  lastSig=sig;first=false;
+  cur.code.startsWith("RSV")?drawRes(rec):drawOrder(rec);drawThread();
+}
+function drawOrder(o){
+  const [ic,title,sub,live]=orderStatus(o)||["🔎","Checking","",true];
+  const idx=o.status==="payfail"?0:OSTEPS.findIndex(s=>s[0]===o.status);
+  const at=s=>{const l=(o.log||[]).filter(x=>x.s===s).pop();return l?tm(l.t):""};
+  const steps=OSTEPS.map((s,i)=>{const lab=i===3?(o.type==="delivery"?"On the way":"Ready"):s[1];const cls=o.status==="done"||i<idx?"done":i===idx?"now":"";return`<div class="st ${cls}"><i></i>${lab}<small>${at(s[0])||"&nbsp;"}</small></div>`}).join("");
+  $("#statusCard").innerHTML=`<div class="top"><span class="code">${esc(o.code)}</span><span class="note">${o.type==="delivery"?"🛵 Delivery":"🛍️ Pickup"} · ${esc(o.when)}</span></div>
+   <div class="big"><span class="ic ${live?"pulse":""}" aria-hidden="true">${ic}</span><div><h1>${title}</h1><p>${sub}</p></div></div>
+   <div class="steps" aria-label="Order progress">${steps}</div>
+   ${o.status==="payfail"?`<div class="alert"><b>Note from the cashier:</b><span>${esc(o.failReason||"We didn't receive the payment yet.")}</span>
+     <div class="field"><label for="newRef">New reference number</label><input id="newRef" inputmode="numeric" placeholder="Reference number"></div>
+     <label class="drop" id="newDrop"><input type="file" id="newFile" accept="image/*"><b>Upload a new screenshot</b></label>
+     <button class="btn btn-red" type="button" id="resend">Send for checking again</button></div>`:""}`;
+  if(o.status==="payfail")wireResend();
+  $("#details").innerHTML=`<h2>Your order</h2><div class="lines">${(o.items||[]).map(i=>`<div><span>${i.q} × ${esc(i.n)}</span><b>${peso(i.p*i.q)}</b></div>`).join("")}${o.fee?`<div><span>Delivery fee</span><b>${peso(o.fee)}</b></div>`:""}<div class="tot"><span>Total</span><span>${peso(o.total)}</span></div></div>
+   <div class="meta"><div>Name: <b>${esc(o.name)}</b></div>${o.address?`<div>Deliver to: <b>${esc(o.address)}</b></div>`:"<div>Pickup at: <b>Hapag Kitchen counter</b></div>"}${o.note?`<div>Note: <b>${esc(o.note)}</b></div>`:""}<div>Payment ref: <b>…${esc(String(o.pay&&o.pay.ref||"").slice(-4))}</b></div></div>`;
+}
+function wireResend(){let proof=null;
+  $("#newFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;proof=await shrink(f);$("#newDrop").classList.add("done");$("#newDrop").querySelector("b").textContent="✓ Screenshot added"};
+  $("#resend").onclick=async()=>{const ref=$("#newRef").value.replace(/\D/g,"");if(ref.length<6)return toast("Please enter the reference number.");if(!$("#newDrop").classList.contains("done"))return toast("Please upload the new screenshot.");
+    $("#resend").disabled=true;
+    try{await updateDoc(cur.ref,{status:"verify",pay:{method:"GCash/Maya",ref,proof:proof||""},unreadStaff:increment(1)});
+      await addDoc(collection(cur.ref,"msgs"),{from:"customer",t:Date.now(),text:"I sent a new payment screenshot (ref …"+ref.slice(-4)+")."});toast("Sent for checking")}
+    catch(e){console.error(e);$("#resend").disabled=false;toast("Couldn't send. Please try again.")}}}
+function drawRes(r){
+  const dt=new Date(r.date+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  const M={verify:["🔎","Checking your payment","We're confirming your ₱200 reservation fee.",true],payfail:["⚠️","Payment not received yet","We couldn't confirm your ₱200 payment. Please message us below.",false],
+    confirmed:["✅","Table confirmed","See you on "+dt+" at "+r.time+". Order your food when you arrive. Your ₱200 comes off your bill.",false],arrived:["🍽️","Welcome! You're checked in","Order whenever you're ready. Show your code when you pay so we can deduct your ₱200.",false],billed:["💚","₱200 deducted from your bill","Thank you for dining at Hapag Kitchen!",false],noshow:["⌛","Reservation expired","The 15-minute grace period has passed. The ₱200 fee is non-refundable.",false]};
+  const [ic,title,sub,live]=M[r.status]||M.verify;
+  const idx={verify:0,payfail:0,confirmed:1,arrived:2,billed:3,noshow:2}[r.status]??0;
+  const st=["Payment check","Confirmed","Checked in","Deducted"].map((l,i)=>`<div class="st ${i<idx||r.status==="billed"?"done":i===idx?"now":""}"><i></i>${l}<small>&nbsp;</small></div>`).join("");
+  $("#statusCard").innerHTML=`<div class="top"><span class="code">${esc(r.code)}</span><span class="note">🍽️ Dine-in reservation</span></div>
+   <div class="big"><span class="ic ${live?"pulse":""}" aria-hidden="true">${ic}</span><div><h1>${title}</h1><p>${sub}</p></div></div>
+   <div class="steps" style="grid-template-columns:repeat(4,1fr)" aria-label="Booking progress">${st}</div>
+   ${r.status==="payfail"?`<div class="alert"><b>Note from our staff:</b><span>${esc(r.failReason||"We didn't receive the payment yet.")}</span></div>`:""}`;
+  $("#details").innerHTML=`<h2>Your booking</h2><div class="lines"><div><span>Date</span><b>${dt}</b></div><div><span>Time</span><b>${esc(r.time)}</b></div><div><span>Guests</span><b>${r.pax}</b></div>${r.note?`<div><span>Request</span><b>${esc(r.note)}</b></div>`:""}<div class="tot"><span>Reservation fee paid</span><span>${peso(r.fee)}</span></div></div><p class="note" style="margin-top:8px">${r.status==="billed"?`Deducted from your bill of ${peso(r.bill)}. You paid ${peso(Math.max(0,r.bill-r.fee))} at the counter.`:"Deducted from your bill when you dine in. Non-refundable if you don't show up."}</p>
+   <div class="meta"><div>Booking code: <b style="font-family:ui-monospace,monospace;font-size:18px;color:var(--green)">${esc(r.code)}</b></div><div>Show this code when you arrive and when you pay. Your table is held for 15 minutes after ${esc(r.time)}.</div></div>`;
+}
+function drawThread(){
+  const isR=cur.code.startsWith("RSV");
+  const welcome={from:"system",t:rec.created,text:isR?"We got your reservation request. Our staff is checking your ₱200 payment. It will be deducted from your bill when you dine in. Non-refundable only if you don't show up.":"We got your order and payment screenshot. Our cashier is checking your payment now."};
+  const th=$("#thread");
+  th.innerHTML=[welcome,...msgs].map(m=>`<div class="bub ${m.from}${m.from==="system"&&/not received|couldn't/i.test(m.text)?" bad":""}">${esc(m.text)}<small>${m.from==="staff"?"Hapag Kitchen · ":""}${tm(m.t)}</small></div>`).join("");
+  th.scrollTop=th.scrollHeight;
+  const q=isR?["Pwede po ba magdagdag ng tao?","May parking po ba?"]:["Ilang minuto pa po?","Pwede pong extra rice?"];
+  $("#chips").innerHTML=q.map(x=>`<button type="button">${x}</button>`).join("");
+}
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(b){$("#txt").value=b.textContent;$("#txt").focus()}};
+$("#compose").onsubmit=async e=>{e.preventDefault();const v=$("#txt").value.trim();if(!v||!cur)return;$("#txt").value="";
+  try{await addDoc(collection(cur.ref,"msgs"),{from:"customer",t:Date.now(),text:v.slice(0,500)});await updateDoc(cur.ref,{unreadStaff:increment(1)})}catch(err){console.error(err);$("#txt").value=v;toast("Couldn't send. Please try again.")}};
+const qp=new URLSearchParams(location.search).get("code");let me=null;try{me=JSON.parse(localStorage.getItem("hapag_me"))}catch(e){}
+if(me&&(!qp||qp.toUpperCase()===me.code))open(me.code,me.last4,true);
+else if(qp)$("#lCode").value=qp.toUpperCase();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hapag Kitchen | Order online or reserve a table (sample)</title>
+<meta name="description" content="Sample restaurant website: order Filipino favorites for pickup or delivery, pay first by GCash or Maya, track your order, or reserve a table.">
+<meta name="claude:search" content="Sample Filipino restaurant website with an online menu, cart and checkout for pickup or delivery, pay-first by GCash or Maya with proof upload, a dine-in table reservation with a non-refundable fee and booking code, plus links to an order tracker and a counter dashboard. Cream, deep green and tomato red design.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF5EA;--cream2:#F3E8D6;--ink:#22201C;--ink2:#56514A;--muted:#8A8378;--green:#1F4D3A;--green2:#2E6B52;--tomato:#D9482B;--tomato2:#B93A20;--mustard:#E9A93A;--line:#E8DCC8;--ok:#2F8F5B;--bad:#C2413A;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;font-size:16px;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.demo-bar{background:var(--ink);color:#EEE8DD;font-size:13px;text-align:center;padding:7px 14px}.demo-bar b{color:var(--mustard)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav.top{position:sticky;top:0;z-index:30;background:rgba(251,245,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;font-weight:700;text-decoration:none;color:var(--green)}
+.logo i{width:36px;height:36px;border-radius:50%;background:var(--tomato);display:grid;place-items:center;font-style:normal;color:#fff;font-size:17px}
+nav.top .links{display:flex;gap:4px;margin-left:auto}
+nav.top .links a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;color:var(--ink2)}
+nav.top .links a:hover{background:var(--cream2);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--tomato);color:#fff}.btn-red:hover{background:var(--tomato2)}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green2)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hero{padding:46px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tomato)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.2vw,64px);margin:10px 0 16px}
+h1 em{font-style:italic;color:var(--tomato)}
+.hero p.lead{font-size:18px;color:var(--ink2);max-width:520px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--ink2)}
+.facts span{display:flex;align-items:center;gap:6px}
+.plate{position:relative;aspect-ratio:1;max-width:460px;margin-left:auto;width:100%}
+.plate .disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 52%,#F4ECDD 53% 60%,#fff 61% 100%);box-shadow:0 30px 60px -25px rgba(60,40,10,.45)}
+.plate .food{position:absolute;inset:25%;border-radius:50%;background:conic-gradient(from 30deg,#C9772E,#E39A44,#B85E22,#D9852F,#A9521C,#C9772E);display:grid;place-items:center;font-size:84px}
+.plate .rice{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#F1EBDD);left:20%;top:52%;box-shadow:inset 0 -6px 10px rgba(0,0,0,.06)}
+.plate .tag{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 12px 30px -12px rgba(0,0,0,.3);font-size:14px;font-weight:600}
+.plate .tag small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.plate .t1{left:-4%;top:12%}.plate .t2{right:-2%;bottom:10%}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px}
+section{padding:46px 0;scroll-margin-top:60px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-size:clamp(30px,3.6vw,42px)}
+.sub{color:var(--ink2)}
+.shop{display:grid;grid-template-columns:1fr 340px;gap:26px;align-items:start}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cats button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14.5px}
+.cats button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.item{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.item .pic{height:140px;display:grid;place-items:center;font-size:64px;position:relative}
+.item .pic .badge{position:absolute;top:10px;left:10px;background:#fff;border-radius:999px;font-size:11.5px;font-weight:700;padding:3px 9px;color:var(--tomato)}
+.item .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item h3{font-size:19px;line-height:1.2}
+.item p{font-size:13.5px;color:var(--muted);flex:1}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:700;font-size:17px}
+.add{border:0;background:var(--tomato);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+.qty{display:flex;align-items:center;gap:4px;background:var(--cream2);border-radius:999px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:50%;border:0;background:#fff;font-weight:700;font-size:17px;line-height:1}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.cart{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.cart h3{font-size:22px;display:flex;justify-content:space-between;align-items:center}
+.cart h3 small{font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:600}
+.lines{display:grid;gap:10px;max-height:300px;overflow:auto}
+.line{display:flex;gap:10px;align-items:center;font-size:14.5px}
+.line .e{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:20px;flex:none}
+.line .n{flex:1}.line .n small{display:block;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);font-size:14.5px;padding:18px 6px}
+.empty b{display:block;font-size:34px;margin-bottom:4px}
+.sum{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:5px;font-size:14.5px}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font-weight:700;font-size:18px;margin-top:4px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cream2);border-radius:14px;padding:4px}
+.mode button{border:0;background:transparent;border-radius:11px;padding:9px;font-weight:700;font-size:14px;color:var(--ink2)}
+.mode button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.note{font-size:13px;color:var(--muted)}
+.paynote{display:flex;gap:8px;font-size:13px;background:#FFF4DF;color:#7A5410;border-radius:12px;padding:10px 12px}
+.mbar{display:none}
+/* reservation */
+.res{background:var(--green);color:#F3EFE6;border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1.1fr;gap:34px}
+.res h2{color:#fff}
+.res .sub{color:#CFE0D6}
+.res ul{list-style:none;display:grid;gap:12px;margin-top:20px}
+.res li{display:flex;gap:12px;font-size:15px}
+.res li b{display:block;color:#fff}
+.res li i{font-style:normal;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.res form{background:#fff;color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:6px}
+.field label,.lab{font-size:13px;font-weight:700;color:var(--ink2)}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none}
+.pax{display:flex;align-items:center;gap:10px}
+.pax button{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:20px;font-weight:700}
+.pax output{font-weight:700;font-size:18px;min-width:30px;text-align:center}
+.times{display:flex;gap:6px;flex-wrap:wrap}
+.times button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font-size:14px;font-weight:600}
+.times button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.feebox{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-radius:14px;padding:12px 14px;font-size:14px}
+.feebox b{font-size:18px}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tomato);color:#fff;margin-bottom:10px}
+.step h3{font-size:18px;margin-bottom:4px}
+.step p{font-size:14px;color:var(--ink2)}
+footer{background:var(--ink);color:#CFC8BC;padding:34px 0;margin-top:30px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+footer a{color:#fff}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(25,20,15,.55);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.sheet{background:var(--cream);border-radius:24px;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.sheet-head{padding:20px 22px 14px;border-bottom:1px solid var(--line);position:relative}
+.sheet-head h3{font-size:25px}
+.sheet-head .x{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px}
+.progress{display:flex;gap:6px;margin-top:12px}.progress i{flex:1;height:5px;border-radius:5px;background:var(--line)}.progress i.on{background:var(--green)}
+.sheet-body{padding:18px 22px;overflow:auto;display:grid;gap:14px}
+.sheet-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;background:#fff}
+.qr{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.qr .code{width:118px;height:118px;flex:none;border-radius:12px;border:1px solid var(--line);background:
+ conic-gradient(from 90deg at 18% 18%,#222 0 25%,transparent 0) 0 0/24px 24px,
+ repeating-linear-gradient(90deg,#222 0 6px,transparent 6px 12px),#fff;position:relative;background-blend-mode:normal}
+.qr .code::after{content:"DEMO";position:absolute;inset:38% 18%;background:#fff;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--tomato)}
+.qr .amt{font-family:var(--serif);font-size:30px;font-weight:700}
+.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:16px;text-align:center;font-size:14px;color:var(--ink2);cursor:pointer;background:#fff}
+.drop input{display:none}.drop b{color:var(--green)}
+.drop.done{border-style:solid;border-color:var(--ok);background:#EFF8F2}
+.drop img{max-height:90px;border-radius:8px;margin-top:8px}
+.check{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none}
+.msg{color:var(--bad);font-size:14px;font-weight:600;min-height:0}
+.done-box{text-align:center;display:grid;gap:10px;justify-items:center;padding:8px 0}
+.done-box .ic{width:70px;height:70px;border-radius:50%;background:#E3F3E9;color:var(--ok);display:grid;place-items:center;font-size:34px}
+.ref{font-family:ui-monospace,Menlo,monospace;font-size:28px;font-weight:700;letter-spacing:.06em;border:2px dashed var(--green);border-radius:14px;padding:8px 18px;color:var(--green)}
+.review{display:grid;gap:6px;background:#fff;border-radius:14px;padding:14px;font-size:14.5px}
+.review div{display:flex;justify-content:space-between;gap:10px}
+.review span{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14.5px;opacity:0;transition:.25s;z-index:80;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:960px){
+ .hero .wrap,.res{grid-template-columns:1fr}
+ .plate{max-width:340px;margin:0 auto}
+ .shop{grid-template-columns:1fr}
+ .cart{display:none}
+ .cart.drawer{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:50;border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;box-shadow:0 -20px 40px rgba(0,0,0,.25)}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--tomato);color:#fff;border-radius:18px;padding:14px 18px;align-items:center;justify-content:space-between;font-weight:700;border:0;box-shadow:0 12px 30px -10px rgba(185,58,32,.7)}
+ .mbar[hidden]{display:none}
+ .steps{grid-template-columns:1fr 1fr}
+ nav.top .links a.hide-m{display:none}
+}
+@media(max-width:560px){
+ .wrap{padding:0 16px}
+ .menu{grid-template-columns:1fr 1fr;gap:10px}
+ .item .pic{height:100px;font-size:46px}
+ .item h3{font-size:16px}.item p{display:none}
+ .item .body{padding:10px 12px 12px}
+ .add{padding:7px 12px;font-size:13px}
+ .res{padding:22px 16px;border-radius:22px}
+ .grid2{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ .modal{padding:0;align-items:flex-end}
+ .sheet{border-radius:24px 24px 0 0;max-height:94vh}
+ .qr{flex-direction:column;text-align:center}
+ nav.top .links a{padding:8px 8px;font-size:14px}
+ .logo span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.demo-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.sw{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}.sw a{color:#EEE8DD;text-decoration:none;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}.sw a[aria-current="page"]{background:var(--mustard);color:#22201C}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Portfolio project</b> · Hapag Kitchen is a sample restaurant. Menu, prices and payments are for demo only.</div>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#"><i>🍲</i><span>Hapag Kitchen</span></a>
+    <div class="links">
+      <a href="#menu">Menu</a>
+      <a href="#reserve">Reserve</a>
+      <a class="hide-m" href="#how">How it works</a>
+      <a href="track.html">Track order</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Lutong bahay · Pickup · Delivery · Dine-in</p>
+      <h1>Filipino favorites, <em>ready when you are.</em></h1>
+      <p class="lead">Order online for pickup or delivery, pay by GCash or Maya, and watch your food go from the kitchen to your table. Planning to dine in? Reserve a table in a minute.</p>
+      <div class="cta"><a class="btn btn-red" href="#menu">Order now</a><a class="btn btn-ghost" href="#reserve">Reserve a table</a></div>
+      <div class="facts"><span><i class="dot"></i>Open today · 10:00 AM to 9:00 PM</span><span>🛵 Delivery within 5 km</span><span>⏱️ 25 to 35 min</span></div>
+    </div>
+    <div class="plate" aria-hidden="true">
+      <div class="disc"></div><div class="food">🍗</div><div class="rice"></div>
+      <div class="tag t1">🔥 Best seller<small>Chicken Inasal · ₱189</small></div>
+      <div class="tag t2">✅ Order ORD-2048<small>Cooking now…</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Menu</p><h2>What are you craving?</h2></div><p class="sub">Prices include VAT. Sample menu.</p></div>
+    <div class="shop">
+      <div>
+        <div class="cats" id="cats" role="group" aria-label="Menu categories"></div>
+        <div class="menu" id="menuGrid"></div>
+      </div>
+      <aside class="cart" id="cart" aria-label="Your order">
+        <h3>Your order <small id="cartCount">0 items</small><button class="x" id="cartClose" type="button" aria-label="Close" hidden style="width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px">×</button></h3>
+        <div class="mode" role="group" aria-label="Pickup or delivery"><button type="button" data-mode="pickup" aria-pressed="true">🛍️ Pickup</button><button type="button" data-mode="delivery" aria-pressed="false">🛵 Delivery</button></div>
+        <div class="lines" id="lines"></div>
+        <div class="sum" id="sum"></div>
+        <div class="paynote">💳 <span>Pay first by GCash or Maya. We start cooking once your payment is confirmed.</span></div>
+        <button class="btn btn-red" id="checkoutBtn" type="button" disabled>Checkout</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="wrap">
+    <div class="res">
+      <div>
+        <p class="eyebrow" style="color:var(--mustard)">Dine-in</p>
+        <h2>Reserve a table</h2>
+        <p class="sub" style="margin-top:10px">Reserve your seats here, then order your food at the restaurant. Pick a date, time and how many of you are coming, and we'll give you a booking code.</p>
+        <ul>
+          <li><i>💵</i><span><b>₱200 reservation fee, deducted from your bill</b>Reserve your seats now, order your food when you get here. We'll take the ₱200 off your bill.</span></li><li><i>🚫</i><span><b>Non-refundable if you don't show up</b>So the table isn't wasted if plans change.</span></li>
+          <li><i>🔑</i><span><b>Booking code</b>Show it when you arrive and again when you pay, so we can deduct your ₱200.</span></li>
+          <li><i>⏰</i><span><b>15-minute grace period</b>After that, the table may be given to walk-in guests.</span></li>
+        </ul>
+      </div>
+      <form id="resForm" novalidate>
+        <div class="grid2">
+          <div class="field"><label for="rDate">Date</label><input type="date" id="rDate" required></div>
+          <div class="field"><span class="lab" id="paxLab">How many guests?</span><div class="pax" role="group" aria-labelledby="paxLab"><button type="button" id="paxMinus" aria-label="Fewer guests">−</button><output id="paxOut" aria-live="polite">2</output><button type="button" id="paxPlus" aria-label="More guests">+</button></div></div>
+        </div>
+        <div class="field"><span class="lab">Time</span><div class="times" id="times" role="group" aria-label="Time"></div></div>
+        <div class="grid2">
+          <div class="field"><label for="rName">Name</label><input id="rName" autocomplete="name" required></div>
+          <div class="field"><label for="rMobile">Mobile number</label><input id="rMobile" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required></div>
+        </div>
+        <div class="field"><label for="rNote">Occasion or request (optional)</label><input id="rNote" placeholder="Birthday, high chair, near the window…"></div>
+        <div class="feebox"><span>Reservation fee<br><small class="note">Deducted from your bill · Non-refundable if you don't show up</small></span><b>₱200</b></div>
+        <p class="msg" id="rMsg" role="alert"></p>
+        <button class="btn btn-green" type="submit">Continue to payment</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">How it works</p><h2>From order to table</h2></div></div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Order or reserve</h3><p>Pick your food or your table. See the total right away.</p></div>
+      <div class="step"><b>2</b><h3>Pay first</h3><p>Send by GCash or Maya and upload your receipt.</p></div>
+      <div class="step"><b>3</b><h3>We confirm</h3><p>Our cashier checks the payment. If there's a problem, you'll see it in your inbox.</p></div>
+      <div class="step"><b>4</b><h3>Track it live</h3><p>Preparing, cooking, then ready for pickup or on the way to you.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hapag Kitchen</b> (sample)<br>123 Sample St., Your City · 10 AM to 9 PM</div>
+    <div>Questions? Message us on Facebook, or use the inbox on your <a href="track.html">order page</a>.</div>
+    <div>© Hapag Kitchen (sample)</div>
+  </div>
+</footer>
+
+<button class="mbar" id="mbar" type="button" hidden><span id="mbarCount">0 items</span><span>View order · <b id="mbarTotal">₱0</b></span></button>
+
+<!-- checkout -->
+<div class="modal" id="coModal" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="sheet">
+    <div class="sheet-head"><p class="eyebrow" id="coStep">Step 1 of 2</p><h3 id="coTitle">Your details</h3><button class="x" type="button" data-close aria-label="Close">×</button><div class="progress" id="coProg"><i class="on"></i><i></i></div></div>
+    <div class="sheet-body">
+      <div data-co="1" style="display:grid;gap:14px">
+        <div class="mode" role="group" aria-label="Pickup or delivery"><button type="button" data-mode="pickup" aria-pressed="true">🛍️ Pickup</button><button type="button" data-mode="delivery" aria-pressed="false">🛵 Delivery</button></div>
+        <div class="grid2">
+          <div class="field"><label for="cName">Name</label><input id="cName" autocomplete="name"></div>
+          <div class="field"><label for="cMobile">Mobile number</label><input id="cMobile" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX"></div>
+        </div>
+        <div class="field" id="addrField" hidden><label for="cAddr">Delivery address</label><textarea id="cAddr" autocomplete="street-address" placeholder="House no., street, barangay, landmark"></textarea><span class="note">Within 5 km of the restaurant. Delivery fee ₱60.</span></div>
+        <div class="field"><label for="cWhen" id="whenLab">Pickup time</label><select id="cWhen"></select></div>
+        <div class="field"><label for="cNote">Note for the kitchen (optional)</label><input id="cNote" placeholder="Less spicy, extra rice, no onions…"></div>
+      </div>
+      <div data-co="2" hidden style="display:grid;gap:14px">
+        <div class="qr"><div class="code" role="img" aria-label="Sample GCash QR code"></div><div><p class="eyebrow">Amount to pay</p><p class="amt" id="payAmt">₱0</p><p class="note">Send by GCash or Maya to <b>Hapag Kitchen · 0917 000 0000</b> (sample).</p></div></div>
+        <div class="field"><label for="cRef">Reference number</label><input id="cRef" inputmode="numeric" placeholder="13-digit reference from your receipt"></div>
+        <label class="drop" id="coDrop"><input type="file" id="coFile" accept="image/*"><b>Upload your payment screenshot</b><br><span>We check it before we start cooking</span></label>
+        <div class="review" id="coReview"></div>
+      </div>
+      <div data-co="3" hidden>
+        <div class="done-box">
+          <div class="ic">✓</div>
+          <h3 style="font-size:26px">Order sent!</h3>
+          <p class="sub">Your order code:</p>
+          <div class="ref" id="coCode">ORD-0000</div>
+          <p class="note" style="max-width:340px">We're checking your payment now. Track your order and chat with us on your order page. To open it later, use this code and the last 4 digits of your mobile.</p>
+          <a class="btn btn-green" id="coTrack" href="track.html">Track my order</a>
+        </div>
+      </div>
+      <p class="msg" id="coMsg" role="alert"></p>
+    </div>
+    <div class="sheet-foot" id="coFoot"><button class="btn btn-ghost" type="button" id="coBack">Back</button><button class="btn btn-red" type="button" id="coNext">Continue to payment</button></div>
+  </div>
+</div>
+
+<!-- reservation payment -->
+<div class="modal" id="rsModal" role="dialog" aria-modal="true" aria-labelledby="rsTitle">
+  <div class="sheet">
+    <div class="sheet-head"><p class="eyebrow">Reservation</p><h3 id="rsTitle">Pay the reservation fee</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="sheet-body">
+      <div data-rs="1" style="display:grid;gap:14px">
+        <div class="review" id="rsReview"></div>
+        <div class="qr"><div class="code" role="img" aria-label="Sample GCash QR code"></div><div><p class="eyebrow">Reservation fee</p><p class="amt">₱200</p><p class="note">Send by GCash or Maya to <b>Hapag Kitchen · 0917 000 0000</b> (sample).</p></div></div>
+        <div class="field"><label for="rRef">Reference number</label><input id="rRef" inputmode="numeric" placeholder="13-digit reference from your receipt"></div>
+        <label class="drop" id="rsDrop"><input type="file" id="rsFile" accept="image/*"><b>Upload your payment screenshot</b></label>
+        <label class="check"><input type="checkbox" id="rAgree"><span>I understand the ₱200 will be <b>deducted from my bill</b> when I dine in, and is <b>non-refundable if I don't show up</b>. My table is held for 15 minutes after my time.</span></label>
+      </div>
+      <div data-rs="2" hidden>
+        <div class="done-box">
+          <div class="ic">✓</div>
+          <h3 style="font-size:26px">Table requested!</h3>
+          <p class="sub">Your booking code:</p>
+          <div class="ref" id="rsCode">RSV-0000</div>
+          <p class="note" style="max-width:340px">Show this code when you arrive and when you pay your bill, so we can deduct your ₱200. We'll confirm once we've checked your payment.</p>
+          <a class="btn btn-green" id="rsTrack" href="track.html">Open my booking</a>
+        </div>
+      </div>
+      <p class="msg" id="rsMsg" role="alert"></p>
+    </div>
+    <div class="sheet-foot" id="rsFoot"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-green" type="button" id="rsPay">Book my table</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,doc,setDoc,getDoc,updateDoc,onSnapshot,collection,addDoc,query,orderBy,limit,increment,writeBatch,getDocs,deleteDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyB4q93oYfmfklMDREn4xG6uYej8UG3xGr4",authDomain:"hapag-kitchen-demo.firebaseapp.com",projectId:"hapag-kitchen-demo",storageBucket:"hapag-kitchen-demo.firebasestorage.app",messagingSenderId:"274521001181",appId:"1:274521001181:web:9bb5acc9afcec14e92df34"};
+const fbApp=initializeApp(firebaseConfig),fs=getFirestore(fbApp);
+{
+/* ---------- Firebase: orders and reservations are saved online ---------- */
+const ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function newCode(prefix){let c="";const r=crypto.getRandomValues(new Uint32Array(6));for(const x of r)c+=ALPH[x%ALPH.length];return prefix+"-"+c}
+const docId=(code,mobile)=>code+"_"+mobile.slice(-4);
+async function createUnique(coll,prefix,mobile,data){for(let i=0;i<4;i++){const c=newCode(prefix);try{await setDoc(doc(fs,coll,docId(c,mobile)),{...data,code:c});return c}catch(e){if(i===3)throw e}}}
+const peso=n=>"₱"+n.toLocaleString("en-PH");
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
+function shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,360/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};img.onerror=()=>res(null);img.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(file)})}
+const cleanMobile=v=>v.replace(/\D/g,"");
+function rememberMe(c,m){try{localStorage.setItem("hapag_me",JSON.stringify({code:c,last4:m.slice(-4)}))}catch(e){}}
+
+/* ---------- menu + cart ---------- */
+const cart={};let mode="pickup",cat="All";
+const cats=["All",...new Set(MENU.map(m=>m.cat))];
+$("#cats").innerHTML=cats.map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");
+$("#cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;$$("#cats button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawMenu()};
+function drawMenu(){
+  $("#menuGrid").innerHTML=MENU.filter(m=>cat==="All"||m.cat===cat).map(m=>`<article class="item"><div class="pic" style="background:${m.c}" aria-hidden="true">${m.e}${m.b?`<span class="badge">${m.b}</span>`:""}</div><div class="body"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">${peso(m.p)}</span>${cart[m.id]?`<div class="qty"><button type="button" data-dec="${m.id}" aria-label="Remove one ${m.n}">−</button><span aria-live="polite">${cart[m.id]}</span><button type="button" data-inc="${m.id}" aria-label="Add one ${m.n}">+</button></div>`:`<button class="add" type="button" data-inc="${m.id}" aria-label="Add ${m.n}">Add</button>`}</div></div></article>`).join("");
+}
+function totals(){const sub=Object.entries(cart).reduce((s,[id,q])=>s+MENU.find(m=>m.id===id).p*q,0);const fee=mode==="delivery"&&sub?DELIVERY_FEE:0;return{sub,fee,total:sub+fee,count:Object.values(cart).reduce((a,b)=>a+b,0)}}
+function drawCart(){
+  const t=totals();
+  $("#lines").innerHTML=t.count?Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id===id);return`<div class="line"><span class="e" style="background:${m.c}" aria-hidden="true">${m.e}</span><span class="n">${m.n}<small>${peso(m.p)} each</small></span><div class="qty"><button type="button" data-dec="${id}" aria-label="Remove one ${m.n}">−</button><span>${q}</span><button type="button" data-inc="${id}" aria-label="Add one ${m.n}">+</button></div></div>`}).join(""):`<div class="empty"><b>🍽️</b>Your order is empty.<br>Add something tasty from the menu.</div>`;
+  $("#sum").innerHTML=t.count?`<div><span>Subtotal</span><span>${peso(t.sub)}</span></div><div><span>${mode==="delivery"?"Delivery fee":"Pickup"}</span><span>${mode==="delivery"?peso(t.fee):"Free"}</span></div><div class="tot"><span>Total</span><span>${peso(t.total)}</span></div>`:"";
+  $("#cartCount").textContent=t.count+(t.count===1?" item":" items");
+  $("#checkoutBtn").disabled=!t.count;
+  $("#mbar").hidden=!t.count;$("#mbarCount").textContent=t.count+(t.count===1?" item":" items");$("#mbarTotal").textContent=peso(t.total);
+  $$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+}
+document.addEventListener("click",e=>{
+  const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),md=e.target.closest("[data-mode]");
+  if(inc){const id=inc.dataset.inc;cart[id]=(cart[id]||0)+1;if(cart[id]===1)toast(MENU.find(m=>m.id===id).n+" added");drawMenu();drawCart()}
+  if(dec){const id=dec.dataset.dec;cart[id]--;if(cart[id]<=0)delete cart[id];drawMenu();drawCart()}
+  if(md){mode=md.dataset.mode;drawCart();coFields()}
+});
+const cartEl=$("#cart");
+$("#mbar").onclick=()=>{cartEl.classList.add("drawer");$("#cartClose").hidden=false;$("#mbar").hidden=true};
+$("#cartClose").onclick=()=>{cartEl.classList.remove("drawer");$("#cartClose").hidden=true;drawCart()};
+
+/* ---------- checkout ---------- */
+let coStep=1,coProof=null,lastFocus=null;
+function openModal(id){lastFocus=document.activeElement;$(id).classList.add("open");document.body.style.overflow="hidden";setTimeout(()=>$(id).querySelector(".x").focus(),30)}
+function closeModals(){$$(".modal.open").forEach(m=>m.classList.remove("open"));document.body.style.overflow="";lastFocus&&lastFocus.focus()}
+$$("[data-close]").forEach(b=>b.onclick=closeModals);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModals()});
+function slots(){const out=[];const now=new Date();for(let h=10;h<21;h++)for(const m of[0,30]){const d=new Date();d.setHours(h,m,0,0);if(d-now>40*60000)out.push(d)}return out}
+const fmtT=d=>d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+function coFields(){
+  $("#addrField").hidden=mode!=="delivery";
+  $("#whenLab").textContent=mode==="delivery"?"Delivery time":"Pickup time";
+  const s=slots();$("#cWhen").innerHTML=`<option value="ASAP">As soon as possible (about 30 min)</option>`+s.map(d=>`<option>${fmtT(d)}</option>`).join("");
+}
+function coGo(n){coStep=n;$$("[data-co]").forEach(x=>x.hidden=+x.dataset.co!==n);$("#coMsg").textContent="";
+  $("#coStep").textContent=n<3?`Step ${n} of 2`:"Done";$("#coTitle").textContent=["","Your details","Pay first","Thank you!"][n];
+  $$("#coProg i").forEach((x,i)=>x.classList.toggle("on",i<n));$("#coFoot").hidden=n===3;$("#coBack").textContent=n===1?"Cancel":"Back";
+  $("#coNext").textContent=n===1?"Continue to payment":"Place order";
+  if(n===2){const t=totals();$("#payAmt").textContent=peso(t.total);
+    $("#coReview").innerHTML=Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id===id);return`<div><span>${q} × ${m.n}</span><b>${peso(m.p*q)}</b></div>`}).join("")+(t.fee?`<div><span>Delivery fee</span><b>${peso(t.fee)}</b></div>`:"")+`<div style="border-top:1px dashed var(--line);padding-top:6px"><span>Total · ${mode==="delivery"?"Delivery":"Pickup"} · ${$("#cWhen").value}</span><b>${peso(t.total)}</b></div>`}
+}
+$("#checkoutBtn").onclick=()=>{cartEl.classList.remove("drawer");$("#cartClose").hidden=true;coFields();coGo(1);openModal("#coModal")};
+$("#coBack").onclick=()=>coStep===1?closeModals():coGo(1);
+async function onCoFile(e){const f=e.target.files[0];if(!f)return;coProof=await shrink(f);$("#coDrop").classList.add("done");$("#coDrop").innerHTML=`<input type="file" id="coFile" accept="image/*"><b>✓ Screenshot added</b><br>${coProof?`<img src="${coProof}" alt="Your payment screenshot">`:"Tap to change"}`;$("#coFile").onchange=onCoFile}
+$("#coFile").onchange=onCoFile;
+$("#coNext").onclick=async()=>{
+  const m=$("#coMsg");
+  if(coStep===1){
+    if(!$("#cName").value.trim())return m.textContent="Please enter your name.";
+    if(cleanMobile($("#cMobile").value).length<10)return m.textContent="Please enter a valid mobile number.";
+    if(mode==="delivery"&&$("#cAddr").value.trim().length<8)return m.textContent="Please enter your full delivery address.";
+    return coGo(2);
+  }
+  if(cleanMobile($("#cRef").value).length<6)return m.textContent="Please enter the reference number from your receipt.";
+  if(!$("#coDrop").classList.contains("done"))return m.textContent="Please upload your payment screenshot.";
+  const t=totals(),mob=cleanMobile($("#cMobile").value),now=Date.now();
+  const o={name:$("#cName").value.trim(),mobile:mob,type:mode,address:mode==="delivery"?$("#cAddr").value.trim():"",when:$("#cWhen").value,note:$("#cNote").value.trim(),
+    items:Object.entries(cart).map(([id,q])=>({id,q,n:MENU.find(x=>x.id===id).n,p:MENU.find(x=>x.id===id).p})),sub:t.sub,fee:t.fee,total:t.total,
+    pay:{method:"GCash/Maya",ref:cleanMobile($("#cRef").value),proof:coProof||""},status:"verify",created:now,log:[{s:"verify",t:now}],unreadStaff:1,unreadCust:0};
+  const btn=$("#coNext");btn.disabled=true;btn.textContent="Sending…";let c;
+  try{c=await createUnique("orders","ORD",mob,o)}catch(err){console.error(err);btn.disabled=false;btn.textContent="Place order";return m.textContent="We couldn't send your order. Please check your internet and try again."}
+  btn.disabled=false;
+  rememberMe(c,mob);
+  $("#coCode").textContent=c;$("#coTrack").href="track.html?code="+c;
+  Object.keys(cart).forEach(k=>delete cart[k]);drawMenu();drawCart();coGo(3);
+};
+
+/* ---------- reservation ---------- */
+let pax=2,rTime=null,rsProof=null;
+const today=new Date(),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$("#rDate").min=iso(today);$("#rDate").value=iso(today);
+const max=new Date();max.setDate(max.getDate()+30);$("#rDate").max=iso(max);
+function drawTimes(){
+  const sel=$("#rDate").value,isToday=sel===iso(new Date()),taken={};
+  const list=[];for(let h=11;h<=20;h++)for(const m of[0,30]){if(h===20&&m===30)continue;const t=new Date();t.setHours(h,m,0,0);list.push({lab:fmtT(t),past:isToday&&t-new Date()<60*60000})}
+  $("#times").innerHTML=list.map(x=>{const full=(taken[x.lab]||0)+pax>20;return`<button type="button" data-time="${x.lab}" aria-pressed="${rTime===x.lab}" ${x.past||full?"disabled":""}>${x.lab}</button>`}).join("");
+}
+$("#rDate").onchange=()=>{rTime=null;drawTimes()};
+$("#times").onclick=e=>{const b=e.target.closest("[data-time]");if(!b||b.disabled)return;rTime=b.dataset.time;$$("#times button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+$("#paxMinus").onclick=()=>{pax=Math.max(1,pax-1);$("#paxOut").textContent=pax};
+$("#paxPlus").onclick=()=>{pax=Math.min(12,pax+1);$("#paxOut").textContent=pax;if(pax===12)toast("For 13 or more, please message us on Facebook.")};
+function initDate(){$("#rDate").value=iso(new Date());drawTimes();if(!$$("#times button:not([disabled])").length){const t=new Date();t.setDate(t.getDate()+1);$("#rDate").value=iso(t);drawTimes()}}
+initDate();
+$("#resForm").onsubmit=e=>{e.preventDefault();const m=$("#rMsg");
+  if(!$("#rDate").value)return m.textContent="Please pick a date.";
+  if(!rTime)return m.textContent="Please pick a time.";
+  if(!$("#rName").value.trim())return m.textContent="Please enter your name.";
+  if(cleanMobile($("#rMobile").value).length<10)return m.textContent="Please enter a valid mobile number.";
+  m.textContent="";
+  const dt=new Date($("#rDate").value+"T00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+  $("#rsReview").innerHTML=`<div><span>Name</span><b>${esc($("#rName").value.trim())}</b></div><div><span>Date</span><b>${dt}</b></div><div><span>Time</span><b>${rTime}</b></div><div><span>Guests</span><b>${pax}</b></div>`;
+  $$("[data-rs]").forEach(x=>x.hidden=x.dataset.rs!=="1");$("#rsFoot").hidden=false;$("#rsMsg").textContent="";
+  openModal("#rsModal")};
+$("#rsFile").onchange=async function(e){const f=e.target.files[0];if(!f)return;rsProof=await shrink(f);$("#rsDrop").classList.add("done");$("#rsDrop").querySelector("b").textContent="✓ Screenshot added"};
+$("#rsPay").onclick=async()=>{const m=$("#rsMsg");
+  if(cleanMobile($("#rRef").value).length<6)return m.textContent="Please enter the reference number from your receipt.";
+  if(!$("#rsDrop").classList.contains("done"))return m.textContent="Please upload your payment screenshot.";
+  if(!$("#rAgree").checked)return m.textContent="Please confirm that the fee is non-refundable.";
+  const mob=cleanMobile($("#rMobile").value),now=Date.now();
+  const r={name:$("#rName").value.trim(),mobile:mob,date:$("#rDate").value,time:rTime,pax,note:$("#rNote").value.trim(),fee:RES_FEE,
+    pay:{method:"GCash/Maya",ref:cleanMobile($("#rRef").value),proof:rsProof||""},status:"verify",created:now,unreadStaff:1,unreadCust:0};
+  const btn=$("#rsPay");btn.disabled=true;btn.textContent="Sending…";let c;
+  try{c=await createUnique("reservations","RSV",mob,r)}catch(err){console.error(err);btn.disabled=false;btn.textContent="Book my table";return m.textContent="We couldn't send your booking. Please check your internet and try again."}
+  btn.disabled=false;btn.textContent="Book my table";
+  rememberMe(c,mob);
+  $("#rsCode").textContent=c;$("#rsTrack").href="track.html?code="+c;
+  $$("[data-rs]").forEach(x=>x.hidden=x.dataset.rs!=="2");$("#rsFoot").hidden=true;
+  $("#resForm").reset();rTime=null;pax=2;$("#paxOut").textContent=2;$("#rAgree").checked=false;initDate();
+};
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+drawMenu();drawCart();
+}
+</script>
+</body>
+</html>
