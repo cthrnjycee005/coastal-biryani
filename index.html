@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="logo-64.png">
+<link rel="apple-touch-icon" href="logo-256.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hapag Kitchen | Order online or reserve a table (sample)</title>
-<meta name="description" content="Sample restaurant website: order Filipino favorites for pickup or delivery, pay first by GCash or Maya, track your order, or reserve a table.">
+<title>Coastal Biryani | Order online or reserve a table</title>
+<meta name="description" content="Coastal Biryani, Macabebe, Pampanga: order biryani for pickup or delivery, pay first by GCash or Maya, track your order, or reserve a table.">
 <meta name="claude:search" content="Sample Filipino restaurant website with an online menu, cart and checkout for pickup or delivery, pay-first by GCash or Maya with proof upload, a dine-in table reservation with a non-refundable fee and booking code, plus links to an order tracker and a counter dashboard. Cream, deep green and tomato red design.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#FBF5EA;--cream2:#F3E8D6;--ink:#22201C;--ink2:#56514A;--muted:#8A8378;--green:#1F4D3A;--green2:#2E6B52;--tomato:#D9482B;--tomato2:#B93A20;--mustard:#E9A93A;--line:#E8DCC8;--ok:#2F8F5B;--bad:#C2413A;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px}
+:root{--cream:#FBF5EA;--cream2:#F3E8D6;--ink:#22201C;--ink2:#56514A;--muted:#8A8378;--green:#1F4D3A;--green2:#2E6B52;--tomato:#EE6A15;--tomato2:#CF560B;--mustard:#E9A93A;--line:#E8DCC8;--ok:#2F8F5B;--bad:#C2413A;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;font-size:16px;overflow-x:hidden}
@@ -207,13 +209,14 @@ footer a{color:#fff}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .demo-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.sw{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}.sw a{color:#EEE8DD;text-decoration:none;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}.sw a[aria-current="page"]{background:var(--mustard);color:#22201C}
+.logo img.lg{width:40px;height:40px;border-radius:50%;flex:none}
 </style>
 </head>
 <body>
-<div class="demo-bar"><b>Portfolio project</b> · Hapag Kitchen is a sample restaurant. Menu, prices and payments are for demo only.</div>
+<div class="demo-bar"><b>Preview</b> · The menu, prices and payment details are placeholders while the website is being set up.</div>
 <nav class="top" aria-label="Main">
   <div class="wrap">
-    <a class="logo" href="#"><i>🍲</i><span>Hapag Kitchen</span></a>
+    <a class="logo" href="#"><img class="lg" src="logo-64.png" srcset="logo-64.png 1x, logo-256.png 3x" alt="" width="40" height="40"><span>Coastal Biryani</span></a>
     <div class="links">
       <a href="#menu">Menu</a>
       <a href="#reserve">Reserve</a>
@@ -226,15 +229,15 @@ footer a{color:#fff}
 <header class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Lutong bahay · Pickup · Delivery · Dine-in</p>
-      <h1>Filipino favorites, <em>ready when you are.</em></h1>
+      <p class="eyebrow">Macabebe, Pampanga · Pickup · Delivery · Dine-in</p>
+      <h1>Flavorful biryani, <em>ready when you are.</em></h1>
       <p class="lead">Order online for pickup or delivery, pay by GCash or Maya, and watch your food go from the kitchen to your table. Planning to dine in? Reserve a table in a minute.</p>
       <div class="cta"><a class="btn btn-red" href="#menu">Order now</a><a class="btn btn-ghost" href="#reserve">Reserve a table</a></div>
-      <div class="facts"><span><i class="dot"></i>Open today · 10:00 AM to 9:00 PM</span><span>🛵 Delivery within 5 km</span><span>⏱️ 25 to 35 min</span></div>
+      <div class="facts"><span><i class="dot"></i>📍 Macabebe, Pampanga</span><span>🛵 Delivery within 5 km</span><span>⏱️ 25 to 35 min</span></div>
     </div>
     <div class="plate" aria-hidden="true">
-      <div class="disc"></div><div class="food">🍗</div><div class="rice"></div>
-      <div class="tag t1">🔥 Best seller<small>Chicken Inasal · ₱189</small></div>
+      <div class="disc"></div><img src="logo-512.png" alt="" style="position:absolute;inset:10%;width:80%;height:80%;border-radius:50%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.25))">
+      <div class="tag t1">🔥 Freshly cooked<small>Order online, pay by GCash</small></div>
       <div class="tag t2">✅ Order ORD-2048<small>Cooking now…</small></div>
     </div>
   </div>
@@ -242,7 +245,7 @@ footer a{color:#fff}
 
 <section id="menu">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Menu</p><h2>What are you craving?</h2></div><p class="sub">Prices include VAT. Sample menu.</p></div>
+    <div class="sec-head"><div><p class="eyebrow">Menu</p><h2>What are you craving?</h2></div><p class="sub">Prices include VAT.</p></div>
     <div class="shop">
       <div>
         <div class="cats" id="cats" role="group" aria-label="Menu categories"></div>
@@ -319,9 +322,9 @@ footer a{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><b>Hapag Kitchen</b> (sample)<br>123 Sample St., Your City · 10 AM to 9 PM</div>
+    <div><img src="logo-64.png" alt="Coastal Biryani logo" width="48" height="48" style="vertical-align:middle;margin-right:8px;border-radius:50%"><b>Coastal Biryani</b><br>Macabebe, Pampanga · Est. 2022</div>
     <div>Questions? Message us on our Facebook page.<br>Have an order in progress? Chat with us on your <a href="track.html">order page</a> until it's picked up or delivered.</div>
-    <div>© Hapag Kitchen (sample)</div>
+    <div>© Coastal Biryani</div>
   </div>
 </footer>
 
@@ -343,7 +346,7 @@ footer a{color:#fff}
         <div class="field"><label for="cNote">Note for the kitchen (optional)</label><input id="cNote" placeholder="Less spicy, extra rice, no onions…"></div>
       </div>
       <div data-co="2" hidden style="display:grid;gap:14px">
-        <div class="qr"><div class="code" role="img" aria-label="Sample GCash QR code"></div><div><p class="eyebrow">Amount to pay</p><p class="amt" id="payAmt">₱0</p><p class="note">Send by GCash or Maya to <b>Hapag Kitchen · 0917 000 0000</b> (sample).</p></div></div>
+        <div class="qr"><div class="code" role="img" aria-label="Sample GCash QR code"></div><div><p class="eyebrow">Amount to pay</p><p class="amt" id="payAmt">₱0</p><p class="note">Send by GCash or Maya to <b>Coastal Biryani · 0917 000 0000</b> (sample).</p></div></div>
         <div class="field"><label for="cRef">Reference number</label><input id="cRef" inputmode="numeric" placeholder="13-digit reference from your receipt"></div>
         <label class="drop" id="coDrop"><input type="file" id="coFile" accept="image/*"><b>Upload your payment screenshot</b><br><span>Your order is prepared only after we confirm your payment</span></label>
         <div class="review" id="coReview"></div>
@@ -372,7 +375,7 @@ footer a{color:#fff}
     <div class="sheet-body">
       <div data-rs="1" style="display:grid;gap:14px">
         <div class="review" id="rsReview"></div>
-        <div class="qr"><div class="code" role="img" aria-label="Sample GCash QR code"></div><div><p class="eyebrow">Reservation fee</p><p class="amt">₱200</p><p class="note">Send by GCash or Maya to <b>Hapag Kitchen · 0917 000 0000</b> (sample).</p></div></div>
+        <div class="qr"><div class="code" role="img" aria-label="Sample GCash QR code"></div><div><p class="eyebrow">Reservation fee</p><p class="amt">₱200</p><p class="note">Send by GCash or Maya to <b>Coastal Biryani · 0917 000 0000</b> (sample).</p></div></div>
         <div class="field"><label for="rRef">Reference number</label><input id="rRef" inputmode="numeric" placeholder="13-digit reference from your receipt"></div>
         <label class="drop" id="rsDrop"><input type="file" id="rsFile" accept="image/*"><b>Upload your payment screenshot</b></label>
         <label class="check"><input type="checkbox" id="rAgree"><span>I understand the ₱200 will be <b>deducted from my bill</b> when I dine in, and is <b>non-refundable if I don't show up</b>. My table is held for 15 minutes after my time.</span></label>

@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="logo-64.png">
+<link rel="apple-touch-icon" href="logo-256.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Track my order | Hapag Kitchen (sample)</title>
+<title>Track my order | Coastal Biryani</title>
 <meta name="claude:search" content="Customer page for a sample restaurant: open an order or table reservation with its code and the last 4 digits of a mobile number, see live status steps from payment check to preparing, cooking and ready, get notices when payment was not received, re-upload a payment screenshot, and chat with the restaurant in a private inbox.">
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#FBF5EA;--cream2:#F3E8D6;--ink:#22201C;--ink2:#56514A;--muted:#8A8378;--green:#1F4D3A;--green2:#2E6B52;--tomato:#D9482B;--tomato2:#B93A20;--mustard:#E9A93A;--line:#E8DCC8;--ok:#2F8F5B;--bad:#C2413A;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--cream:#FBF5EA;--cream2:#F3E8D6;--ink:#22201C;--ink2:#56514A;--muted:#8A8378;--green:#1F4D3A;--green2:#2E6B52;--tomato:#EE6A15;--tomato2:#CF560B;--mustard:#E9A93A;--line:#E8DCC8;--ok:#2F8F5B;--bad:#C2413A;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}[hidden]{display:none!important}
 body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
@@ -88,11 +90,11 @@ input:focus,textarea:focus{border-color:var(--green);outline:none}
 @media(max-width:520px){.wrap{padding:0 14px}.steps{gap:3px}.st{font-size:11px}.st small{display:none}.big h1{font-size:23px}.big .ic{width:54px;height:54px;font-size:28px}.card{padding:16px}.card.inbox{padding:0}.logo{font-size:18px}.logo span{display:none}.btn.sm{padding:7px 11px;font-size:13px}#logout{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .demo-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.sw{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}.sw a{color:#EEE8DD;text-decoration:none;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}.sw a[aria-current="page"]{background:var(--mustard);color:#22201C}
+.logo img.lg{width:40px;height:40px;border-radius:50%;flex:none}
 </style>
 </head>
 <body>
-<div class="demo-bar"><b>Portfolio project</b> · Sample order page. Only you and the restaurant can see your messages.</div>
-<header><div class="wrap"><a class="logo" href="index.html"><i>🍲</i><span>Hapag Kitchen</span></a><div style="display:flex;gap:8px"><button class="btn btn-ghost sm" id="logout" type="button" hidden>Open another</button><a class="btn btn-red sm" href="index.html#menu">Order again</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="index.html"><img class="lg" src="logo-64.png" srcset="logo-64.png 1x, logo-256.png 3x" alt="" width="40" height="40"><span>Coastal Biryani</span></a><div style="display:flex;gap:8px"><button class="btn btn-ghost sm" id="logout" type="button" hidden>Open another</button><a class="btn btn-red sm" href="index.html#menu">Order again</a></div></div></header>
 <main><div class="wrap">
   <form class="login" id="login" novalidate>
     <h1>Track my order or booking</h1>
@@ -110,7 +112,7 @@ input:focus,textarea:focus{border-color:var(--green);outline:none}
         <section class="card" id="details"></section>
       </div>
       <section class="card inbox" aria-label="Inbox">
-        <div class="h"><i>🍲</i><div><b>Hapag Kitchen</b><small>Usually replies in a few minutes</small></div></div>
+        <div class="h"><img class="lg" src="logo-64.png" srcset="logo-64.png 1x, logo-256.png 3x" alt="" width="40" height="40"><div><b>Coastal Biryani</b><small>Usually replies in a few minutes</small></div></div>
         <div class="thread" id="thread"></div>
         <div class="chips" id="chips"></div>
         <p class="note" id="closedNote" hidden style="padding:12px 16px;border-top:1px solid var(--line);background:#fff;text-align:center">This booking is closed. For anything else, please ask our staff. 😊</p>
@@ -147,7 +149,7 @@ async function open(code,last4,quiet){
   $("#login").hidden=true;$("#view").hidden=false;$("#logout").hidden=false;
   unsubs.forEach(u=>u());unsubs=[];
   unsubs.push(onSnapshot(ref,d=>{rec=d.data();draw()}));
-  let msgsLoaded=false;msgs=[];unsubs.push(onSnapshot(query(collection(ref,"msgs"),orderBy("t")),q=>{const before=msgs.length;msgs=q.docs.map(x=>x.data());if(msgsLoaded&&msgs.length>before&&msgs[msgs.length-1].from!=="customer")toast("New message from Hapag Kitchen");msgsLoaded=true;draw()}));
+  let msgsLoaded=false;msgs=[];unsubs.push(onSnapshot(query(collection(ref,"msgs"),orderBy("t")),q=>{const before=msgs.length;msgs=q.docs.map(x=>x.data());if(msgsLoaded&&msgs.length>before&&msgs[msgs.length-1].from!=="customer")toast("New message from Coastal Biryani");msgsLoaded=true;draw()}));
   return true}
 $("#login").onsubmit=e=>{e.preventDefault();$("#lMsg").textContent="";open($("#lCode").value,$("#lLast").value)};
 $("#logout").onclick=()=>{unsubs.forEach(u=>u());unsubs=[];cur=null;rec=null;msgs=[];try{localStorage.removeItem("hapag_me")}catch(e){}$("#view").hidden=true;$("#login").hidden=false;$("#logout").hidden=true;$("#lCode").value="";$("#lLast").value=""};
@@ -159,7 +161,7 @@ function orderStatus(o){const dl=o.type==="delivery";
     preparing:["🧾","Payment confirmed · Preparing","Thank you! Your payment is confirmed and the kitchen is preparing your order.",true],
     cooking:["🔥","Cooking now","Your food is on the stove. Almost there!",true],
     ready:dl?["🛵","Out for delivery","Your order is on the way to you.",true]:["🛍️","Ready for pickup!","Show your code "+o.code+" at the counter.",false],
-    done:["💚",dl?"Delivered":"Picked up","Thank you for ordering from Hapag Kitchen!",false]})[o.status]}
+    done:["💚",dl?"Delivered":"Picked up","Thank you for ordering from Coastal Biryani!",false]})[o.status]}
 function draw(){
   if(!cur||!rec)return;
   if(rec.unreadCust){updateDoc(cur.ref,{unreadCust:0}).catch(()=>{})}
@@ -184,7 +186,7 @@ function drawOrder(o){
   if(o.status==="payfail")wireResend();
   setTimeout(wireCopy,0);
   $("#details").innerHTML=`<h2>Your order</h2><div class="lines">${(o.items||[]).map(i=>`<div><span>${i.q} × ${esc(i.n)}</span><b>${peso(i.p*i.q)}</b></div>`).join("")}${o.fee?`<div><span>Delivery fee</span><b>${peso(o.fee)}</b></div>`:""}<div class="tot"><span>Total</span><span>${peso(o.total)}</span></div></div>
-   <div class="meta"><div>Name: <b>${esc(o.name)}</b></div>${o.address?`<div>Deliver to: <b>${esc(o.address)}</b></div>`:"<div>Pickup at: <b>Hapag Kitchen counter</b></div>"}${o.note?`<div>Note: <b>${esc(o.note)}</b></div>`:""}</div>
+   <div class="meta"><div>Name: <b>${esc(o.name)}</b></div>${o.address?`<div>Deliver to: <b>${esc(o.address)}</b></div>`:"<div>Pickup at: <b>Coastal Biryani counter</b></div>"}${o.note?`<div>Note: <b>${esc(o.note)}</b></div>`:""}</div>
    <div class="paybox"><h3>💳 Your payment</h3>
      <div class="prow"><span>Paid by</span><b>${esc(o.pay&&o.pay.method||"GCash/Maya")}</b></div>
      <div class="prow"><span>Amount</span><b>${peso(o.total)}</b></div>
@@ -206,7 +208,7 @@ function drawRes(r){
   setTimeout(wireCopy,0);
   const dt=new Date(r.date+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   const M={verify:["🔎","Checking your payment","We're confirming your ₱200 reservation fee.",true],payfail:["⚠️","Payment not received yet","We couldn't confirm your ₱200 payment. Please message us below.",false],
-    confirmed:["✅","Table confirmed","See you on "+dt+" at "+r.time+". Order your food when you arrive. Your ₱200 comes off your bill.",false],arrived:["✅","You're checked in · booking complete","Welcome to Hapag Kitchen! Please order with our staff. Your ₱200 will be deducted from your bill at the counter.",false],billed:["✅","You're checked in · booking complete","Welcome to Hapag Kitchen! Please order with our staff. Your ₱200 will be deducted from your bill at the counter.",false],noshow:["⌛","Reservation expired","The 15-minute grace period has passed. The ₱200 fee is non-refundable.",false]};
+    confirmed:["✅","Table confirmed","See you on "+dt+" at "+r.time+". Order your food when you arrive. Your ₱200 comes off your bill.",false],arrived:["✅","You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff. Your ₱200 will be deducted from your bill at the counter.",false],billed:["✅","You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff. Your ₱200 will be deducted from your bill at the counter.",false],noshow:["⌛","Reservation expired","The 15-minute grace period has passed. The ₱200 fee is non-refundable.",false]};
   const st0=["dining","billed"].includes(r.status)?"arrived":r.status;const closed=st0==="arrived";
   const [ic,title,sub,live]=M[st0]||M.verify;
   const idx={verify:0,payfail:0,confirmed:1,arrived:2,noshow:2}[st0]??0;
@@ -232,7 +234,7 @@ function drawThread(){
   $("#compose").hidden=locked;$("#chips").hidden=locked;$("#closedNote").hidden=!locked;
   const welcome={from:"system",t:rec.created,text:isR?`Booking ${rec.code} received ✓ Our staff is checking your ₱200 payment. Show this code when you arrive. The ₱200 is deducted from your bill, and is non-refundable only if you don't show up.`:`Order ${rec.code} received ✓ Our cashier is checking your payment. Once it's confirmed, we'll start preparing your order. This page saves your order, so you can come back anytime.`};
   const th=$("#thread");
-  th.innerHTML=[welcome,...msgs].map(m=>`<div class="bub ${m.from}${m.from==="system"&&/not received|couldn't/i.test(m.text)?" bad":""}">${esc(m.text)}<small>${m.from==="staff"?"Hapag Kitchen · ":""}${tm(m.t)}</small></div>`).join("");
+  th.innerHTML=[welcome,...msgs].map(m=>`<div class="bub ${m.from}${m.from==="system"&&/not received|couldn't/i.test(m.text)?" bad":""}">${esc(m.text)}<small>${m.from==="staff"?"Coastal Biryani · ":""}${tm(m.t)}</small></div>`).join("");
   th.scrollTop=th.scrollHeight;
   const q=isR?["Pwede po ba magdagdag ng tao?","May parking po ba?"]:["Ilang minuto pa po?","Pwede pong extra rice?"];
   $("#chips").innerHTML=q.map(x=>`<button type="button">${x}</button>`).join("");
