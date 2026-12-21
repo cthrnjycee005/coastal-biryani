@@ -764,6 +764,10 @@ body{position:relative;z-index:0}
 .under.ur{left:50%;background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.15) 70%,transparent)}
 .under.ul{right:50%;background:linear-gradient(270deg,rgba(0,0,0,.7),rgba(0,0,0,.15) 70%,transparent)}
 .book-wrap{cursor:grab}.book-wrap:active{cursor:grabbing}
+@media(max-width:900px){
+ .bnav{position:sticky;bottom:10px;z-index:20;margin:14px auto 0;width:max-content;padding:6px 10px;border-radius:999px;background:rgba(16,15,14,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--gold-dim);box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+ .bnav button{width:42px;height:42px}
+}
 </style>
 <meta name="theme-color" content="#151413">
 </head>
@@ -1071,8 +1075,8 @@ function single(){return innerWidth<=900}
 function dishHTML(m){const so=m.avail===false;
  return `<div class="dish${so?" so":""}${m.img?" ph":""}">${m.img?`<img class="dimg" src="${esc(m.img)}" alt="" loading="lazy">`:""}<h4>${esc(m.n)}${m.isNew?`<em>New</em>`:m.b&&!so?`<em>${esc(m.b)}</em>`:""}</h4><span class="pr">${peso(m.p)}</span><p>${esc(m.d||"")}</p>
  <div class="act">${so?`<span>Sold out today</span>`:cart[m.id]?`<div class="qty"><button type="button" data-dec="${m.id}" aria-label="Remove one ${esc(m.n)}">−</button><span aria-live="polite">${cart[m.id]}</span><button type="button" data-inc="${m.id}" aria-label="Add one ${esc(m.n)}">+</button></div>`:`<button class="add" type="button" data-inc="${m.id}" aria-label="Add ${esc(m.n)}">Add</button>`}</div></div>`}
-function buildPages(){
- const cats=[...new Set(MENU.map(m=>m.cat))],pp=perPage(),P=[],first={};
+function buildPages(pp){
+ pp=pp||perPage();const cats=[...new Set(MENU.map(m=>m.cat))],P=[],first={};
  P.push({k:"cover"});
  if(!single())P.push({k:"inside"});
  cats.forEach(c=>{const L=MENU.filter(m=>m.cat===c);for(let i=0;i<L.length;i+=pp){if(!(c in first))first[c]=P.length;P.push({k:"menu",cat:c,items:L.slice(i,i+pp),cont:i>0})}});
@@ -1088,10 +1092,13 @@ function pageHTML(p,i,side){
  return `<div class="${cls}"><div class="pg-cat"><p class="orn">${p.cont?"continued":"Chapter"}</p><h3>${esc(p.cat)}</h3>${p.cont?"":`<small>${esc(BLURB[p.cat]||"")}</small>`}</div>${p.items.map(dishHTML).join("")}<span class="pg-num">${i}</span></div>`}
 function bookH(){const b=$("#book"),one=single(),w=one?b.clientWidth:b.clientWidth/2;const m=document.createElement("div");
  m.style.cssText=`position:absolute;visibility:hidden;left:-9999px;top:0;width:${w}px`;document.body.appendChild(m);let h=0;
- BOOK.P.forEach((p,i)=>{m.innerHTML=pageHTML(p,i);const pg=m.firstElementChild;pg.style.height="auto";h=Math.max(h,pg.scrollHeight)});m.remove();return Math.max(h+10,one?520:600)}
+ BOOK.P.forEach((p,i)=>{m.innerHTML=pageHTML(p,i);const pg=m.firstElementChild;pg.style.height="auto";h=Math.max(h,pg.scrollHeight)});m.remove();return Math.max(h+10,one?380:600)}
 function drawBook(){
  if(view!=="book")return;
- BOOK=buildPages();const P=BOOK.P,one=single();
+ const one=single();
+ const b0=$("#book");b0.className="book"+(one?" one":"");
+ if(one){const target=innerHeight-64-60-70;for(let pp=4;pp>=2;pp--){BOOK=buildPages(pp);if(pp===2||bookH()<=target)break}}else BOOK=buildPages();
+ const P=BOOK.P;
  const step=one?1:2,max=one?P.length-1:P.length-2;
  bookPos=Math.max(0,Math.min(bookPos-(bookPos%step),max));
  const b=$("#book");b.className="book"+(one?" one":"");b.style.setProperty("--bh",bookH()+"px");
@@ -1131,7 +1138,7 @@ function endFlip(F,complete,ms){const L=F.leaf;L.style.transition=`transform ${m
 function flip(dir){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){const F=prepFlip(dir);if(F){flipping=false;bookPos=F.to;drawBook()}return}
  const F=prepFlip(dir);if(!F)return;F.leaf.getBoundingClientRect();endFlip(F,true,850)}
-function gotoCat(c){if(!BOOK)return;const one=single();if(c==="All"){bookPos=0}else{const i=BOOK.first[c];if(i==null)return;bookPos=one?i:i-(i%2)}drawBook()}
+function gotoCat(c){if(!BOOK)return;const bw=$("#bookWrap"),r=bw.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-140,behavior:"smooth"});const one=single();if(c==="All"){bookPos=0}else{const i=BOOK.first[c];if(i==null)return;bookPos=one?i:i-(i%2)}drawBook()}
 function setView(v){view=v;$$("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));
  $("#bookWrap").hidden=v!=="book";$("#menuGrid").hidden=v==="book";if(v==="book")drawBook();else drawMenuGrid()}
 $$("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
