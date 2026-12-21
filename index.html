@@ -668,6 +668,85 @@ body{position:relative;z-index:0}
 @media(prefers-reduced-motion:reduce){.res-photo,.candle{animation:none}.bokeh{display:none}}
 .feebox{gap:12px}.feebox>span{min-width:0;flex:1}.feebox b{flex:none;white-space:nowrap}
 @media(max-width:560px){.feebox b{font-size:21px!important}}
+/* ===== menu book ===== */
+.viewtog{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:0 0 14px auto}
+.viewtog button{background:transparent;border:0;color:var(--ink2);padding:8px 14px;font:600 14px var(--sans);cursor:pointer}
+.viewtog button[aria-pressed="true"]{background:var(--gold-faint);color:var(--gold-hi)}
+.menu-bar{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.menu-bar .cats{flex:1;min-width:0}
+.book-wrap{position:relative;perspective:2200px;margin-top:4px}
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;height:var(--bh,640px);border-radius:4px;
+ box-shadow:0 40px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(217,162,78,.25)}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:60px;transform:translateX(-50%);pointer-events:none;z-index:6;
+ background:linear-gradient(90deg,transparent,rgba(0,0,0,.45) 45%,rgba(0,0,0,.6) 50%,rgba(0,0,0,.45) 55%,transparent)}
+.pg{position:relative;overflow:hidden;background:
+ radial-gradient(120% 80% at 50% 0%,rgba(255,200,120,.07),transparent 60%),
+ linear-gradient(180deg,#1F1B17,#171411);padding:34px 36px 46px;color:var(--ink)}
+.pg::before{content:"";position:absolute;inset:12px;border:1px solid var(--gold-dim);pointer-events:none}
+.pg::after{content:"";position:absolute;inset:17px;border:1px solid var(--gold-faint);pointer-events:none}
+.pg.l{border-radius:4px 0 0 4px}.pg.r{border-radius:0 4px 4px 0}
+.pg-num{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:italic 14px var(--serif);color:var(--muted)}
+.pg-cat{text-align:center;margin:4px 0 18px}
+.pg-cat .orn{font-size:15px}
+.pg-cat h3{font:italic 400 34px/1 var(--serif);color:var(--gold-hi);margin-top:6px}
+.pg-cat small{display:block;font:italic 15px var(--serif);color:var(--muted);margin-top:2px}
+.dish{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "d a";column-gap:16px;row-gap:2px;align-items:start;padding:11px 2px;border-bottom:1px dashed rgba(217,162,78,.16);position:relative}
+.dish:last-child{border-bottom:0}
+.dish h4{grid-area:n;font:italic 400 20px/1.2 var(--serif);color:var(--ink)}
+.dish h4 em{display:block;font:600 11.5px var(--sans);font-style:normal;color:var(--gold);margin-top:3px;letter-spacing:.02em}
+.dish h4 i{font-style:normal;font-size:16px}
+.dish .tag{font:600 11px var(--sans);color:#1B1408;background:var(--gold);padding:2px 6px;border-radius:2px;white-space:nowrap;align-self:center}
+.dish .pr{grid-area:p;font:400 20px var(--serif);color:var(--gold-hi);white-space:nowrap;text-align:right}
+.dish p{grid-area:d;font-size:13.5px;line-height:1.45;color:var(--ink2);margin-top:2px}
+.dish .act{grid-area:a;align-self:end;display:flex;justify-content:flex-end}
+.dish .add{padding:6px 16px;font-size:13.5px}
+.dish .qty button{width:30px;height:30px}
+.dish.so h4,.dish.so .pr{color:var(--muted);text-decoration:line-through}
+.dish.so .act span{font:600 12.5px var(--sans);color:var(--muted)}
+/* cover */
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;
+ background:radial-gradient(80% 60% at 50% 40%,rgba(233,170,80,.16),transparent 70%),linear-gradient(160deg,#241E18,#14110E)}
+.cover img{width:150px;height:150px;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
+.cover h3{font:italic 400 56px/1 var(--serif);background:linear-gradient(180deg,#FBE3A8,#E9B45E 50%,#B97C2E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .sub{font:600 13px var(--sans);letter-spacing:.4em;color:var(--ink2);padding-left:.4em}
+.cover .hint{font:italic 16px var(--serif);color:var(--muted);margin-top:18px}
+.inside{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:60px 54px}
+.inside h3{font:italic 400 30px var(--serif);color:var(--gold-hi)}
+.inside ol{list-style:none;counter-reset:c;display:grid;gap:10px}
+.inside li{display:flex;justify-content:space-between;gap:10px;font:italic 19px var(--serif);border-bottom:1px dashed rgba(217,162,78,.2);padding-bottom:8px;cursor:pointer}
+.inside li:hover{color:var(--gold-hi)}
+.inside li span{color:var(--muted);font-style:normal;font-size:14px}
+.inside p{color:var(--ink2);font-size:14px}
+/* flipping leaf */
+.leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;z-index:8;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.leaf.fwd{left:50%;transform-origin:left center}
+.leaf.back{left:0;transform-origin:right center}
+.leaf>.pg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf>.pg.bk{transform:rotateY(180deg)}
+.leaf>.pg::marker{}
+.leaf .shade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s}
+.leaf.go .shade{opacity:1}
+.leaf.fwd .shade{background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 60%)}
+.leaf.back .shade{background:linear-gradient(270deg,rgba(0,0,0,.5),transparent 60%)}
+/* controls */
+.bnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.bnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold-dim);background:rgba(21,20,19,.7);color:var(--gold-hi);font-size:20px;cursor:pointer}
+.bnav button:hover:not(:disabled){border-color:var(--gold)}
+.bnav button:disabled{opacity:.3;cursor:default}
+.bnav .bpos{font:italic 16px var(--serif);color:var(--ink2);min-width:120px;text-align:center}
+/* single-page book on narrow screens */
+.book.one{grid-template-columns:1fr}
+.book.one::after{display:none}
+.book.one .pg{border-radius:4px}
+.book.one .leaf{left:0;width:100%;transform-origin:left center}
+@media(max-width:560px){
+ .pg{padding:26px 22px 42px}.pg::before{inset:8px}.pg::after{inset:12px}
+ .pg-cat h3{font-size:28px}
+ .dish h4{font-size:18px}.dish .pr{font-size:18px}
+ .cover h3{font-size:46px}.cover img{width:120px;height:120px}
+ .inside{padding:40px 30px}
+}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
 </style>
 <meta name="theme-color" content="#151413">
 </head>
@@ -709,8 +788,11 @@ body{position:relative;z-index:0}
     <div class="sec-title rv"><p class="orn">Our menu</p><h2>A Taste of the Coast</h2><p>Where biryani meets Pinoy classics</p></div>
     <div class="shop">
       <div>
-        <div class="cats" id="cats" role="group" aria-label="Menu categories"></div>
-        <div class="menu" id="menuGrid"></div>
+        <div class="menu-bar"><div class="cats" id="cats" role="group" aria-label="Menu categories"></div>
+          <div class="viewtog" role="group" aria-label="Menu view"><button type="button" data-view="book" aria-pressed="true">📖 Book</button><button type="button" data-view="list" aria-pressed="false">▦ List</button></div></div>
+        <div class="book-wrap" id="bookWrap"><div class="book" id="book" aria-live="polite"></div>
+          <div class="bnav"><button type="button" id="bPrev" aria-label="Previous page">‹</button><span class="bpos" id="bPos"></span><button type="button" id="bNext" aria-label="Next page">›</button></div></div>
+        <div class="menu" id="menuGrid" hidden></div>
       </div>
       <aside class="cart" id="cart" aria-label="Your order">
         <h3>Your order <small id="cartCount">0 items</small><button class="x" id="cartClose" type="button" aria-label="Close" hidden style="width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px">×</button></h3>
@@ -872,52 +954,52 @@ const fbApp=initializeApp(firebaseConfig),fs=getFirestore(fbApp);
 {
 /* ---------- Firebase: orders and reservations are saved online ---------- */
 const DEFAULT_MENU=[
- {"id": "chk-solo", "cat": "Biryani", "n": "Chicken Biryani - Solo", "d": "Fragrant chicken biryani with aromatic spices and fluffy rice.", "p": 283.5, "e": "🍗", "c": "#2A2520"},
- {"id": "chk-share", "cat": "Biryani", "n": "Chicken Biryani - Sharing", "d": "Tender chicken and fluffy spiced rice, perfect for sharing.", "p": 506.25, "e": "🍗", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "beef-solo", "cat": "Biryani", "n": "Beef Biryani - Solo", "d": "Aromatic beef biryani with rich spices.", "p": 325.0, "e": "🥩", "c": "#2A2520"},
- {"id": "beef-share", "cat": "Biryani", "n": "Beef Biryani - Sharing", "d": "Fragrant beef biryani with rich spices, perfect for sharing.", "p": 565.0, "e": "🥩", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "mix-share", "cat": "Biryani", "n": "Chicken & Beef Sharing (Mix)", "d": "Chicken and beef biryani in one, perfect for sharing.", "p": 634.0, "e": "🍛", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "shrimp-solo", "cat": "Biryani", "n": "Shrimp Biryani - Solo", "d": "Shrimp biryani with fragrant spices.", "p": 310.0, "e": "🍤", "c": "#2A2520"},
- {"id": "shrimp-share", "cat": "Biryani", "n": "Shrimp Biryani - Sharing", "d": "Shrimp biryani with aromatic spices, perfect for sharing.", "p": 540.0, "e": "🍤", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "egg", "cat": "Biryani", "n": "Egg Biryani (3 pcs eggs)", "d": "Egg biryani with fragrant spices and fluffy rice.", "p": 243.0, "e": "🥚", "c": "#2A2520"},
- {"id": "b-karekare", "cat": "Basmati rice meals", "n": "Crispy Pork Kare-Kare with Basmati Rice", "d": "Crispy pork kare-kare with fragrant basmati rice.", "p": 324.0, "e": "🥜", "c": "#2A2520"},
- {"id": "b-sisig", "cat": "Basmati rice meals", "n": "Crispy Pork Sisig with Basmati Rice", "d": "Crispy pork sisig with fragrant basmati rice.", "p": 297.0, "e": "🍳", "c": "#2A2520"},
- {"id": "b-lechon", "cat": "Basmati rice meals", "n": "Lechon Kawali with Basmati Rice", "d": "Crispy lechon kawali with fragrant basmati rice.", "p": 297.0, "e": "🥓", "c": "#2A2520"},
- {"id": "b-bangus", "cat": "Basmati rice meals", "n": "Bangus Sisig with Basmati Rice", "d": "Boneless bangus sisig with fragrant basmati rice.", "p": 310.0, "e": "🐟", "c": "#2A2520"},
- {"id": "b-steak", "cat": "Basmati rice meals", "n": "Saucy Beef Steak with Basmati Rice", "d": "Juicy beef steak with fragrant basmati rice.", "p": 339.0, "e": "🥩", "c": "#2A2520"},
- {"id": "b-chicken", "cat": "Basmati rice meals", "n": "Fried Chicken (Leg Quarter) with Basmati Rice", "d": "Crispy fried chicken leg quarter with basmati rice.", "p": 270.0, "e": "🍗", "c": "#2A2520"},
- {"id": "b-combo", "cat": "Basmati rice meals", "n": "Fried Chicken & Pork Sisig Combo with Basmati Rice", "d": "Crispy fried chicken and pork sisig with basmati rice.", "p": 378.0, "e": "🍱", "c": "#2A2520"},
- {"id": "b-porkchop", "cat": "Basmati rice meals", "n": "Crispy Pork Chop with Basmati Rice", "d": "Crispy pork chop with fragrant basmati rice.", "p": 297.0, "e": "🍖", "c": "#2A2520"},
- {"id": "r-sisig", "cat": "Rice meals", "n": "Crispy Pork Sisig with 2 Cups of Rice", "d": "Crunchy pork sisig with two cups of rice.", "p": 256.5, "e": "🍳", "c": "#2A2520"},
- {"id": "r-bangus", "cat": "Rice meals", "n": "Bangus Sisig with 2 Cups of Rice", "d": "Sizzling bangus sisig with two cups of rice.", "p": 279.0, "e": "🐟", "c": "#2A2520"},
- {"id": "r-steak", "cat": "Rice meals", "n": "Saucy Beef Steak with 2 Cups of Rice", "d": "Tender saucy beef steak with two cups of rice.", "p": 283.5, "e": "🥩", "c": "#2A2520"},
- {"id": "r-lechon", "cat": "Rice meals", "n": "Lechon Kawali with 2 Cups of Rice", "d": "Crispy lechon kawali with two cups of rice.", "p": 256.5, "e": "🥓", "c": "#2A2520"},
- {"id": "r-beefkk", "cat": "Rice meals", "n": "Beef Kare-Kare with 2 Cups of Rice", "d": "Beef in rich peanut sauce with two cups of rice.", "p": 297.0, "e": "🥜", "c": "#2A2520"},
- {"id": "r-porkkk", "cat": "Rice meals", "n": "Crispy Pork Kare-Kare with 2 Cups of Rice", "d": "Crispy pork kare-kare with two cups of rice.", "p": 270.0, "e": "🥜", "c": "#2A2520"},
- {"id": "r-chicken", "cat": "Rice meals", "n": "Fried Chicken (Leg Quarter) with 2 Cups of Rice", "d": "Crispy chicken leg quarter with two cups of rice.", "p": 297.0, "e": "🍗", "c": "#2A2520"},
- {"id": "r-combo", "cat": "Rice meals", "n": "Fried Chicken & Pork Sisig Combo Rice Meal", "d": "Crispy fried chicken and pork sisig with two cups of rice.", "p": 310.5, "e": "🍱", "c": "#2A2520"},
- {"id": "r-porkchop", "cat": "Rice meals", "n": "Crispy Pork Chop with 2 Cups of Rice", "d": "Crispy pork chop with two cups of rice.", "p": 237.5, "e": "🍖", "c": "#2A2520"},
- {"id": "a-lechon", "cat": "À la carte", "n": "Lechon Kawali (Good for Sharing)", "d": "Crispy pork belly, good for sharing.", "p": 425.25, "e": "🥓", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-sisig", "cat": "À la carte", "n": "Crispy Pork Sisig (Good for Sharing)", "d": "Crispy pork sisig, good for sharing.", "p": 425.25, "e": "🍳", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-bangus", "cat": "À la carte", "n": "Sisig Bangus (Good for Sharing)", "d": "Sizzling bangus sisig, good for sharing.", "p": 462.0, "e": "🐟", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-steak", "cat": "À la carte", "n": "Saucy Beef Steak (Good for Sharing)", "d": "Juicy saucy beef steak, good for sharing.", "p": 505.0, "e": "🥩", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-porkkk", "cat": "À la carte", "n": "Crispy Pork Kare-Kare (Good for Sharing)", "d": "Crispy pork in rich kare-kare sauce.", "p": 452.0, "e": "🥜", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-laing", "cat": "À la carte", "n": "Creamy Laing (Good for Sharing)", "d": "Creamy laing with coconut milk.", "p": 357.75, "e": "🥬", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-bicol", "cat": "À la carte", "n": "Bicol Express (Good for Sharing)", "d": "Spicy and creamy Bicol Express.", "p": 384.75, "e": "🌶️", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-beefkk", "cat": "À la carte", "n": "Beef Kare-Kare (Good for Sharing)", "d": "Tender beef in creamy peanut sauce.", "p": 505.0, "e": "🥜", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-beefcurry", "cat": "À la carte", "n": "Beef Curry (Good for Sharing)", "d": "Beef curry with rich spices.", "p": 598.0, "e": "🍛", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-chkcurry", "cat": "À la carte", "n": "Chicken Curry (Good for Sharing)", "d": "Chicken curry with rich spices.", "p": 487.0, "e": "🍛", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-chopsuey", "cat": "À la carte", "n": "Chop Suey (Good for Sharing)", "d": "Colorful mixed vegetables, good for sharing.", "p": 465.75, "e": "🥦", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-canton", "cat": "À la carte", "n": "Pancit Canton Guisado (Good for Sharing)", "d": "Stir-fried noodles with vegetables and meat.", "p": 445.5, "e": "🍜", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-bihon", "cat": "À la carte", "n": "Pancit Bihon Guisado (Good for Sharing)", "d": "Stir-fried rice noodles with vegetables.", "p": 432.0, "e": "🍜", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-palabok", "cat": "À la carte", "n": "Pancit Palabok with Egg", "d": "Rice noodles with shrimp sauce and egg.", "p": 189.0, "e": "🍜", "c": "#2A2520"},
- {"id": "a-palabok-o", "cat": "À la carte", "n": "Pancit Palabok Overload", "d": "Rice noodles with savory sauce and toppings.", "p": 265.0, "e": "🍜", "c": "#2A2520"},
- {"id": "a-papaya", "cat": "À la carte", "n": "Creamy Papaya (Ginataang Papaya)", "d": "Papaya cooked in creamy coconut milk.", "p": 331.0, "e": "🥥", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "a-porkchop", "cat": "À la carte", "n": "Crispy Pork Chop (Good for Sharing)", "d": "Crispy, tender pork chop, good for sharing.", "p": 393.0, "e": "🍖", "c": "#2A2520", "b": "Good for sharing"},
- {"id": "x-curry", "cat": "Add-ons", "n": "Curry Sauce (Extra)", "d": "Extra curry sauce.", "p": 148.5, "e": "🥣", "c": "#2A2520"},
- {"id": "x-yogurt", "cat": "Add-ons", "n": "Yogurt Sauce (Extra)", "d": "Extra yogurt sauce.", "p": 148.5, "e": "🥛", "c": "#2A2520"},
- {"id": "x-salsa", "cat": "Add-ons", "n": "Tomato Salsa (Extra)", "d": "Extra tomato salsa.", "p": 148.5, "e": "🍅", "c": "#2A2520"},
- {"id": "x-rice", "cat": "Add-ons", "n": "Basmati Rice (Extra)", "d": "Extra basmati rice.", "p": 175.5, "e": "🍚", "c": "#2A2520"}];
+ {"id": "chk-solo", "cat": "Biryani", "n": "Chicken Biryani - Solo", "d": "Tender chicken layered with long-grain basmati, warm spices and fried onions. A full meal for one.", "p": 283.5, "e": "🍗", "c": "#2A2520"},
+ {"id": "chk-share", "cat": "Biryani", "n": "Chicken Biryani - Sharing", "d": "Our signature chicken biryani in a sharing portion, fragrant, generous and made for the whole table.", "p": 506.25, "e": "🍗", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "beef-solo", "cat": "Biryani", "n": "Beef Biryani - Solo", "d": "Beef simmered in rich spices, folded into saffron-gold basmati. Hearty and deeply flavorful.", "p": 325.0, "e": "🥩", "c": "#2A2520"},
+ {"id": "beef-share", "cat": "Biryani", "n": "Beef Biryani - Sharing", "d": "Spiced beef biryani in a sharing portion, bold and aromatic, best enjoyed together.", "p": 565.0, "e": "🥩", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "mix-share", "cat": "Biryani", "n": "Chicken & Beef Sharing (Mix)", "d": "Can't choose? Chicken and beef biryani in one sharing tray, the best of both.", "p": 634.0, "e": "🍛", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "shrimp-solo", "cat": "Biryani", "n": "Shrimp Biryani - Solo", "d": "Plump shrimp tossed in coastal spices over fragrant basmati, light yet full of flavor.", "p": 310.0, "e": "🍤", "c": "#2A2520"},
+ {"id": "shrimp-share", "cat": "Biryani", "n": "Shrimp Biryani - Sharing", "d": "Shrimp biryani in a sharing portion, a taste of the sea for the whole table.", "p": 540.0, "e": "🍤", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "egg", "cat": "Biryani", "n": "Egg Biryani (3 pcs eggs)", "d": "Three whole eggs nestled in spiced basmati, simple, comforting and satisfying.", "p": 243.0, "e": "🥚", "c": "#2A2520"},
+ {"id": "b-karekare", "cat": "Basmati rice meals", "n": "Crispy Pork Kare-Kare with Basmati Rice", "d": "Crispy pork in a velvety peanut sauce, served with fluffy basmati instead of plain rice.", "p": 324.0, "e": "🥜", "c": "#2A2520"},
+ {"id": "b-sisig", "cat": "Basmati rice meals", "n": "Crispy Pork Sisig with Basmati Rice", "d": "Sizzling crispy pork sisig with a squeeze of calamansi, paired with fragrant basmati.", "p": 297.0, "e": "🍳", "c": "#2A2520"},
+ {"id": "b-lechon", "cat": "Basmati rice meals", "n": "Lechon Kawali with Basmati Rice", "d": "Golden, crackling lechon kawali served with fragrant basmati rice.", "p": 297.0, "e": "🥓", "c": "#2A2520"},
+ {"id": "b-bangus", "cat": "Basmati rice meals", "n": "Bangus Sisig with Basmati Rice", "d": "Boneless bangus sisig, savory and tangy, over fragrant basmati.", "p": 310.0, "e": "🐟", "c": "#2A2520"},
+ {"id": "b-steak", "cat": "Basmati rice meals", "n": "Saucy Beef Steak with Basmati Rice", "d": "Tender beef in a glossy, savory sauce, with fragrant basmati to soak it all up.", "p": 339.0, "e": "🥩", "c": "#2A2520"},
+ {"id": "b-chicken", "cat": "Basmati rice meals", "n": "Fried Chicken (Leg Quarter) with Basmati Rice", "d": "A crispy fried chicken leg quarter, juicy inside, with fragrant basmati.", "p": 270.0, "e": "🍗", "c": "#2A2520"},
+ {"id": "b-combo", "cat": "Basmati rice meals", "n": "Fried Chicken & Pork Sisig Combo with Basmati Rice", "d": "Crispy fried chicken and pork sisig together on fragrant basmati, for big appetites.", "p": 378.0, "e": "🍱", "c": "#2A2520"},
+ {"id": "b-porkchop", "cat": "Basmati rice meals", "n": "Crispy Pork Chop with Basmati Rice", "d": "A crispy, golden pork chop with fragrant basmati rice.", "p": 297.0, "e": "🍖", "c": "#2A2520"},
+ {"id": "r-sisig", "cat": "Rice meals", "n": "Crispy Pork Sisig with 2 Cups of Rice", "d": "Sizzling crispy pork sisig with two cups of steamed rice.", "p": 256.5, "e": "🍳", "c": "#2A2520"},
+ {"id": "r-bangus", "cat": "Rice meals", "n": "Bangus Sisig with 2 Cups of Rice", "d": "Savory bangus sisig with two cups of steamed rice.", "p": 279.0, "e": "🐟", "c": "#2A2520"},
+ {"id": "r-steak", "cat": "Rice meals", "n": "Saucy Beef Steak with 2 Cups of Rice", "d": "Tender beef in a savory sauce with two cups of steamed rice.", "p": 283.5, "e": "🥩", "c": "#2A2520"},
+ {"id": "r-lechon", "cat": "Rice meals", "n": "Lechon Kawali with 2 Cups of Rice", "d": "Crackling lechon kawali with two cups of steamed rice.", "p": 256.5, "e": "🥓", "c": "#2A2520"},
+ {"id": "r-beefkk", "cat": "Rice meals", "n": "Beef Kare-Kare with 2 Cups of Rice", "d": "Beef in a rich, creamy peanut sauce with two cups of steamed rice.", "p": 297.0, "e": "🥜", "c": "#2A2520"},
+ {"id": "r-porkkk", "cat": "Rice meals", "n": "Crispy Pork Kare-Kare with 2 Cups of Rice", "d": "Crispy pork kare-kare in peanut sauce with two cups of steamed rice.", "p": 270.0, "e": "🥜", "c": "#2A2520"},
+ {"id": "r-chicken", "cat": "Rice meals", "n": "Fried Chicken (Leg Quarter) with 2 Cups of Rice", "d": "A crispy fried chicken leg quarter with two cups of steamed rice.", "p": 297.0, "e": "🍗", "c": "#2A2520"},
+ {"id": "r-combo", "cat": "Rice meals", "n": "Fried Chicken & Pork Sisig Combo Rice Meal", "d": "Crispy fried chicken and pork sisig with two cups of steamed rice.", "p": 310.5, "e": "🍱", "c": "#2A2520"},
+ {"id": "r-porkchop", "cat": "Rice meals", "n": "Crispy Pork Chop with 2 Cups of Rice", "d": "A crispy, golden pork chop with two cups of steamed rice.", "p": 237.5, "e": "🍖", "c": "#2A2520"},
+ {"id": "a-lechon", "cat": "À la carte", "n": "Lechon Kawali (Good for Sharing)", "d": "A platter of crackling lechon kawali, crisp outside and tender within.", "p": 425.25, "e": "🥓", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-sisig", "cat": "À la carte", "n": "Crispy Pork Sisig (Good for Sharing)", "d": "A sizzling platter of crispy pork sisig, made for the middle of the table.", "p": 425.25, "e": "🍳", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-bangus", "cat": "À la carte", "n": "Sisig Bangus (Good for Sharing)", "d": "Savory, tangy bangus sisig in a sharing platter.", "p": 462.0, "e": "🐟", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-steak", "cat": "À la carte", "n": "Saucy Beef Steak (Good for Sharing)", "d": "Tender saucy beef steak in a sharing platter.", "p": 505.0, "e": "🥩", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-porkkk", "cat": "À la carte", "n": "Crispy Pork Kare-Kare (Good for Sharing)", "d": "Crispy pork in a velvety kare-kare sauce, a sharing classic.", "p": 452.0, "e": "🥜", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-laing", "cat": "À la carte", "n": "Creamy Laing (Good for Sharing)", "d": "Taro leaves slow-simmered in creamy coconut milk, gentle heat, rich finish.", "p": 357.75, "e": "🥬", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-bicol", "cat": "À la carte", "n": "Bicol Express (Good for Sharing)", "d": "Pork in spicy, creamy coconut milk with a lively chili kick.", "p": 384.75, "e": "🌶️", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-beefkk", "cat": "À la carte", "n": "Beef Kare-Kare (Good for Sharing)", "d": "Tender beef and vegetables in a creamy peanut sauce, a Filipino favorite to share.", "p": 505.0, "e": "🥜", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-beefcurry", "cat": "À la carte", "n": "Beef Curry (Good for Sharing)", "d": "Beef in a rich, warmly spiced curry, perfect with rice or basmati.", "p": 598.0, "e": "🍛", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-chkcurry", "cat": "À la carte", "n": "Chicken Curry (Good for Sharing)", "d": "Chicken in a fragrant, warmly spiced curry, made for sharing.", "p": 487.0, "e": "🍛", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-chopsuey", "cat": "À la carte", "n": "Chop Suey (Good for Sharing)", "d": "Crisp, colorful vegetables stir-fried in a light savory sauce.", "p": 465.75, "e": "🥦", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-canton", "cat": "À la carte", "n": "Pancit Canton Guisado (Good for Sharing)", "d": "Stir-fried egg noodles with vegetables and meat, a party favorite.", "p": 445.5, "e": "🍜", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-bihon", "cat": "À la carte", "n": "Pancit Bihon Guisado (Good for Sharing)", "d": "Stir-fried rice noodles with vegetables, light and savory.", "p": 432.0, "e": "🍜", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-palabok", "cat": "À la carte", "n": "Pancit Palabok with Egg", "d": "Rice noodles in a savory shrimp sauce, topped with egg.", "p": 189.0, "e": "🍜", "c": "#2A2520"},
+ {"id": "a-palabok-o", "cat": "À la carte", "n": "Pancit Palabok Overload", "d": "Our palabok, loaded with extra toppings for a richer bite.", "p": 265.0, "e": "🍜", "c": "#2A2520"},
+ {"id": "a-papaya", "cat": "À la carte", "n": "Creamy Papaya (Ginataang Papaya)", "d": "Green papaya simmered in creamy coconut milk, mellow and comforting.", "p": 331.0, "e": "🥥", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "a-porkchop", "cat": "À la carte", "n": "Crispy Pork Chop (Good for Sharing)", "d": "Crispy, golden pork chops in a sharing platter.", "p": 393.0, "e": "🍖", "c": "#2A2520", "b": "Good for sharing"},
+ {"id": "x-curry", "cat": "Add-ons", "n": "Curry Sauce (Extra)", "d": "An extra cup of our warmly spiced curry sauce.", "p": 148.5, "e": "🥣", "c": "#2A2520"},
+ {"id": "x-yogurt", "cat": "Add-ons", "n": "Yogurt Sauce (Extra)", "d": "Cool, tangy yogurt sauce, the perfect partner to biryani.", "p": 148.5, "e": "🥛", "c": "#2A2520"},
+ {"id": "x-salsa", "cat": "Add-ons", "n": "Tomato Salsa (Extra)", "d": "Fresh tomato salsa for a bright, zesty finish.", "p": 148.5, "e": "🍅", "c": "#2A2520"},
+ {"id": "x-rice", "cat": "Add-ons", "n": "Basmati Rice (Extra)", "d": "An extra serving of fragrant basmati rice.", "p": 175.5, "e": "🍚", "c": "#2A2520"}];
 let MENU=DEFAULT_MENU;
 const DELIVERY_FEE=60, RES_FEE=200;
 const ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -936,8 +1018,9 @@ const cart={};let mode="pickup",cat="All";
 function drawCats(){const cats=["All",...new Set(MENU.map(m=>m.cat))];if(!cats.includes(cat))cat="All";
 $("#cats").innerHTML=cats.map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")}
 drawCats();
-$("#cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;$$("#cats button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawMenu()};
-function drawMenu(){
+$("#cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;if(view==="book"){gotoCat(b.dataset.cat);return}cat=b.dataset.cat;$$("#cats button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawMenu()};
+function drawMenu(){if(view==="book"){drawBook();return}drawMenuGrid()}
+function drawMenuGrid(){
   $("#menuGrid").innerHTML=MENU.filter(m=>cat==="All"||m.cat===cat).map(m=>`<article class="item${m.avail===false?" soldout":""}"><div class="pic" style="background:${m.c}" aria-hidden="true">${m.e}${m.avail===false?`<span class="badge so">Sold out</span>`:m.isNew?`<span class="badge nw">New</span>`:m.b?`<span class="badge">${esc(m.b)}</span>`:""}</div><div class="body"><h3>${esc(m.n)}</h3><p>${esc(m.d||"")}</p><div class="row"><span class="price">${peso(m.p)}</span>${m.avail===false?`<span class="note" style="font-weight:700">Not available today</span>`:cart[m.id]?`<div class="qty"><button type="button" data-dec="${m.id}" aria-label="Remove one ${m.n}">−</button><span aria-live="polite">${cart[m.id]}</span><button type="button" data-inc="${m.id}" aria-label="Add one ${m.n}">+</button></div>`:`<button class="add" type="button" data-inc="${m.id}" aria-label="Add ${m.n}">Add</button>`}</div></div></article>`).join("");
 }
 function syncCart(){let gone=[];Object.keys(cart).forEach(id=>{const m=MENU.find(x=>x.id===id);if(!m||m.avail===false){gone.push(m?m.n:"An item");delete cart[id]}});if(gone.length)toast(gone.join(", ")+" just sold out and was removed from your order.")}
@@ -960,6 +1043,76 @@ document.addEventListener("click",e=>{
 const cartEl=$("#cart");
 $("#mbar").onclick=()=>{cartEl.classList.add("drawer");$("#cartClose").hidden=false;$("#mbar").hidden=true};
 $("#cartClose").onclick=()=>{cartEl.classList.remove("drawer");$("#cartClose").hidden=true;drawCart()};
+
+/* ---------- menu book ---------- */
+let view="book",bookPos=0,flipping=false;
+const BLURB={"Biryani":"Layered, fragrant and generous","Basmati rice meals":"Pinoy favorites on fragrant basmati","Rice meals":"Classic ulam with steamed rice","À la carte":"Made for the middle of the table","Add-ons":"A little extra on the side"};
+function perPage(){return innerWidth<=560?4:4}
+function single(){return innerWidth<=900}
+function dishHTML(m){const so=m.avail===false;
+ return `<div class="dish${so?" so":""}"><h4>${esc(m.n)}${m.isNew?`<em>New</em>`:m.b&&!so?`<em>${esc(m.b)}</em>`:""}</h4><span class="pr">${peso(m.p)}</span><p>${esc(m.d||"")}</p>
+ <div class="act">${so?`<span>Sold out today</span>`:cart[m.id]?`<div class="qty"><button type="button" data-dec="${m.id}" aria-label="Remove one ${esc(m.n)}">−</button><span aria-live="polite">${cart[m.id]}</span><button type="button" data-inc="${m.id}" aria-label="Add one ${esc(m.n)}">+</button></div>`:`<button class="add" type="button" data-inc="${m.id}" aria-label="Add ${esc(m.n)}">Add</button>`}</div></div>`}
+function buildPages(){
+ const cats=[...new Set(MENU.map(m=>m.cat))],pp=perPage(),P=[],first={};
+ P.push({k:"cover"});
+ if(!single())P.push({k:"inside"});
+ cats.forEach(c=>{const L=MENU.filter(m=>m.cat===c);for(let i=0;i<L.length;i+=pp){if(!(c in first))first[c]=P.length;P.push({k:"menu",cat:c,items:L.slice(i,i+pp),cont:i>0})}});
+ if(!single()&&P.length%2)P.push({k:"end"});
+ return {P,first,cats}}
+let BOOK=null;
+function pageHTML(p,i,side){
+ const cls=`pg ${side||""}`;
+ if(!p)return `<div class="${cls}"></div>`;
+ if(p.k==="cover")return `<div class="${cls} cover"><img src="logo-256.png" alt=""><h3>Coastal</h3><span class="sub">BIRYANI</span><span class="hint">Tap the arrow or swipe to open the menu</span></div>`;
+ if(p.k==="inside")return `<div class="${cls} inside"><h3>Inside this menu</h3><ol>${BOOK.cats.map(c=>`<li data-goto="${esc(c)}">${esc(c)}<span>p. ${BOOK.first[c]}</span></li>`).join("")}</ol><p>Tap a chapter to jump to it, then add dishes to your order.</p></div>`;
+ if(p.k==="end")return `<div class="${cls} cover"><img src="logo-256.png" alt=""><span class="hint">Thank you for dining with us</span></div>`;
+ return `<div class="${cls}"><div class="pg-cat"><p class="orn">${p.cont?"continued":"Chapter"}</p><h3>${esc(p.cat)}</h3>${p.cont?"":`<small>${esc(BLURB[p.cat]||"")}</small>`}</div>${p.items.map(dishHTML).join("")}<span class="pg-num">${i}</span></div>`}
+function bookH(){const b=$("#book"),one=single(),w=one?b.clientWidth:b.clientWidth/2;const m=document.createElement("div");
+ m.style.cssText=`position:absolute;visibility:hidden;left:-9999px;top:0;width:${w}px`;document.body.appendChild(m);let h=0;
+ BOOK.P.forEach((p,i)=>{m.innerHTML=pageHTML(p,i);const pg=m.firstElementChild;pg.style.height="auto";h=Math.max(h,pg.scrollHeight)});m.remove();return Math.max(h+10,one?520:600)}
+function drawBook(){
+ if(view!=="book")return;
+ BOOK=buildPages();const P=BOOK.P,one=single();
+ const step=one?1:2,max=one?P.length-1:P.length-2;
+ bookPos=Math.max(0,Math.min(bookPos-(bookPos%step),max));
+ const b=$("#book");b.className="book"+(one?" one":"");b.style.setProperty("--bh",bookH()+"px");
+ b.innerHTML=one?pageHTML(P[bookPos],bookPos):pageHTML(P[bookPos],bookPos,"l")+pageHTML(P[bookPos+1],bookPos+1,"r");
+ $("#bPrev").disabled=bookPos<=0;$("#bNext").disabled=bookPos>=max;
+ const p=P[one?bookPos:bookPos+1]||P[bookPos];
+ $("#bPos").textContent=P[bookPos].k==="cover"&&one?"Cover":p&&p.k==="menu"?p.cat:bookPos===0?"Cover":"";
+ $$("#cats button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cat===(p&&p.cat)||(x.dataset.cat==="All"&&!(p&&p.cat))));
+}
+function flip(dir){
+ if(flipping||!BOOK)return;const P=BOOK.P,one=single(),step=one?1:2,max=one?P.length-1:P.length-2,to=bookPos+dir*step;
+ if(to<0||to>max)return;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){bookPos=to;drawBook();return}
+ flipping=true;const b=$("#book"),leaf=document.createElement("div");
+ if(one){
+  if(dir>0){b.innerHTML=pageHTML(P[to],to);leaf.className="leaf fwd";leaf.innerHTML=pageHTML(P[bookPos],bookPos,"fr")+`<div class="pg bk"></div><i class="shade"></i>`}
+  else{leaf.className="leaf fwd";leaf.style.transform="rotateY(-180deg)";leaf.innerHTML=pageHTML(P[to],to,"fr")+`<div class="pg bk"></div><i class="shade"></i>`}
+ }else if(dir>0){
+  b.innerHTML=pageHTML(P[bookPos],bookPos,"l")+pageHTML(P[to+1],to+1,"r");
+  leaf.className="leaf fwd";leaf.innerHTML=pageHTML(P[bookPos+1],bookPos+1,"r fr")+pageHTML(P[to],to,"l bk")+`<i class="shade"></i>`;
+ }else{
+  b.innerHTML=pageHTML(P[to],to,"l")+pageHTML(P[bookPos+1],bookPos+1,"r");
+  leaf.className="leaf back";leaf.innerHTML=pageHTML(P[bookPos],bookPos,"l fr")+pageHTML(P[to+1],to+1,"r bk")+`<i class="shade"></i>`;
+ }
+ b.appendChild(leaf);leaf.getBoundingClientRect();
+ requestAnimationFrame(()=>{leaf.classList.add("go");leaf.style.transform=one?(dir>0?"rotateY(-180deg)":"rotateY(0deg)"):(dir>0?"rotateY(-180deg)":"rotateY(180deg)")});
+ let done=false;const end=()=>{if(done)return;done=true;bookPos=to;flipping=false;drawBook()};
+ leaf.addEventListener("transitionend",end,{once:true});setTimeout(end,1100);
+}
+function gotoCat(c){if(!BOOK)return;const one=single();if(c==="All"){bookPos=0}else{const i=BOOK.first[c];if(i==null)return;bookPos=one?i:i-(i%2)}drawBook()}
+function setView(v){view=v;$$("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));
+ $("#bookWrap").hidden=v!=="book";$("#menuGrid").hidden=v==="book";if(v==="book")drawBook();else drawMenuGrid()}
+$$("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$("#bPrev").onclick=()=>flip(-1);$("#bNext").onclick=()=>flip(1);
+$("#book").addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g)gotoCat(g.dataset.goto)});
+(()=>{let x0=null,y0=0;const el=$("#book");
+ el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)flip(dx<0?1:-1)},{passive:true})})();
+document.addEventListener("keydown",e=>{if(view!=="book"||!$("#bookWrap").matches(":hover, :focus-within"))return;if(e.key==="ArrowRight")flip(1);if(e.key==="ArrowLeft")flip(-1)});
+let rzT;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(drawBook,150)});
 
 /* ---------- checkout ---------- */
 let coStep=1,coProof=null,lastFocus=null;
@@ -1071,7 +1224,7 @@ $("#rsPay").onclick=async()=>{const m=$("#rsMsg");
   $("#resForm").reset();rTime=null;pax=2;$("#rHour").value="";$("#rMin").value="00";$("#paxOut").textContent=2;$("#rAgree").checked=false;initDate();
 };
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-onSnapshot(collection(fs,"menu"),q=>{const L=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.sort??999)-(b.sort??999));MENU=L.length?L:DEFAULT_MENU;syncCart();drawCats();drawMenu();drawCart()},err=>console.error(err));
+onSnapshot(collection(fs,"menu"),q=>{const L=q.docs.map(d=>{const m={...d.data(),id:d.id},def=DEFAULT_MENU.find(x=>x.id===m.id);if(def)m.d=def.d;return m}).sort((a,b)=>(a.sort??999)-(b.sort??999));MENU=L.length?L:DEFAULT_MENU;syncCart();drawCats();drawMenu();drawCart()},err=>console.error(err));
 drawMenu();drawCart();
 }
 </script>
