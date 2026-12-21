@@ -182,7 +182,7 @@ function drawOrder(o){
      <button class="btn btn-red" type="button" id="resend">Send for checking again</button></div>`:""}`;
   if(o.status==="payfail")wireResend();
   $("#details").innerHTML=`<h2>Your order</h2><div class="lines">${(o.items||[]).map(i=>`<div><span>${i.q} × ${esc(i.n)}</span><b>${peso(i.p*i.q)}</b></div>`).join("")}${o.fee?`<div><span>Delivery fee</span><b>${peso(o.fee)}</b></div>`:""}<div class="tot"><span>Total</span><span>${peso(o.total)}</span></div></div>
-   <div class="meta"><div>Name: <b>${esc(o.name)}</b></div>${o.address?`<div>Deliver to: <b>${esc(o.address)}</b></div>`:"<div>Pickup at: <b>Hapag Kitchen counter</b></div>"}${o.note?`<div>Note: <b>${esc(o.note)}</b></div>`:""}<div>Payment ref: <b>…${esc(String(o.pay&&o.pay.ref||"").slice(-4))}</b></div></div>`;
+   <div class="meta"><div>Name: <b>${esc(o.name)}</b></div>${o.address?`<div>Deliver to: <b>${esc(o.address)}</b></div>`:"<div>Pickup at: <b>Hapag Kitchen counter</b></div>"}${o.note?`<div>Note: <b>${esc(o.note)}</b></div>`:""}</div>`;
 }
 function wireResend(){let proof=null;
   $("#newFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;proof=await shrink(f);$("#newDrop").classList.add("done");$("#newDrop").querySelector("b").textContent="✓ Screenshot added"};
