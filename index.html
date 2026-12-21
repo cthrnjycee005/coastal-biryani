@@ -363,6 +363,20 @@ const firebaseConfig={apiKey:"AIzaSyB4q93oYfmfklMDREn4xG6uYej8UG3xGr4",authDomai
 const fbApp=initializeApp(firebaseConfig),fs=getFirestore(fbApp);
 {
 /* ---------- Firebase: orders and reservations are saved online ---------- */
+const MENU=[
+ {id:"inasal",cat:"Rice meals",n:"Chicken Inasal",d:"Grilled chicken, java rice, atchara and calamansi.",p:189,e:"🍗",c:"#F6D9B8",b:"Best seller"},
+ {id:"sisig",cat:"Rice meals",n:"Pork Sisig",d:"Sizzling pork with egg, chili and rice.",p:199,e:"🍳",c:"#F3CDB6"},
+ {id:"tapa",cat:"Rice meals",n:"Beef Tapsilog",d:"Sweet-cured beef, garlic rice and fried egg.",p:209,e:"🥩",c:"#EFD2C4"},
+ {id:"bangus",cat:"Rice meals",n:"Daing na Bangus",d:"Crispy milkfish belly with tomato salsa.",p:219,e:"🐟",c:"#D6E6E4"},
+ {id:"sinigang",cat:"To share",n:"Sinigang na Baboy",d:"Sour tamarind soup with pork and veggies. Good for 3.",p:349,e:"🍲",c:"#DCE8CF",b:"Good for 3"},
+ {id:"karekare",cat:"To share",n:"Kare-Kare",d:"Oxtail and veggies in peanut sauce, with bagoong.",p:429,e:"🥜",c:"#F1DFB8"},
+ {id:"lechon",cat:"To share",n:"Lechon Kawali",d:"Crispy pork belly with liver sauce.",p:329,e:"🥓",c:"#F3D3C0"},
+ {id:"pancit",cat:"To share",n:"Pancit Canton",d:"Stir-fried noodles with pork, shrimp and veggies.",p:249,e:"🍜",c:"#F5E3B5"},
+ {id:"halo",cat:"Desserts & drinks",n:"Halo-Halo",d:"Shaved ice, leche flan, ube and sweet beans.",p:129,e:"🍧",c:"#E6D7EE",b:"Must try"},
+ {id:"turon",cat:"Desserts & drinks",n:"Turon (3 pcs)",d:"Banana and langka in crispy caramel wrap.",p:79,e:"🍌",c:"#F6E7B0"},
+ {id:"calamansi",cat:"Desserts & drinks",n:"Calamansi Juice",d:"Freshly squeezed, lightly sweet.",p:69,e:"🍋",c:"#EEF0B8"},
+ {id:"icedtea",cat:"Desserts & drinks",n:"House Iced Tea",d:"Brewed with lemongrass and pandan.",p:59,e:"🧋",c:"#EADCC6"}];
+const DELIVERY_FEE=60, RES_FEE=200;
 const ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function newCode(prefix){let c="";const r=crypto.getRandomValues(new Uint32Array(6));for(const x of r)c+=ALPH[x%ALPH.length];return prefix+"-"+c}
 const docId=(code,mobile)=>code+"_"+mobile.slice(-4);
