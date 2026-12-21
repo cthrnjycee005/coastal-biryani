@@ -366,17 +366,16 @@ footer{background:var(--night);color:#AEB3BB;margin-top:40px;padding:38px 0}
 .hero-shot::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
  background:linear-gradient(90deg,rgba(16,17,19,.95) 0%,rgba(16,17,19,.82) 34%,rgba(16,17,19,.15) 52%,rgba(16,17,19,0) 62%),radial-gradient(120% 90% at 65% 50%,transparent 55%,rgba(16,17,19,.55))}
 .frame{position:absolute;width:100%;aspect-ratio:2/1;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 14%);mask-composite:intersect}
-.shot-move{position:absolute;inset:0;transform-origin:62% 50%;animation:shotIn 2.2s cubic-bezier(.2,.7,.2,1) both,push 20s ease-in-out 2.2s infinite alternate}
+.shot-move{position:absolute;inset:0;transform-origin:62% 50%;animation:shotIn 2.4s ease-out both}
 .shot-move>img{width:100%;height:100%;display:block}
 .shot-move .plate-spin{position:absolute;width:42.6%;height:auto;aspect-ratio:1;left:calc(62.1% - 21.3%);top:calc(50.4% - 42.6%);animation:spin 80s linear infinite;will-change:transform}
-@keyframes shotIn{from{opacity:0;transform:scale(1.15) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes shotIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
 @keyframes push{to{transform:scale(1.05)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .glow{position:absolute;left:44%;top:12%;width:36%;height:76%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,70,.22),transparent);mix-blend-mode:screen;animation:flick 3.4s ease-in-out infinite}
 @keyframes flick{0%,100%{opacity:.5}40%{opacity:.95}70%{opacity:.7}}
-.steam{position:absolute;left:55%;top:30%;width:12%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);filter:blur(18px);opacity:0;animation:steam 6.5s ease-out infinite;pointer-events:none}
-.steam.s2{left:48%;top:42%;animation-delay:2.2s}
-.steam.s3{left:63%;top:40%;animation-delay:4.4s;width:10%}
+.steam{position:absolute;left:55%;top:30%;width:12%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent);filter:blur(20px);opacity:0;animation:steam 8s ease-out infinite;pointer-events:none}
+.steam.s2{left:48%;top:42%;animation-delay:4s}
 @keyframes steam{0%{opacity:0;transform:translate(0,15%) scale(.6)}30%{opacity:.9}100%{opacity:0;transform:translate(8%,-60%) scale(1.5)}}
 @media(max-width:960px){
  .hero{min-height:800px}
@@ -408,8 +407,7 @@ footer{background:var(--night);color:#AEB3BB;margin-top:40px;padding:38px 0}
 <header class="hero">
   <div class="hero-shot" aria-hidden="true"><div class="frame" id="frame">
       <div class="shot-move"><img src="hero-plate-bg.jpg" alt="" width="1300" height="650" fetchpriority="high">
-        <img class="plate-spin" src="hero-plate.webp" alt="" width="554" height="554">
-        <i class="glow"></i><i class="steam s1"></i><i class="steam s2"></i><i class="steam s3"></i></div>
+        <i class="steam s1"></i><i class="steam s2"></i><i class="steam s3"></i></div>
     </div></div>
   <div class="wrap">
     <div>
