@@ -208,7 +208,8 @@ function drawRes(r){
 }
 function drawThread(){
   const isR=cur.code.startsWith("RSV");
-  const locked=isR&&["arrived","dining","billed","noshow"].includes(rec.status);
+  const locked=isR?["arrived","dining","billed","noshow"].includes(rec.status):(rec.status==="done"||!!rec.void);
+  $("#closedNote").innerHTML=isR?"This booking is closed. For anything else, please ask our staff. 😊":rec.void?"This order was cancelled. For questions, please message our Facebook page.":"This order is complete and closed. Thank you! 💚 <a href=\"index.html#menu\" style=\"color:var(--tomato2);font-weight:700\">Order again</a>";
   $("#compose").hidden=locked;$("#chips").hidden=locked;$("#closedNote").hidden=!locked;
   const welcome={from:"system",t:rec.created,text:isR?`Booking ${rec.code} received ✓ Our staff is checking your ₱200 payment. Show this code when you arrive. The ₱200 is deducted from your bill, and is non-refundable only if you don't show up.`:`Order ${rec.code} received ✓ Our cashier is checking your payment. Once it's confirmed, we'll start preparing your order. This page saves your order, so you can come back anytime.`};
   const th=$("#thread");
