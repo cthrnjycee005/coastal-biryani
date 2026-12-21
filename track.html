@@ -65,6 +65,7 @@ input:focus,textarea:focus{border-color:var(--green);outline:none}
 .lines .tot span{color:var(--ink)}
 .meta{display:grid;gap:4px;font-size:14px;color:var(--ink2);margin-top:12px;background:var(--cream);border-radius:14px;padding:12px}
 .meta b{color:var(--ink)}
+.paybox{margin-top:12px;border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}.paybox h3{font-size:17px}.prow{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}.prow span{color:var(--ink2)}.refno{font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.04em;color:var(--green)}.paybox details summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--green)}.paybox details img{max-width:180px;border-radius:10px;margin-top:8px;border:1px solid var(--line)}
 .inbox{display:flex;flex-direction:column;height:560px;padding:0;overflow:hidden}
 .inbox .h{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
 .inbox .h i{width:38px;height:38px;border-radius:50%;background:var(--tomato);display:grid;place-items:center;font-style:normal;color:#fff}
@@ -181,17 +182,28 @@ function drawOrder(o){
      <label class="drop" id="newDrop"><input type="file" id="newFile" accept="image/*"><b>Upload a new screenshot</b></label>
      <button class="btn btn-red" type="button" id="resend">Send for checking again</button></div>`:""}`;
   if(o.status==="payfail")wireResend();
+  setTimeout(wireCopy,0);
   $("#details").innerHTML=`<h2>Your order</h2><div class="lines">${(o.items||[]).map(i=>`<div><span>${i.q} × ${esc(i.n)}</span><b>${peso(i.p*i.q)}</b></div>`).join("")}${o.fee?`<div><span>Delivery fee</span><b>${peso(o.fee)}</b></div>`:""}<div class="tot"><span>Total</span><span>${peso(o.total)}</span></div></div>
-   <div class="meta"><div>Name: <b>${esc(o.name)}</b></div>${o.address?`<div>Deliver to: <b>${esc(o.address)}</b></div>`:"<div>Pickup at: <b>Hapag Kitchen counter</b></div>"}${o.note?`<div>Note: <b>${esc(o.note)}</b></div>`:""}</div>`;
+   <div class="meta"><div>Name: <b>${esc(o.name)}</b></div>${o.address?`<div>Deliver to: <b>${esc(o.address)}</b></div>`:"<div>Pickup at: <b>Hapag Kitchen counter</b></div>"}${o.note?`<div>Note: <b>${esc(o.note)}</b></div>`:""}</div>
+   <div class="paybox"><h3>💳 Your payment</h3>
+     <div class="prow"><span>Paid by</span><b>${esc(o.pay&&o.pay.method||"GCash/Maya")}</b></div>
+     <div class="prow"><span>Amount</span><b>${peso(o.total)}</b></div>
+     <div class="prow"><span>Reference no.</span><b class="refno">${esc(o.pay&&o.pay.ref||"—")}</b></div>
+     <div class="prow"><span>Sent on</span><b>${new Date(o.created).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</b></div>
+     ${o.pay&&o.pay.proof?`<details><summary>View your payment screenshot</summary><img src="${esc(o.pay.proof)}" alt="Your payment screenshot"></details>`:""}
+     <button type="button" class="btn btn-ghost sm" id="copyRef">Copy reference number</button>
+     <p class="note">Keep this for your records. If you have a concern about your payment, send this reference number to us.</p></div>`;
 }
+function wireCopy(){const b=$("#copyRef");if(!b)return;b.onclick=async()=>{try{await navigator.clipboard.writeText(rec.pay.ref);toast("Reference number copied")}catch(e){toast("Copy not allowed here. Please write it down.")}}}
 function wireResend(){let proof=null;
   $("#newFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;proof=await shrink(f);$("#newDrop").classList.add("done");$("#newDrop").querySelector("b").textContent="✓ Screenshot added"};
   $("#resend").onclick=async()=>{const ref=$("#newRef").value.replace(/\D/g,"");if(ref.length<6)return toast("Please enter the reference number.");if(!$("#newDrop").classList.contains("done"))return toast("Please upload the new screenshot.");
     $("#resend").disabled=true;
     try{await updateDoc(cur.ref,{status:"verify",pay:{method:"GCash/Maya",ref,proof:proof||""},unreadStaff:increment(1)});
-      await addDoc(collection(cur.ref,"msgs"),{from:"customer",t:Date.now(),text:"I sent a new payment screenshot."});toast("Sent for checking")}
+      await addDoc(collection(cur.ref,"msgs"),{from:"customer",t:Date.now(),text:"I sent a new payment screenshot (ref "+ref+")."});toast("Sent for checking")}
     catch(e){console.error(e);$("#resend").disabled=false;toast("Couldn't send. Please try again.")}}}
 function drawRes(r){
+  setTimeout(wireCopy,0);
   const dt=new Date(r.date+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   const M={verify:["🔎","Checking your payment","We're confirming your ₱200 reservation fee.",true],payfail:["⚠️","Payment not received yet","We couldn't confirm your ₱200 payment. Please message us below.",false],
     confirmed:["✅","Table confirmed","See you on "+dt+" at "+r.time+". Order your food when you arrive. Your ₱200 comes off your bill.",false],arrived:["✅","You're checked in · booking complete","Welcome to Hapag Kitchen! Please order with our staff. Your ₱200 will be deducted from your bill at the counter.",false],billed:["✅","You're checked in · booking complete","Welcome to Hapag Kitchen! Please order with our staff. Your ₱200 will be deducted from your bill at the counter.",false],noshow:["⌛","Reservation expired","The 15-minute grace period has passed. The ₱200 fee is non-refundable.",false]};
@@ -204,6 +216,13 @@ function drawRes(r){
    <div class="steps" style="grid-template-columns:repeat(3,1fr)" aria-label="Booking progress">${st}</div>
    ${r.status==="payfail"?`<div class="alert"><b>Note from our staff:</b><span>${esc(r.failReason||"We didn't receive the payment yet.")}</span></div>`:""}`;
   $("#details").innerHTML=`<h2>Your booking</h2><div class="lines"><div><span>Date</span><b>${dt}</b></div><div><span>Time</span><b>${esc(r.time)}</b></div><div><span>Guests</span><b>${r.pax}</b></div>${r.note?`<div><span>Request</span><b>${esc(r.note)}</b></div>`:""}<div class="tot"><span>Reservation fee paid</span><span>${peso(r.fee)}</span></div></div><p class="note" style="margin-top:8px">${closed?"Show your code at the counter when you pay so we can deduct your ₱200.":"Deducted from your bill when you dine in. Non-refundable if you don't show up."}</p>
+   <div class="paybox"><h3>💳 Your payment</h3>
+     <div class="prow"><span>Paid by</span><b>${esc(r.pay&&r.pay.method||"GCash/Maya")}</b></div>
+     <div class="prow"><span>Reservation fee</span><b>${peso(r.fee)}</b></div>
+     <div class="prow"><span>Reference no.</span><b class="refno">${esc(r.pay&&r.pay.ref||"—")}</b></div>
+     <div class="prow"><span>Sent on</span><b>${new Date(r.created).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</b></div>
+     <button type="button" class="btn btn-ghost sm" id="copyRef">Copy reference number</button>
+     <p class="note">Keep this for your records. If you have a concern about your payment, send this reference number to us.</p></div>
    <div class="meta"><div>Booking code: <b style="font-family:ui-monospace,monospace;font-size:18px;color:var(--green)">${esc(r.code)}</b></div><div>Show this code when you arrive and when you pay. Your table is held for 15 minutes after ${esc(r.time)}.</div></div>`;
 }
 function drawThread(){
