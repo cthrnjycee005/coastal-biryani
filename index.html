@@ -634,6 +634,38 @@ body{position:relative;z-index:0}
  .res-info li b{white-space:normal}
  .res-card{padding:16px!important;gap:20px!important}
 }
+
+/* reservation: the reserved table becomes the backdrop of the whole panel */
+.res{isolation:isolate}
+.res-banner{position:static!important;height:auto!important;overflow:visible!important;display:block!important;padding:clamp(70px,9vw,130px) 0 clamp(80px,12vw,170px)}
+.res-banner::after{display:none!important}
+.res-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.res-photo{position:absolute;left:26%;right:-6%;top:-6%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,#000 55%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,#000 55%,transparent 92%);mask-composite:intersect;aspect-ratio:2080/1288;animation:resDrift 24s ease-in-out infinite alternate;transform-origin:62% 40%}
+.res-photo img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;-webkit-mask-image:none!important;mask-image:none!important}
+.res-bg::after{content:"";position:absolute;inset:0;background:
+ linear-gradient(90deg,rgba(21,20,19,.9) 0%,rgba(21,20,19,.55) 32%,rgba(21,20,19,.08) 58%,rgba(21,20,19,.25) 100%),
+ linear-gradient(180deg,rgba(21,20,19,.35) 0%,rgba(21,20,19,0) 18%,rgba(21,20,19,.2) 34%,rgba(21,20,19,.9) 52%,var(--slate) 64%)}
+@keyframes resDrift{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,1%)}}
+.candle{position:absolute;left:39%;top:46%;width:16%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,180,80,.55),rgba(255,140,40,.18) 55%,transparent);mix-blend-mode:screen;animation:flame 2.6s ease-in-out infinite}
+@keyframes flame{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}30%{opacity:1;transform:translate(-50%,-52%) scale(1.06)}55%{opacity:.82;transform:translate(-50%,-49%) scale(.97)}80%{opacity:.95}}
+.bokeh{position:absolute;bottom:-40px;width:var(--s,14px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,210,140,.55),rgba(255,180,90,.12) 70%,transparent);filter:blur(1px);opacity:0;animation:rise var(--d,18s) linear var(--w,0s) infinite;z-index:1}
+.b1{left:12%;--s:18px;--d:19s;--w:0s}.b2{left:28%;--s:10px;--d:15s;--w:4s}.b3{left:47%;--s:22px;--d:23s;--w:8s}
+.b4{left:63%;--s:12px;--d:17s;--w:2s}.b5{left:78%;--s:16px;--d:21s;--w:11s}.b6{left:90%;--s:9px;--d:14s;--w:6s}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.8}50%{transform:translateY(-50vh) translateX(14px)}88%{opacity:.6}100%{transform:translateY(-100vh) translateX(-10px);opacity:0}}
+.res-title{position:relative!important;top:auto!important;left:auto!important;transform:none!important;margin-left:clamp(22px,4vw,48px)}
+.js .res-title.rv{transform:translateY(16px)!important}.js .res-title.rv.in{transform:none!important}
+.res-title h2{text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.res-info,.res-card{position:relative;z-index:2}
+.res-info li{background:rgba(21,20,19,.72)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.res-card{background:rgba(21,20,19,.84)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+@media(max-width:960px){
+ .res-banner{padding:clamp(150px,42vw,300px) 0 8px}
+ .res-photo{top:0;left:0;right:0;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 98%);mask-image:linear-gradient(180deg,#000 60%,transparent 98%);-webkit-mask-composite:source-over;mask-composite:add}
+ .res-bg::after{background:linear-gradient(180deg,rgba(21,20,19,.1) 0%,rgba(21,20,19,.15) 20%,rgba(21,20,19,.85) 36%,var(--slate) 46%)}
+ .res-title{margin:0 20px}
+}
+@media(max-width:560px){.res-banner{padding-top:56vw}.res-bg::after{background:linear-gradient(180deg,rgba(21,20,19,.05) 0%,rgba(21,20,19,.2) 16%,rgba(21,20,19,.9) 30%,var(--slate) 38%)}}
+@media(prefers-reduced-motion:reduce){.res-photo,.candle{animation:none}.bokeh{display:none}}
 </style>
 <meta name="theme-color" content="#151413">
 </head>
@@ -695,7 +727,8 @@ body{position:relative;z-index:0}
   <div class="wrap">
     <div class="res">
       <div class="res-banner">
-        <img src="reserved-table.jpg" alt="" width="2080" height="1288" loading="lazy">
+        <div class="res-bg" aria-hidden="true"><div class="res-photo"><img src="reserved-table.jpg" alt="" width="2080" height="1288" loading="lazy"><i class="candle"></i></div>
+          <i class="bokeh b1"></i><i class="bokeh b2"></i><i class="bokeh b3"></i><i class="bokeh b4"></i><i class="bokeh b5"></i><i class="bokeh b6"></i></div>
         <div class="res-title rv"><p class="orn">Dine-in</p><h2>Reserve a table</h2>
         <p class="sub">Reserve your seats here, then order your food when you arrive.</p></div>
       </div>
