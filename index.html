@@ -758,7 +758,7 @@ body{position:relative;z-index:0}
 .leaf.fwd .sheen{background:linear-gradient(90deg,transparent 40%,rgba(255,230,180,.10) 70%,rgba(255,240,210,.18) 92%,transparent)}
 .leaf.back .sheen{background:linear-gradient(270deg,transparent 40%,rgba(255,230,180,.10) 70%,rgba(255,240,210,.18) 92%,transparent)}
 .leaf[data-face="bk"] .shade,.leaf[data-face="bk"] .sheen{transform:scaleX(-1)}
-.leaf{filter:drop-shadow(0 calc(var(--sh,0)*18px) calc(var(--sh,0)*26px) rgba(0,0,0,.55))}
+.leaf>.pg{box-shadow:0 0 calc(var(--sh,0)*30px) rgba(0,0,0,calc(var(--sh,0)*.6))}
 .pg.paper{background:linear-gradient(90deg,#1A1714,#221D18 60%,#1A1714)}
 .under{position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none;z-index:7;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.2))}
 .under.ur{left:50%;background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.15) 70%,transparent)}
