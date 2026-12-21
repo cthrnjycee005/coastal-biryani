@@ -357,7 +357,7 @@ function drawRes(r){
    ${r.status==="payfail"?`<div class="alert"><b>Note from our staff:</b><span>${esc(r.failReason||"We didn't receive the payment yet.")}</span></div>`:""}`;
   $("#details").innerHTML=`<h2>Your booking</h2><div class="lines"><div><span>Date</span><b>${dt}</b></div><div><span>Time</span><b>${esc(r.time)}</b></div><div><span>Guests</span><b>${r.pax}</b></div>${r.note?`<div><span>Request</span><b>${esc(r.note)}</b></div>`:""}<div class="tot"><span>Reservation fee paid</span><span>${peso(r.fee)}</span></div></div><p class="note" style="margin-top:8px">${closed?"Show your code at the counter when you pay so we can deduct your ₱200.":"Deducted from your bill when you dine in. Non-refundable if you don't show up."}</p>
    <div class="pass"><span class="pass-l">Your booking code</span><b class="pass-code">${esc(r.code)}</b>
-     <span class="pass-n">Show this when you arrive and when you pay. Your table is held until 15 minutes after ${esc(r.time)}.</span>
+     <span class="pass-n">Show this code to our staff when you arrive. Your ₱200 will be taken off your bill. We hold your table until 15 minutes after ${esc(r.time)}.</span>
      <button type="button" class="btn btn-gold sm" id="copyCode">Copy booking code</button></div>
    <div class="paybox"><h3>💳 Your payment</h3>
      <div class="prow"><span>Paid by</span><b>${esc(r.pay&&r.pay.method||"GCash/Maya")}</b></div>
