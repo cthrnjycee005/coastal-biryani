@@ -346,7 +346,7 @@ function drawRes(r){
   setTimeout(wireCopy,0);
   const dt=new Date(r.date+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   const M={verify:["🔎","Checking your payment","We're confirming your ₱200 reservation fee.",true],payfail:["⚠️","Payment not received yet","We couldn't confirm your ₱200 payment. Please message us below.",false],
-    confirmed:["✅","Table confirmed","See you on "+dt+" at "+r.time+". Order your food when you arrive.",false],arrived:["✅","You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff.",false],billed:["✅","You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff.",false],noshow:["⌛","Reservation expired","The 15-minute grace period has passed. The ₱200 fee is non-refundable.",false]};
+    confirmed:["✅","Table confirmed","See you on "+dt+" at "+r.time+".",false],arrived:["✅","You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff.",false],billed:["✅","You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff.",false],noshow:["⌛","Reservation expired","The 15-minute grace period has passed. The ₱200 fee is non-refundable.",false]};
   const st0=["dining","billed"].includes(r.status)?"arrived":r.status;const closed=st0==="arrived";
   const [ic,title,sub,live]=M[st0]||M.verify;
   const idx={verify:0,payfail:0,confirmed:1,arrived:2,noshow:2}[st0]??0;
