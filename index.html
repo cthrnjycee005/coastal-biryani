@@ -88,6 +88,7 @@ h2{font-size:clamp(30px,3.6vw,42px)}
 .note{font-size:13px;color:var(--muted)}
 .paynote{display:flex;gap:8px;font-size:13px;background:#FFF4DF;color:#7A5410;border-radius:12px;padding:10px 12px}
 .mbar{display:none}
+.item.soldout .pic{filter:grayscale(1);opacity:.6}.item.soldout h3,.item.soldout .price{color:var(--muted)}.badge.so{color:#fff!important;background:var(--ink)!important}.badge.nw{color:#fff!important;background:var(--green)!important}
 /* reservation */
 .res{background:var(--green);color:#F3EFE6;border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1.1fr;gap:34px}
 .res h2{color:#fff}
@@ -363,7 +364,7 @@ const firebaseConfig={apiKey:"AIzaSyB4q93oYfmfklMDREn4xG6uYej8UG3xGr4",authDomai
 const fbApp=initializeApp(firebaseConfig),fs=getFirestore(fbApp);
 {
 /* ---------- Firebase: orders and reservations are saved online ---------- */
-const MENU=[
+const DEFAULT_MENU=[
  {id:"inasal",cat:"Rice meals",n:"Chicken Inasal",d:"Grilled chicken, java rice, atchara and calamansi.",p:189,e:"🍗",c:"#F6D9B8",b:"Best seller"},
  {id:"sisig",cat:"Rice meals",n:"Pork Sisig",d:"Sizzling pork with egg, chili and rice.",p:199,e:"🍳",c:"#F3CDB6"},
  {id:"tapa",cat:"Rice meals",n:"Beef Tapsilog",d:"Sweet-cured beef, garlic rice and fried egg.",p:209,e:"🥩",c:"#EFD2C4"},
@@ -376,6 +377,7 @@ const MENU=[
  {id:"turon",cat:"Desserts & drinks",n:"Turon (3 pcs)",d:"Banana and langka in crispy caramel wrap.",p:79,e:"🍌",c:"#F6E7B0"},
  {id:"calamansi",cat:"Desserts & drinks",n:"Calamansi Juice",d:"Freshly squeezed, lightly sweet.",p:69,e:"🍋",c:"#EEF0B8"},
  {id:"icedtea",cat:"Desserts & drinks",n:"House Iced Tea",d:"Brewed with lemongrass and pandan.",p:59,e:"🧋",c:"#EADCC6"}];
+let MENU=DEFAULT_MENU;
 const DELIVERY_FEE=60, RES_FEE=200;
 const ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function newCode(prefix){let c="";const r=crypto.getRandomValues(new Uint32Array(6));for(const x of r)c+=ALPH[x%ALPH.length];return prefix+"-"+c}
@@ -390,12 +392,14 @@ function rememberMe(c,m){try{localStorage.setItem("hapag_me",JSON.stringify({cod
 
 /* ---------- menu + cart ---------- */
 const cart={};let mode="pickup",cat="All";
-const cats=["All",...new Set(MENU.map(m=>m.cat))];
-$("#cats").innerHTML=cats.map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");
+function drawCats(){const cats=["All",...new Set(MENU.map(m=>m.cat))];if(!cats.includes(cat))cat="All";
+$("#cats").innerHTML=cats.map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")}
+drawCats();
 $("#cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;$$("#cats button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawMenu()};
 function drawMenu(){
-  $("#menuGrid").innerHTML=MENU.filter(m=>cat==="All"||m.cat===cat).map(m=>`<article class="item"><div class="pic" style="background:${m.c}" aria-hidden="true">${m.e}${m.b?`<span class="badge">${m.b}</span>`:""}</div><div class="body"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">${peso(m.p)}</span>${cart[m.id]?`<div class="qty"><button type="button" data-dec="${m.id}" aria-label="Remove one ${m.n}">−</button><span aria-live="polite">${cart[m.id]}</span><button type="button" data-inc="${m.id}" aria-label="Add one ${m.n}">+</button></div>`:`<button class="add" type="button" data-inc="${m.id}" aria-label="Add ${m.n}">Add</button>`}</div></div></article>`).join("");
+  $("#menuGrid").innerHTML=MENU.filter(m=>cat==="All"||m.cat===cat).map(m=>`<article class="item${m.avail===false?" soldout":""}"><div class="pic" style="background:${m.c}" aria-hidden="true">${m.e}${m.avail===false?`<span class="badge so">Sold out</span>`:m.isNew?`<span class="badge nw">New</span>`:m.b?`<span class="badge">${esc(m.b)}</span>`:""}</div><div class="body"><h3>${esc(m.n)}</h3><p>${esc(m.d||"")}</p><div class="row"><span class="price">${peso(m.p)}</span>${m.avail===false?`<span class="note" style="font-weight:700">Not available today</span>`:cart[m.id]?`<div class="qty"><button type="button" data-dec="${m.id}" aria-label="Remove one ${m.n}">−</button><span aria-live="polite">${cart[m.id]}</span><button type="button" data-inc="${m.id}" aria-label="Add one ${m.n}">+</button></div>`:`<button class="add" type="button" data-inc="${m.id}" aria-label="Add ${m.n}">Add</button>`}</div></div></article>`).join("");
 }
+function syncCart(){let gone=[];Object.keys(cart).forEach(id=>{const m=MENU.find(x=>x.id===id);if(!m||m.avail===false){gone.push(m?m.n:"An item");delete cart[id]}});if(gone.length)toast(gone.join(", ")+" just sold out and was removed from your order.")}
 function totals(){const sub=Object.entries(cart).reduce((s,[id,q])=>s+MENU.find(m=>m.id===id).p*q,0);const fee=mode==="delivery"&&sub?DELIVERY_FEE:0;return{sub,fee,total:sub+fee,count:Object.values(cart).reduce((a,b)=>a+b,0)}}
 function drawCart(){
   const t=totals();
@@ -505,6 +509,7 @@ $("#rsPay").onclick=async()=>{const m=$("#rsMsg");
   $("#resForm").reset();rTime=null;pax=2;$("#paxOut").textContent=2;$("#rAgree").checked=false;initDate();
 };
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+onSnapshot(collection(fs,"menu"),q=>{const L=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.sort??999)-(b.sort??999));MENU=L.length?L:DEFAULT_MENU;syncCart();drawCats();drawMenu();drawCart()},err=>console.error(err));
 drawMenu();drawCart();
 }
 </script>
