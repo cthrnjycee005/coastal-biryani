@@ -879,7 +879,7 @@ footer.sitefoot::before{content:"";position:absolute;left:50%;top:-1px;width:min
         <div class="res-bg" aria-hidden="true"><div class="res-photo"><img src="reserved-table.jpg" alt="" width="2080" height="1288" loading="lazy"><i class="candle"></i></div>
           <i class="bokeh b1"></i><i class="bokeh b2"></i><i class="bokeh b3"></i><i class="bokeh b4"></i><i class="bokeh b5"></i><i class="bokeh b6"></i></div>
         <div class="res-title rv"><p class="orn">Dine-in</p><h2>Reserve a table</h2>
-        <p class="sub">Reserve your seats here, then order your food when you arrive.</p></div>
+        <p class="sub">Book your table ahead and we'll have it ready when you arrive.</p></div>
       </div>
       <ul class="res-info">
           <li><i>💵</i><span><b>₱200 off your bill</b>Deducted when you pay</span></li>
@@ -1135,7 +1135,7 @@ $("#cartClose").onclick=()=>{cartEl.classList.remove("drawer");$("#cartClose").h
 let view="book",bookPos=0,flipping=false,stableH=innerHeight;
 const BLURB={"Biryani":"Layered, fragrant and generous","Basmati rice meals":"Pinoy favorites on fragrant basmati","Rice meals":"Classic ulam with steamed rice","À la carte":"Made for the middle of the table","Add-ons":"A little extra on the side"};
 function perPage(){return innerWidth<=560?4:4}
-function single(){return innerWidth<=900}
+function single(){const w=($("#bookWrap")||{}).clientWidth||0;return innerWidth<=900||(w>0&&w<760)}  /* one page when there isn't room for two */
 function dishHTML(m){const so=m.avail===false;
  return `<div class="dish${so?" so":""}${m.img?" ph":""}">${m.img?`<img class="dimg" src="${esc(m.img)}" alt="" loading="lazy">`:""}<h4>${esc(m.n)}${m.isNew?`<em>New</em>`:m.b&&!so?`<em>${esc(m.b)}</em>`:""}</h4><span class="pr">${peso(m.p)}</span><p>${esc(m.d||"")}</p>
  <div class="act">${so?`<span>Sold out today</span>`:cart[m.id]?`<div class="qty"><button type="button" data-dec="${m.id}" aria-label="Remove one ${esc(m.n)}">−</button><span aria-live="polite">${cart[m.id]}</span><button type="button" data-inc="${m.id}" aria-label="Add one ${esc(m.n)}">+</button></div>`:`<button class="add" type="button" data-inc="${m.id}" aria-label="Add ${esc(m.n)}">Add</button>`}</div></div>`}
