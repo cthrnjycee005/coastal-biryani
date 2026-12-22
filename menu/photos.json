@@ -14,5 +14,9 @@
  "b-steak": "menu/b-steak.jpg",
  "b-chicken": "menu/b-chicken.jpg",
  "b-combo": "menu/b-combo.jpg",
- "b-porkchop": "menu/b-porkchop.jpg"
+ "b-porkchop": "menu/b-porkchop.jpg",
+ "r-sisig": "menu/r-sisig.jpg",
+ "r-bangus": "menu/r-bangus.jpg",
+ "r-steak": "menu/r-steak.jpg",
+ "r-lechon": "menu/r-lechon.jpg"
 }
