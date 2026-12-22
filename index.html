@@ -749,7 +749,7 @@ body{position:relative;z-index:0}
 @media(prefers-reduced-motion:reduce){.leaf{transition:none}}
 .shop>div{min-width:0}
 @media(max-width:960px){.menu-bar{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:0}.menu-bar .cats{width:auto;flex:none;align-self:stretch!important}.viewtog{order:-1;align-self:flex-end;margin:0 0 12px}}
-.dish.ph{grid-template-columns:64px 1fr auto;grid-template-areas:"i n p" "i d a"}.dimg{grid-area:i;width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-dim);align-self:start}.item .pic{position:relative}
+.dish.ph{grid-template-columns:72px 1fr auto;grid-template-areas:"i n p" "i d a"}.dimg{grid-area:i;width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-dim);align-self:start}.item .pic{position:relative}
 
 .book{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .leaf{transition:none}
@@ -1038,7 +1038,7 @@ const DEFAULT_MENU=[
  {"id": "x-salsa", "cat": "Add-ons", "n": "Tomato Salsa (Extra)", "d": "Fresh tomato salsa for a bright, zesty finish.", "p": 148.5, "e": "🍅", "c": "#2A2520"},
  {"id": "x-rice", "cat": "Add-ons", "n": "Basmati Rice (Extra)", "d": "An extra serving of fragrant basmati rice.", "p": 175.5, "e": "🍚", "c": "#2A2520"}];
 /* dish photos: add files to the menu/ folder and list them here, e.g. "chk-solo":"menu/chk-solo.jpg" */
-const PHOTO={};
+const PHOTO={"chk-solo":"menu/chicken-biryani.jpg","chk-share":"menu/chicken-biryani.jpg"};
 DEFAULT_MENU.forEach(m=>{if(PHOTO[m.id])m.img=PHOTO[m.id]});
 let MENU=DEFAULT_MENU;
 const DELIVERY_FEE=60, RES_FEE=200;
