@@ -1286,7 +1286,7 @@ $("#rsPay").onclick=async()=>{const m=$("#rsMsg");
   $("#resForm").reset();rTime=null;pax=2;$("#rHour").value="";$("#rMin").value="00";$("#paxOut").textContent=2;$("#rAgree").checked=false;initDate();
 };
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-onSnapshot(collection(fs,"menu"),q=>{const L=q.docs.map(d=>{const m={...d.data(),id:d.id},def=DEFAULT_MENU.find(x=>x.id===m.id);if(def)m.d=def.d;if(PHOTO[m.id])m.img=PHOTO[m.id];return m}).sort((a,b)=>(a.sort??999)-(b.sort??999));MENU=L.length?L:DEFAULT_MENU;syncCart();drawCats();drawMenu();drawCart()},err=>console.error(err));
+onSnapshot(collection(fs,"menu"),q=>{const L=q.docs.map(d=>{const m={...d.data(),id:d.id},def=DEFAULT_MENU.find(x=>x.id===m.id);if(def)m.d=def.d;if(PHOTO[m.id]&&!String(m.img||"").startsWith("data:image/"))m.img=PHOTO[m.id];if(m.img&&!/^(data:image\/|menu\/)/.test(m.img))delete m.img;return m}).sort((a,b)=>(a.sort??999)-(b.sort??999));MENU=L.length?L:DEFAULT_MENU;syncCart();drawCats();drawMenu();drawCart()},err=>console.error(err));
 drawMenu();drawCart();
 }
 </script>
