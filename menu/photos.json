@@ -1,0 +1,18 @@
+{
+ "chk-solo": "menu/chicken-biryani.jpg",
+ "chk-share": "menu/chicken-biryani.jpg",
+ "beef-solo": "menu/beef-biryani.jpg",
+ "beef-share": "menu/beef-biryani.jpg",
+ "mix-share": "menu/mix-biryani.jpg",
+ "shrimp-solo": "menu/shrimp-biryani.jpg",
+ "shrimp-share": "menu/shrimp-biryani.jpg",
+ "egg": "menu/egg-biryani.jpg",
+ "b-karekare": "menu/b-karekare.jpg",
+ "b-sisig": "menu/b-sisig.jpg",
+ "b-lechon": "menu/b-lechon.jpg",
+ "b-bangus": "menu/b-bangus.jpg",
+ "b-steak": "menu/b-steak.jpg",
+ "b-chicken": "menu/b-chicken.jpg",
+ "b-combo": "menu/b-combo.jpg",
+ "b-porkchop": "menu/b-porkchop.jpg"
+}
