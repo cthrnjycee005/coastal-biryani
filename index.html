@@ -284,6 +284,7 @@ h2{font-size:clamp(30px,3.8vw,46px);line-height:1}
 .cart .sum{margin-top:12px}
 .cart .paynote{margin-top:12px}
 .cart #checkoutBtn{margin:14px 20px 20px}
+.paynote.shut{background:rgba(217,162,78,.12)!important;color:var(--gold-hi)!important;border:1px solid var(--gold-dim)}
 .mode{background:var(--salt);border-radius:12px}
 .mode button{border-radius:9px}
 .mode button[aria-pressed="true"]{box-shadow:0 0 0 1.5px var(--night) inset;background:#fff}
@@ -862,7 +863,7 @@ footer.sitefoot::before{content:"";position:absolute;left:50%;top:-1px;width:min
         <div class="mode" role="group" aria-label="Pickup or delivery"><button type="button" data-mode="pickup" aria-pressed="true">🛍️ Pickup</button><button type="button" data-mode="delivery" aria-pressed="false">🛵 Delivery</button></div>
         <div class="lines" id="lines"></div>
         <div class="sum" id="sum"></div>
-        <div class="paynote">💳 <span>Pay first by GCash or Maya. We start cooking once your payment is confirmed.</span></div>
+        <div class="paynote shut" id="shutNote" hidden>🌙 <span></span></div><div class="paynote">💳 <span>Pay first by GCash or Maya. We start cooking once your payment is confirmed.</span></div>
         <button class="btn btn-red" id="checkoutBtn" type="button" disabled>Checkout</button>
       </aside>
     </div>
@@ -1115,7 +1116,7 @@ function drawCart(){
   $("#lines").innerHTML=t.count?Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id===id);return`<div class="line"><span class="e" style="background:${m.c}" aria-hidden="true">${m.e}</span><span class="n">${m.n}<small>${peso(m.p)} each</small></span><div class="qty"><button type="button" data-dec="${id}" aria-label="Remove one ${m.n}">−</button><span>${q}</span><button type="button" data-inc="${id}" aria-label="Add one ${m.n}">+</button></div></div>`}).join(""):`<div class="empty"><b>🍽️</b>Your order is empty.<br>Add something tasty from the menu.</div>`;
   $("#sum").innerHTML=t.count?`<div><span>Subtotal</span><span>${peso(t.sub)}</span></div><div><span>${mode==="delivery"?"Delivery fee":"Pickup"}</span><span>${mode==="delivery"?peso(t.fee):"Free"}</span></div><div class="tot"><span>Total</span><span>${peso(t.total)}</span></div>`:"";
   $("#cartCount").textContent=t.count+(t.count===1?" item":" items");
-  $("#checkoutBtn").disabled=!t.count;
+  let shop={open:true};try{shop=shopState()}catch(e){}$("#checkoutBtn").disabled=!t.count||!shop.open;$("#checkoutBtn").textContent=shop.open?"Checkout":"Closed right now";
   $("#mbar").hidden=!t.count;$("#mbarCount").textContent=t.count+(t.count===1?" item":" items");$("#mbarTotal").textContent=peso(t.total);
   $$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
 }
@@ -1246,6 +1247,7 @@ async function onCoFile(e){const f=e.target.files[0];if(!f)return;coProof=await 
 $("#coFile").onchange=onCoFile;
 $("#coNext").onclick=async()=>{
   const m=$("#coMsg");
+  {const st=shopState();if(!st.open)return m.textContent=st.msg;}
   if(coStep===1){
     if(!$("#cName").value.trim())return m.textContent="Please enter your name.";
     if(cleanMobile($("#cMobile").value).length<10)return m.textContent="Please enter a valid mobile number.";
@@ -1270,6 +1272,15 @@ $("#coNext").onclick=async()=>{
 let pax=2,rTime=null,rsProof=null;
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const MAXDAYS=30;let BLOCKS={};
+/* online orders only while the restaurant is open (Manila time) */
+const OPEN_M=10*60,CLOSE_M=20*60;
+function manilaNow(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),g=t=>(p.find(x=>x.type===t)||{}).value;return{date:g("year")+"-"+g("month")+"-"+g("day"),mins:+g("hour")*60+ +g("minute")}}
+const TEST_OPEN=/[?&]open=1\b/.test(location.search);   /* preview only: lets you record a demo after hours. Remove before launch. */
+function shopState(){if(TEST_OPEN)return{open:true};const n=manilaNow(),b=BLOCKS[n.date];if(b&&b.closed)return{open:false,msg:"We're closed today"+(b.reason?" ("+b.reason+")":"")+". You can still reserve a table for another day."};
+  if(n.mins<OPEN_M)return{open:false,msg:"We're not open yet. Online orders start at 10:00 AM."};
+  if(n.mins>=CLOSE_M)return{open:false,msg:"We're closed for today. Online orders open again at 10:00 AM."};return{open:true}}
+function drawShop(){const st=shopState(),el=$("#shutNote");if(!el)return;el.hidden=st.open;el.querySelector("span").textContent=st.msg||"";drawCart()}
+setInterval(drawShop,60000);drawShop();
 const dayFull=v=>{const b=BLOCKS[v];return !!b&&(b.closed||(b.hours||[]).length>=10)};let calM=new Date();calM.setDate(1);
 function lastBookable(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+MAXDAYS);return d}
 function todayFull(){const n=new Date();return n.getHours()*60+n.getMinutes()>19*60}
@@ -1288,7 +1299,7 @@ $("#calPrev").onclick=()=>{calM.setMonth(calM.getMonth()-1);drawCal()};
 $("#calNext").onclick=()=>{calM.setMonth(calM.getMonth()+1);drawCal()};
 $("#paxMinus").onclick=()=>{pax=Math.max(1,pax-1);$("#paxOut").textContent=pax};
 $("#paxPlus").onclick=()=>{pax=Math.min(12,pax+1);$("#paxOut").textContent=pax;if(pax===12)toast("For 13 or more, please message us on Facebook.")};
-onSnapshot(collection(fs,"blocks"),q=>{BLOCKS={};q.docs.forEach(d=>BLOCKS[d.id]=d.data());if(BLOCKS[$("#rDate").value]&&dayFull($("#rDate").value)){$("#rDate").value="";toast("Sorry, the date you picked is no longer available.")}drawCal();drawHours()},err=>console.error(err));
+onSnapshot(collection(fs,"blocks"),q=>{BLOCKS={};q.docs.forEach(d=>BLOCKS[d.id]=d.data());drawShop();if(BLOCKS[$("#rDate").value]&&dayFull($("#rDate").value)){$("#rDate").value="";toast("Sorry, the date you picked is no longer available.")}drawCal();drawHours()},err=>console.error(err));
 function initDate(){$("#rDate").value="";calM=new Date();calM.setDate(1);drawCal();drawHours()}
 initDate();
 function hourLab(h){return (h%12||12)+(h<12?" AM":" PM")}
