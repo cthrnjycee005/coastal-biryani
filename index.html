@@ -160,10 +160,8 @@ footer a{color:#fff}
 .sheet-body{padding:18px 22px;overflow:auto;display:grid;gap:14px}
 .sheet-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;background:#fff}
 .qr{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
-.qr .code{width:118px;height:118px;flex:none;border-radius:12px;border:1px solid var(--line);background:
- conic-gradient(from 90deg at 18% 18%,#222 0 25%,transparent 0) 0 0/24px 24px,
- repeating-linear-gradient(90deg,#222 0 6px,transparent 6px 12px),#fff;position:relative;background-blend-mode:normal}
-.qr .code::after{content:"DEMO";position:absolute;inset:38% 18%;background:#fff;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--tomato)}
+.qr .code{width:118px;height:118px;flex:none;border-radius:10px;border:1px solid var(--line);background:#fff url(sample-qr.svg) center/92% no-repeat;position:relative;margin-bottom:14px}
+.qr .code::after{content:"Sample QR";position:absolute;left:0;right:0;bottom:-18px;text-align:center;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
 .qr .amt{font-family:var(--serif);font-size:30px;font-weight:700}
 .drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:16px;text-align:center;font-size:14px;color:var(--ink2);cursor:pointer;background:#fff}
 .drop input{display:none}.drop b{color:var(--green)}
