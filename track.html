@@ -238,10 +238,16 @@ header .btn-ghost{border-color:var(--gold-dim)!important}
 .rthumb img{display:block;width:150px;height:auto;max-height:220px;object-fit:cover;object-position:top}
 .rthumb span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);color:#fff;font:700 12px var(--sans);text-align:center;padding:5px 2px}
 .rthumb:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px}
+
+/* line icons */
+.ico{width:1.2em;height:1.2em;vertical-align:-.24em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.big .ic{color:var(--gold-hi)}.big .ic .ico{width:32px;height:32px;stroke-width:1.4}
+.paybox h3 .ico{color:var(--gold)}
 </style>
 <meta name="theme-color" content="#151413">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol><symbol id="i-scooter" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h6l2.5-7h-3.5"/><path d="M17 10l-1.2-4H13.5"/><path d="M3.5 13.5h5.5l1.5 3.5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2"/><path d="M3 10.5h18M7 15h3.5"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.4"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v10" stroke-dasharray="1.6 2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M20 20l-5-5"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3.5c.8 3 5 5.2 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.9 2.4-4.9.3 1.9 1.4 2.9 2.4 2.9 0-3-1.2-4.8.2-8z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 5-5.2"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.4-7-9.8A3.9 3.9 0 0 1 12 7.3a3.9 3.9 0 0 1 7 2.4c0 5.4-7 9.8-7 9.8z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l8.5 15h-17z"/><path d="M12 10v4M12 16.7v.1"/></symbol><symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></symbol></svg>
 <header><div class="wrap"><a class="logo" href="index.html"><img class="lg" src="logo-64.png" srcset="logo-64.png 1x, logo-256.png 3x" alt="" width="40" height="40"><span>Coastal Biryani</span></a><div style="display:flex;gap:8px"><button class="btn btn-ghost sm" id="logout" type="button" hidden>Open another</button><a class="btn btn-red sm" href="index.html#menu">Order again</a></div></div></header>
 <svg class="hwave" viewBox="0 0 1440 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V8C1180 26 980 2 720 12C460 22 260 2 0 14Z" fill="#1C1D21"/><path d="M0 14C260 2 460 22 720 12C980 2 1180 26 1440 8V13C1180 30 980 7 720 17C460 27 260 7 0 19Z" fill="#3CC4F0"/></svg>
 <main><div class="wrap">
@@ -264,13 +270,14 @@ header .btn-ghost{border-color:var(--gold-dim)!important}
         <div class="h"><img class="lg" src="logo-64.png" srcset="logo-64.png 1x, logo-256.png 3x" alt="" width="40" height="40"><div><b>Coastal Biryani</b><small>Usually replies in a few minutes</small></div></div>
         <div class="thread" id="thread"></div>
         <div class="chips" id="chips"></div>
-        <p class="note" id="closedNote" hidden style="padding:12px 16px;border-top:1px solid var(--line);background:#fff;text-align:center">This booking is closed. For anything else, please ask our staff. 😊</p>
+        <p class="note" id="closedNote" hidden style="padding:12px 16px;border-top:1px solid var(--line);background:#fff;text-align:center">This booking is closed. For anything else, please ask our staff.</p>
         <form class="compose" id="compose"><label for="txt" class="note" style="position:absolute;left:-9999px">Message</label><input id="txt" placeholder="Type a message…" autocomplete="off"><button class="btn btn-green sm" type="submit">Send</button></form>
       </section>
     </div>
   </div>
 </div></main>
 <div class="toast" id="toast" role="status"></div>
+<script>function ICO(k){return'<svg class="ico" aria-hidden="true"><use href="#i-'+k+'"/></svg>'}</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getFirestore,doc,setDoc,getDoc,updateDoc,onSnapshot,collection,addDoc,query,orderBy,limit,increment,writeBatch,getDocs,deleteDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -305,12 +312,12 @@ $("#logout").onclick=()=>{unsubs.forEach(u=>u());unsubs=[];cur=null;rec=null;msg
 
 const OSTEPS=[["verify","Payment check"],["preparing","Preparing"],["cooking","Cooking"],["ready","Ready"],["done","Completed"]];
 function orderStatus(o){const dl=o.type==="delivery";
-  return({cancelled:["✖️","Order cancelled","We didn't receive your payment, so this order was cancelled. You're welcome to order again anytime.",false],verify:["🔎","Checking your payment","We'll start preparing your order once your payment is confirmed.",true],
-    payfail:["⚠️","Payment not received yet","We couldn't confirm your payment. Please check the note below and upload a new screenshot.",false],
-    preparing:["🧾","Payment confirmed · Preparing","Thank you! Your payment is confirmed and the kitchen is preparing your order.",true],
-    cooking:["🔥","Cooking now","Your food is on the stove. Almost there!",true],
-    ready:dl?["🛵","Out for delivery","Your order is on the way to you.",true]:["🛍️","Ready for pickup!","Show your code "+o.code+" at the counter.",false],
-    done:["💚",dl?"Delivered":"Picked up","Thank you for ordering from Coastal Biryani!",false]})[o.status]}
+  return({cancelled:[ICO("xc"),"Order cancelled","We didn't receive your payment, so this order was cancelled. You're welcome to order again anytime.",false],verify:[ICO("search"),"Checking your payment","We'll start preparing your order once your payment is confirmed.",true],
+    payfail:[ICO("alert"),"Payment not received yet","We couldn't confirm your payment. Please check the note below and upload a new screenshot.",false],
+    preparing:[ICO("receipt"),"Payment confirmed · Preparing","Thank you! Your payment is confirmed and the kitchen is preparing your order.",true],
+    cooking:[ICO("flame"),"Cooking now","Your food is on the stove. Almost there!",true],
+    ready:dl?[ICO("scooter"),"Out for delivery","Your order is on the way to you.",true]:[ICO("bag"),"Ready for pickup!","Show your code "+o.code+" at the counter.",false],
+    done:[ICO("heart"),dl?"Delivered":"Picked up","Thank you for ordering from Coastal Biryani!",false]})[o.status]}
 function draw(){
   if(!cur||!rec)return;
   if(rec.unreadCust){updateDoc(cur.ref,{unreadCust:0}).catch(()=>{})}
@@ -321,11 +328,11 @@ function draw(){
   cur.code.startsWith("RSV")?drawRes(rec):drawOrder(rec);drawThread();
 }
 function drawOrder(o){
-  const [ic,title,sub,live]=orderStatus(o)||["🔎","Checking","",true];
+  const [ic,title,sub,live]=orderStatus(o)||[ICO("search"),"Checking","",true];
   const idx=o.status==="payfail"?0:OSTEPS.findIndex(s=>s[0]===o.status);
   const at=s=>{const l=(o.log||[]).filter(x=>x.s===s).pop();return l?tm(l.t):""};
   const steps=OSTEPS.map((s,i)=>{const lab=i===3?(o.type==="delivery"?"On the way":"Ready"):s[1];const cls=o.status==="done"||i<idx?"done":i===idx?"now":"";return`<div class="st ${cls}"><i></i>${lab}<small>${at(s[0])||"&nbsp;"}</small></div>`}).join("");
-  $("#statusCard").innerHTML=`<div class="top"><span class="code">${esc(o.code)}</span><span class="note">${o.type==="delivery"?"🛵 Delivery":"🛍️ Pickup"}</span></div>
+  $("#statusCard").innerHTML=`<div class="top"><span class="code">${esc(o.code)}</span><span class="note">${o.type==="delivery"?ICO("scooter")+" Delivery":ICO("bag")+" Pickup"}</span></div>
    <div class="big"><span class="ic ${live?"pulse":""}" aria-hidden="true">${ic}</span><div><h1>${title}</h1><p>${sub}</p></div></div>
    <div class="steps" aria-label="Order progress">${steps}</div>
    ${(st=>{if(st.status!=="payfail")return"";const t=st.failAt||((st.log||[]).filter(x=>x.s==="payfail").pop()||{}).t;if(!t)return"";return`<div class="alert"><b>Please send a new screenshot by ${new Date(t+30*60e3).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</b><span>If we don't receive it by then, this will be cancelled automatically.</span></div>`})(o)}${o.status==="payfail"?`<div class="alert"><b>Note from the cashier:</b><span>${esc(o.failReason||"We didn't receive the payment yet.")}</span>
@@ -337,12 +344,12 @@ function drawOrder(o){
   setTimeout(wireCopy,0);
   $("#details").innerHTML=`<h2>Your order</h2><div class="lines">${(o.items||[]).map(i=>`<div><span>${i.q} × ${esc(i.n)}</span><b>${peso(i.p*i.q)}</b></div>`).join("")}${o.fee?`<div><span>Delivery fee</span><b>${peso(o.fee)}</b></div>`:""}<div class="tot"><span>Total</span><span>${peso(o.total)}</span></div></div>
    <div class="meta"><div>Name: <b>${esc(o.name)}</b></div>${o.address?`<div>Deliver to: <b>${esc(o.address)}</b></div>`:"<div>Pickup at: <b>Coastal Biryani counter</b></div>"}${o.note?`<div>Note: <b>${esc(o.note)}</b></div>`:""}</div>
-   <div class="paybox"><h3>💳 Your payment</h3>
+   <div class="paybox"><h3>${ICO("card")} Your payment</h3>
      <div class="prow"><span>Paid by</span><b>${esc(o.pay&&o.pay.method||"GCash/Maya")}</b></div>
      <div class="prow"><span>Amount</span><b>${peso(o.total)}</b></div>
      <div class="prow"><span>Reference no.</span><b class="refno">${esc(o.pay&&o.pay.ref||"On your screenshot")}</b></div>
      <div class="prow"><span>Sent on</span><b>${new Date(o.created).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</b></div>
-     ${o.pay&&o.pay.proof?`<button type="button" class="rthumb" data-zoom="1" aria-label="View your full payment screenshot"><img src="${esc(o.pay.proof)}" alt="Your payment screenshot"><span>🔍 Tap to view</span></button>`:""}
+     ${o.pay&&o.pay.proof?`<button type="button" class="rthumb" data-zoom="1" aria-label="View your full payment screenshot"><img src="${esc(o.pay.proof)}" alt="Your payment screenshot"><span>${ICO("search")} Tap to view</span></button>`:""}
      ${o.pay&&o.pay.ref?`<button type="button" class="btn btn-ghost sm" id="copyRef">Copy reference number</button>`:""}
      <p class="note">Keep this for your records. If you have a concern about your payment, send this reference number to us.</p></div>`;
 }
@@ -358,13 +365,13 @@ function wireResend(){let proof=null;
 function drawRes(r){
   setTimeout(wireCopy,0);
   const dt=new Date(r.date+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
-  const M={cancelled:["✖️","Booking cancelled","We didn't receive your payment, so this booking was cancelled. You're welcome to book again anytime.",false],verify:["🔎","Checking your payment","We're confirming your ₱200 reservation fee.",true],payfail:["⚠️","Payment not received yet","We couldn't confirm your ₱200 payment. Please message us below.",false],
-    confirmed:["✅","Table confirmed","See you on "+dt+" at "+r.time+".",false],arrived:["✅","You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff.",false],billed:["✅","You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff.",false],noshow:["⌛","Reservation expired","The 15-minute grace period has passed. The ₱200 fee is non-refundable.",false]};
+  const M={cancelled:[ICO("xc"),"Booking cancelled","We didn't receive your payment, so this booking was cancelled. You're welcome to book again anytime.",false],verify:[ICO("search"),"Checking your payment","We're confirming your ₱200 reservation fee.",true],payfail:[ICO("alert"),"Payment not received yet","We couldn't confirm your ₱200 payment. Please message us below.",false],
+    confirmed:[ICO("check"),"Table confirmed","See you on "+dt+" at "+r.time+".",false],arrived:[ICO("check"),"You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff.",false],billed:[ICO("check"),"You're checked in · booking complete","Welcome to Coastal Biryani! Please order with our staff.",false],noshow:["⌛","Reservation expired","The 15-minute grace period has passed. The ₱200 fee is non-refundable.",false]};
   const st0=["dining","billed"].includes(r.status)?"arrived":r.status;const closed=st0==="arrived";
   const [ic,title,sub,live]=M[st0]||M.verify;
   const idx={verify:0,payfail:0,confirmed:1,arrived:2,noshow:2}[st0]??0;
   const st=["Payment check","Confirmed","Checked in"].map((l,i)=>`<div class="st ${i<idx||closed?"done":i===idx?"now":""}"><i></i>${l}<small>&nbsp;</small></div>`).join("");
-  $("#statusCard").innerHTML=`<div class="top"><span class="code">${esc(r.code)}</span><span class="note">🍽️ Dine-in reservation</span></div>
+  $("#statusCard").innerHTML=`<div class="top"><span class="code">${esc(r.code)}</span><span class="note">${ICO("plate")} Dine-in reservation</span></div>
    <div class="big"><span class="ic ${live?"pulse":""}" aria-hidden="true">${ic}</span><div><h1>${title}</h1><p>${sub}</p></div></div>
    <div class="steps" style="grid-template-columns:repeat(3,1fr)" aria-label="Booking progress">${st}</div>
    ${(st=>{if(st.status!=="payfail")return"";const t=st.failAt||((st.log||[]).filter(x=>x.s==="payfail").pop()||{}).t;if(!t)return"";return`<div class="alert"><b>Please send a new screenshot by ${new Date(t+30*60e3).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</b><span>If we don't receive it by then, this will be cancelled automatically.</span></div>`})(r)}${r.status==="payfail"?`<div class="alert"><b>Note from our staff:</b><span>${esc(r.failReason||"We didn't receive the payment yet.")}</span></div>`:""}`;
@@ -372,19 +379,19 @@ function drawRes(r){
    <div class="pass"><span class="pass-l">Your booking code</span><b class="pass-code">${esc(r.code)}</b>
      <span class="pass-n">Show this code to our staff when you arrive. We hold your table until 15 minutes after ${esc(r.time)}.</span>
      <button type="button" class="btn btn-gold sm" id="copyCode">Copy booking code</button></div>
-   <div class="paybox"><h3>💳 Your payment</h3>
+   <div class="paybox"><h3>${ICO("card")} Your payment</h3>
      <div class="prow"><span>Paid by</span><b>${esc(r.pay&&r.pay.method||"GCash/Maya")}</b></div>
      <div class="prow"><span>Reservation fee</span><b>${peso(r.fee)}</b></div>
      <div class="prow"><span>Reference no.</span><b class="refplain">${esc(r.pay&&r.pay.ref||"On your screenshot")}</b></div>
      <div class="prow"><span>Sent on</span><b>${new Date(r.created).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</b></div>
-     ${r.pay&&r.pay.proof?`<button type="button" class="rthumb" data-zoom="1" aria-label="View your full payment screenshot"><img src="${esc(r.pay.proof)}" alt="Your payment screenshot"><span>🔍 Tap to view</span></button>`:""}
+     ${r.pay&&r.pay.proof?`<button type="button" class="rthumb" data-zoom="1" aria-label="View your full payment screenshot"><img src="${esc(r.pay.proof)}" alt="Your payment screenshot"><span>${ICO("search")} Tap to view</span></button>`:""}
      <p class="note">Keep this in case you have a concern about your payment.</p></div>`;
   wireCode(r.code);
 }
 function drawThread(){
   const isR=cur.code.startsWith("RSV");
   const locked=isR?["arrived","dining","billed","noshow","cancelled"].includes(rec.status):(rec.status==="done"||rec.status==="cancelled"||!!rec.void);
-  $("#closedNote").innerHTML=rec.status==="cancelled"?(isR?"This booking was cancelled because no payment came in. You can book again on our website. 😊":"This order was cancelled because no payment came in. You can order again on our website. 😊"):isR?"This booking is closed. For anything else, please ask our staff. 😊":rec.void?"This order was cancelled. For questions, please message our Facebook page.":"This order is complete and closed. Thank you! 💚 <a href=\"index.html#menu\" style=\"color:var(--tomato2);font-weight:700\">Order again</a>";
+  $("#closedNote").innerHTML=rec.status==="cancelled"?(isR?"This booking was cancelled because no payment came in. You can book again on our website.":"This order was cancelled because no payment came in. You can order again on our website."):isR?"This booking is closed. For anything else, please ask our staff.":rec.void?"This order was cancelled. For questions, please message our Facebook page.":"This order is complete and closed. Thank you! <a href=\"index.html#menu\" style=\"color:var(--tomato2);font-weight:700\">Order again</a>";
   $("#compose").hidden=locked;$("#chips").hidden=locked;$("#closedNote").hidden=!locked;
   const welcome={from:"system",t:rec.created,text:isR?`Booking ${rec.code} received ✓ Our staff is checking your ₱200 payment. Show this code when you arrive. The ₱200 is deducted from your bill, and is non-refundable only if you don't show up.`:`Order ${rec.code} received ✓ Our cashier is checking your payment. Once it's confirmed, we'll start preparing your order. This page saves your order, so you can come back anytime.`};
   const th=$("#thread");

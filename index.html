@@ -811,10 +811,18 @@ footer.sitefoot::before{content:"";position:absolute;left:50%;top:-1px;width:min
  .ft-bar{flex-direction:column;justify-content:center;gap:6px;margin-top:32px;padding-bottom:96px}
 }
 .madeby .mb-name{color:#E7DFD2!important;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(217,162,78,.35)}.madeby .mb-name:hover{color:var(--gold-hi)!important;border-color:var(--gold)}
+
+/* line icons */
+.ico{width:1.2em;height:1.2em;vertical-align:-.24em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.res-info li i{color:var(--gold-hi)}.res-info li i .ico{width:19px;height:19px}
+.paynote .ico{color:var(--gold);width:18px;height:18px;margin-top:1px}
+.mode button .ico{margin-right:4px}
+.line .e{display:grid;place-items:center;overflow:hidden;color:var(--gold)}.line .e img{width:100%;height:100%;object-fit:cover}
 </style>
 <meta name="theme-color" content="#151413">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol><symbol id="i-scooter" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h6l2.5-7h-3.5"/><path d="M17 10l-1.2-4H13.5"/><path d="M3.5 13.5h5.5l1.5 3.5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2"/><path d="M3 10.5h18M7 15h3.5"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.4"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v10" stroke-dasharray="1.6 2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M20 20l-5-5"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3.5c.8 3 5 5.2 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.9 2.4-4.9.3 1.9 1.4 2.9 2.4 2.9 0-3-1.2-4.8.2-8z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 5-5.2"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.4-7-9.8A3.9 3.9 0 0 1 12 7.3a3.9 3.9 0 0 1 7 2.4c0 5.4-7 9.8-7 9.8z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l8.5 15h-17z"/><path d="M12 10v4M12 16.7v.1"/></symbol><symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></symbol></svg>
 <div class="demo-bar"><b>Preview</b><span>Menu, prices and payment details are placeholders while the website is being set up.</span></div>
 <nav class="top" aria-label="Main">
   <div class="wrap">
@@ -860,10 +868,10 @@ footer.sitefoot::before{content:"";position:absolute;left:50%;top:-1px;width:min
       </div>
       <aside class="cart" id="cart" aria-label="Your order">
         <h3>Your order <small id="cartCount">0 items</small><button class="x" id="cartClose" type="button" aria-label="Close" hidden style="width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px">×</button></h3>
-        <div class="mode" role="group" aria-label="Pickup or delivery"><button type="button" data-mode="pickup" aria-pressed="true">🛍️ Pickup</button><button type="button" data-mode="delivery" aria-pressed="false">🛵 Delivery</button></div>
+        <div class="mode" role="group" aria-label="Pickup or delivery"><button type="button" data-mode="pickup" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>Pickup</button><button type="button" data-mode="delivery" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-scooter"/></svg>Delivery</button></div>
         <div class="lines" id="lines"></div>
         <div class="sum" id="sum"></div>
-        <div class="paynote shut" id="shutNote" hidden>🌙 <span></span></div><div class="paynote">💳 <span>Pay first by GCash or Maya. We start cooking once your payment is confirmed.</span></div>
+        <div class="paynote shut" id="shutNote" hidden><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg> <span></span></div><div class="paynote"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg> <span>Pay first by GCash or Maya. We start cooking once your payment is confirmed.</span></div>
         <button class="btn btn-red" id="checkoutBtn" type="button" disabled>Checkout</button>
       </aside>
     </div>
@@ -881,10 +889,10 @@ footer.sitefoot::before{content:"";position:absolute;left:50%;top:-1px;width:min
         <p class="sub">Book your table ahead and we'll have it ready when you arrive.</p></div>
       </div>
       <ul class="res-info">
-          <li><i>💵</i><span><b>₱200 off your bill</b>Deducted when you pay</span></li>
-          <li><i>🚫</i><span><b>Non-refundable</b>Only if you don't show up</span></li>
-          <li><i>🔑</i><span><b>Booking code</b>Show it when you arrive</span></li>
-          <li><i>⏰</i><span><b>15-min grace</b>Then it may go to walk-ins</span></li>
+          <li><i><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></i><span><b>₱200 off your bill</b>Deducted when you pay</span></li>
+          <li><i><svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg></i><span><b>Non-refundable</b>Only if you don't show up</span></li>
+          <li><i><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></i><span><b>Booking code</b>Show it when you arrive</span></li>
+          <li><i><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></i><span><b>15-min grace</b>Then it may go to walk-ins</span></li>
         </ul>
       <form id="resForm" class="res-card" novalidate>
         <div class="cal-col">
@@ -966,13 +974,13 @@ footer.sitefoot::before{content:"";position:absolute;left:50%;top:-1px;width:min
     <div class="sheet-head"><p class="eyebrow" id="coStep">Step 1 of 2</p><h3 id="coTitle">Your details</h3><button class="x" type="button" data-close aria-label="Close">×</button><div class="progress" id="coProg"><i class="on"></i><i></i></div></div>
     <div class="sheet-body">
       <div data-co="1" style="display:grid;gap:14px">
-        <div class="mode" role="group" aria-label="Pickup or delivery"><button type="button" data-mode="pickup" aria-pressed="true">🛍️ Pickup</button><button type="button" data-mode="delivery" aria-pressed="false">🛵 Delivery</button></div>
+        <div class="mode" role="group" aria-label="Pickup or delivery"><button type="button" data-mode="pickup" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>Pickup</button><button type="button" data-mode="delivery" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-scooter"/></svg>Delivery</button></div>
         <div class="grid2">
           <div class="field"><label for="cName">Name</label><input id="cName" autocomplete="name"></div>
           <div class="field"><label for="cMobile">Mobile number</label><input id="cMobile" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX"></div>
         </div>
         <div class="field" id="addrField" hidden><label for="cAddr">Delivery address</label><textarea id="cAddr" autocomplete="street-address" placeholder="House no., street, barangay, landmark"></textarea><span class="note">Within 5 km of the restaurant. Delivery fee ₱60.</span></div>
-        <div class="paynote" style="background:#EAF2EE;color:var(--green)">⏱️ <span id="whenNote">We start preparing as soon as your payment is confirmed. You can follow every step on your order page.</span></div>
+        <div class="paynote" style="background:#EAF2EE;color:var(--green)"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> <span id="whenNote">We start preparing as soon as your payment is confirmed. You can follow every step on your order page.</span></div>
         <div class="field"><label for="cNote">Note for the kitchen (optional)</label><input id="cNote" placeholder="Less spicy, extra rice, no onions…"></div>
       </div>
       <div data-co="2" hidden style="display:grid;gap:14px">
@@ -1113,7 +1121,7 @@ function syncCart(){let gone=[];Object.keys(cart).forEach(id=>{const m=MENU.find
 function totals(){const sub=Object.entries(cart).reduce((s,[id,q])=>s+MENU.find(m=>m.id===id).p*q,0);const fee=mode==="delivery"&&sub?DELIVERY_FEE:0;return{sub,fee,total:sub+fee,count:Object.values(cart).reduce((a,b)=>a+b,0)}}
 function drawCart(){
   const t=totals();
-  $("#lines").innerHTML=t.count?Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id===id);return`<div class="line"><span class="e" style="background:${m.c}" aria-hidden="true">${m.e}</span><span class="n">${m.n}<small>${peso(m.p)} each</small></span><div class="qty"><button type="button" data-dec="${id}" aria-label="Remove one ${m.n}">−</button><span>${q}</span><button type="button" data-inc="${id}" aria-label="Add one ${m.n}">+</button></div></div>`}).join(""):`<div class="empty"><b>🍽️</b>Your order is empty.<br>Add something tasty from the menu.</div>`;
+  $("#lines").innerHTML=t.count?Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id===id);return`<div class="line"><span class="e" style="background:${m.c}" aria-hidden="true">${m.img?`<img src="${esc(m.img)}" alt="">`:`<svg class="ico"><use href="#i-plate"/></svg>`}</span><span class="n">${m.n}<small>${peso(m.p)} each</small></span><div class="qty"><button type="button" data-dec="${id}" aria-label="Remove one ${m.n}">−</button><span>${q}</span><button type="button" data-inc="${id}" aria-label="Add one ${m.n}">+</button></div></div>`}).join(""):`<div class="empty"><b><svg class="ico" aria-hidden="true"><use href="#i-plate"/></svg></b>Your order is empty.<br>Add something tasty from the menu.</div>`;
   $("#sum").innerHTML=t.count?`<div><span>Subtotal</span><span>${peso(t.sub)}</span></div><div><span>${mode==="delivery"?"Delivery fee":"Pickup"}</span><span>${mode==="delivery"?peso(t.fee):"Free"}</span></div><div class="tot"><span>Total</span><span>${peso(t.total)}</span></div>`:"";
   $("#cartCount").textContent=t.count+(t.count===1?" item":" items");
   let shop={open:true};try{shop=shopState()}catch(e){}$("#checkoutBtn").disabled=!t.count||!shop.open;$("#checkoutBtn").textContent=shop.open?"Checkout":"Closed right now";
@@ -1243,7 +1251,7 @@ function coGo(n){coStep=n;$$("[data-co]").forEach(x=>x.hidden=+x.dataset.co!==n)
 }
 $("#checkoutBtn").onclick=()=>{cartEl.classList.remove("drawer");$("#cartClose").hidden=true;coFields();coGo(1);openModal("#coModal")};
 $("#coBack").onclick=()=>coStep===1?closeModals():coGo(1);
-async function onCoFile(e){const f=e.target.files[0];if(!f)return;coProof=await shrink(f);$("#coDrop").classList.add("done");$("#coDrop").innerHTML=`<input type="file" id="coFile" accept="image/*"><b>✓ Screenshot added</b><br>${coProof?`<span class="rthumb" data-zoom="1" role="button" tabindex="0" aria-label="View your payment screenshot"><img src="${coProof}" alt="Your payment screenshot"><span>🔍 Tap to view</span></span><br><small class="note">Tap the box to change</small>`:"Tap to change"}`;$("#coFile").onchange=onCoFile}
+async function onCoFile(e){const f=e.target.files[0];if(!f)return;coProof=await shrink(f);$("#coDrop").classList.add("done");$("#coDrop").innerHTML=`<input type="file" id="coFile" accept="image/*"><b>✓ Screenshot added</b><br>${coProof?`<span class="rthumb" data-zoom="1" role="button" tabindex="0" aria-label="View your payment screenshot"><img src="${coProof}" alt="Your payment screenshot"><span><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg> Tap to view</span></span><br><small class="note">Tap the box to change</small>`:"Tap to change"}`;$("#coFile").onchange=onCoFile}
 $("#coFile").onchange=onCoFile;
 $("#coNext").onclick=async()=>{
   const m=$("#coMsg");
@@ -1325,7 +1333,7 @@ $("#resForm").onsubmit=e=>{e.preventDefault();const m=$("#rMsg");
   $("#rsReview").innerHTML=`<div><span>Name</span><b>${esc($("#rName").value.trim())}</b></div><div><span>Date</span><b>${dt}</b></div><div><span>Time</span><b>${rTime}</b></div><div><span>Guests</span><b>${pax}</b></div>`;
   $$("[data-rs]").forEach(x=>x.hidden=x.dataset.rs!=="1");$("#rsFoot").hidden=false;$("#rsMsg").textContent="";
   openModal("#rsModal")};
-$("#rsFile").onchange=async function(e){const f=e.target.files[0];if(!f)return;rsProof=await shrink(f);$("#rsDrop").classList.add("done");$("#rsDrop").querySelector("b").textContent="✓ Screenshot added";let pv=$("#rsDrop").querySelector(".rthumb");if(!pv){$("#rsDrop").insertAdjacentHTML("beforeend",`<br><span class="rthumb" data-zoom="1" role="button" tabindex="0" aria-label="View your payment screenshot"><img alt="Your payment screenshot"><span>🔍 Tap to view</span></span>`);pv=$("#rsDrop").querySelector(".rthumb")}pv.querySelector("img").src=rsProof};
+$("#rsFile").onchange=async function(e){const f=e.target.files[0];if(!f)return;rsProof=await shrink(f);$("#rsDrop").classList.add("done");$("#rsDrop").querySelector("b").textContent="✓ Screenshot added";let pv=$("#rsDrop").querySelector(".rthumb");if(!pv){$("#rsDrop").insertAdjacentHTML("beforeend",`<br><span class="rthumb" data-zoom="1" role="button" tabindex="0" aria-label="View your payment screenshot"><img alt="Your payment screenshot"><span><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg> Tap to view</span></span>`);pv=$("#rsDrop").querySelector(".rthumb")}pv.querySelector("img").src=rsProof};
 $("#rsPay").onclick=async()=>{const m=$("#rsMsg");
   {const r=cleanMobile($("#rRef").value);if(r&&r.length<6)return m.textContent="That reference number looks too short. Check it, or leave it blank.";}
   if(!$("#rsDrop").classList.contains("done"))return m.textContent="Please upload your payment screenshot.";
