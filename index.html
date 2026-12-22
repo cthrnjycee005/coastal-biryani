@@ -1283,7 +1283,7 @@ const MAXDAYS=30;let BLOCKS={};
 /* online orders only while the restaurant is open (Manila time) */
 const OPEN_M=10*60,CLOSE_M=20*60;
 function manilaNow(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),g=t=>(p.find(x=>x.type===t)||{}).value;return{date:g("year")+"-"+g("month")+"-"+g("day"),mins:+g("hour")*60+ +g("minute")}}
-const TEST_OPEN=/[?&]open=1\b/.test(location.search);   /* preview only: lets you record a demo after hours. Remove before launch. */
+const TEST_OPEN=(()=>{try{if(/[?&]open=1\b/.test(location.search))sessionStorage.setItem("cbOpen","1");return sessionStorage.getItem("cbOpen")==="1"}catch(e){return /[?&]open=1\b/.test(location.search)}})();   /* preview only: lets you record a demo after hours. Remove before launch. */
 function shopState(){if(TEST_OPEN)return{open:true};const n=manilaNow(),b=BLOCKS[n.date];if(b&&b.closed)return{open:false,msg:"We're closed today"+(b.reason?" ("+b.reason+")":"")+". You can still reserve a table for another day."};
   if(n.mins<OPEN_M)return{open:false,msg:"We're not open yet. Online orders start at 10:00 AM."};
   if(n.mins>=CLOSE_M)return{open:false,msg:"We're closed for today. Online orders open again at 10:00 AM."};return{open:true}}
